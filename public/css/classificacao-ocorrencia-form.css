@@ -1,0 +1,418 @@
+
+/* =========================================
+   Formulários de Classificação da Ocorrência
+   Padrão visual HCP
+========================================= */
+
+.classificacao-ocorrencia-form-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px 40px;
+}
+
+/* Cabeçalho */
+
+.classificacao-ocorrencia-form-heading {
+    margin-bottom: 28px;
+}
+
+.classificacao-ocorrencia-form-heading-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.classificacao-ocorrencia-form-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 62px;
+    height: 62px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+    background: rgba(36, 87, 130, 0.10);
+    color: var(--hcp-primary, #245782);
+    font-size: 27px;
+}
+
+.classificacao-ocorrencia-form-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--hcp-primary, #245782);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.classificacao-ocorrencia-form-heading h1 {
+    margin: 0;
+    color: var(--hcp-text, #263746);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.classificacao-ocorrencia-form-heading p {
+    margin: 7px 0 0;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Alertas */
+
+.classificacao-ocorrencia-form-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    border-radius: 10px;
+}
+
+.classificacao-ocorrencia-form-alert-icon {
+    flex-shrink: 0;
+    padding-top: 1px;
+    font-size: 19px;
+}
+
+.classificacao-ocorrencia-form-alert strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.classificacao-ocorrencia-form-alert ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.classificacao-ocorrencia-form-alert li + li {
+    margin-top: 3px;
+}
+
+/* Card */
+
+.classificacao-ocorrencia-form-card {
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--hcp-border-light, #e6eaf0);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(28, 48, 70, 0.05);
+}
+
+.classificacao-ocorrencia-form-card-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--hcp-border-light, #e6eaf0);
+    background: #fff;
+}
+
+.classificacao-ocorrencia-form-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #f0f5f9;
+    color: var(--hcp-primary, #245782);
+    font-size: 21px;
+}
+
+.classificacao-ocorrencia-form-card-header h2 {
+    margin: 0;
+    color: var(--hcp-text, #263746);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.classificacao-ocorrencia-form-card-header p,
+.classificacao-ocorrencia-form-card-header span {
+    display: block;
+    margin: 5px 0 0;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.classificacao-ocorrencia-form-card .hcp-card-body {
+    padding: 28px 26px;
+}
+
+/* Campos */
+
+.classificacao-ocorrencia-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.classificacao-ocorrencia-form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.classificacao-ocorrencia-form-field .hcp-form-label {
+    margin-bottom: 9px;
+    color: var(--hcp-text, #263746);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.classificacao-ocorrencia-required,
+.classificacao-ocorrencia-form-required {
+    margin-left: 3px;
+    color: var(--hcp-danger, #dc3545);
+}
+
+.classificacao-ocorrencia-form-field .hcp-form-control,
+.classificacao-ocorrencia-form-card-body .hcp-form-control {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid var(--hcp-border, #ced6df);
+    border-radius: 8px;
+    color: var(--hcp-text, #263746);
+    background-color: #fff;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.classificacao-ocorrencia-form-field .hcp-form-control::placeholder,
+.classificacao-ocorrencia-form-card-body .hcp-form-control::placeholder {
+    color: #98a3af;
+}
+
+.classificacao-ocorrencia-form-field .hcp-form-control:focus,
+.classificacao-ocorrencia-form-card-body .hcp-form-control:focus {
+    border-color: var(--hcp-primary, #245782);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(36, 87, 130, 0.12);
+}
+
+.classificacao-ocorrencia-form-field .hcp-form-control.is-invalid,
+.classificacao-ocorrencia-form-card-body .hcp-form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+.classificacao-ocorrencia-form-textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.classificacao-ocorrencia-form-help {
+    display: block;
+    margin-top: 8px;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Rodapé do formulário */
+
+.classificacao-ocorrencia-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hcp-border-light, #e6eaf0);
+}
+
+.classificacao-ocorrencia-form-footer p {
+    margin: 0;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 12px;
+}
+
+.classificacao-ocorrencia-form-footer span {
+    color: var(--hcp-danger, #dc3545);
+    font-weight: 700;
+}
+
+/* Botões */
+
+.classificacao-ocorrencia-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.classificacao-ocorrencia-form-actions .hcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.classificacao-ocorrencia-form-actions .hcp-btn-primary {
+    border: 1px solid var(--hcp-primary, #245782);
+    background: var(--hcp-primary, #245782);
+    color: #fff;
+}
+
+.classificacao-ocorrencia-form-actions .hcp-btn-primary:hover {
+    border-color: var(--hcp-primary-dark, #194264);
+    background: var(--hcp-primary-dark, #194264);
+    color: #fff;
+}
+
+.classificacao-ocorrencia-form-actions .hcp-btn-outline {
+    border: 1px solid var(--hcp-border, #ced6df);
+    background: #fff;
+    color: var(--hcp-text, #263746);
+}
+
+.classificacao-ocorrencia-form-actions .hcp-btn-outline:hover {
+    border-color: var(--hcp-primary, #245782);
+    background: #f3f7fa;
+    color: var(--hcp-primary, #245782);
+}
+
+/* Responsividade */
+
+@media (max-width: 576px) {
+    .classificacao-ocorrencia-form-container {
+        padding: 22px 14px 30px;
+    }
+
+    .classificacao-ocorrencia-form-heading-content {
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .classificacao-ocorrencia-form-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        font-size: 23px;
+    }
+
+    .classificacao-ocorrencia-form-heading h1 {
+        font-size: 21px;
+    }
+
+    .classificacao-ocorrencia-form-heading p {
+        font-size: 13px;
+    }
+
+    .classificacao-ocorrencia-form-card-header {
+        padding: 18px 16px;
+    }
+
+    .classificacao-ocorrencia-form-card .hcp-card-body {
+        padding: 22px 16px;
+    }
+
+    .classificacao-ocorrencia-form-footer {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .classificacao-ocorrencia-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .classificacao-ocorrencia-form-actions .hcp-btn {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   Exclusão de Classificação da Ocorrência
+========================================= */
+
+.classificacao-ocorrencia-delete-icon {
+    background: rgba(220, 53, 69, 0.10);
+    color: #dc3545;
+}
+
+.classificacao-ocorrencia-delete-header-icon {
+    flex-shrink: 0;
+    color: #dc3545;
+    font-size: 22px;
+}
+
+.classificacao-ocorrencia-delete-readonly {
+    background-color: #f7f9fb !important;
+    color: #596675 !important;
+    cursor: default;
+}
+
+.classificacao-ocorrencia-delete-readonly:focus {
+    border-color: var(--hcp-border, #ced6df) !important;
+    box-shadow: none !important;
+}
+
+.classificacao-ocorrencia-delete-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-top: 8px;
+    padding: 17px 18px;
+    border: 1px solid #f1d5a8;
+    border-radius: 10px;
+    background: #fff9ed;
+    color: #79551c;
+}
+
+.classificacao-ocorrencia-delete-warning > i {
+    margin-top: 2px;
+    color: #c58a24;
+    font-size: 20px;
+}
+
+.classificacao-ocorrencia-delete-warning strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.classificacao-ocorrencia-delete-warning p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.classificacao-ocorrencia-delete-button {
+    border: 1px solid #c92a3a !important;
+    background: #c92a3a !important;
+    color: #fff !important;
+}
+
+.classificacao-ocorrencia-delete-button:hover {
+    border-color: #a71d2a !important;
+    background: #a71d2a !important;
+    color: #fff !important;
+}
+
+@media (max-width: 576px) {
+    .classificacao-ocorrencia-delete-warning {
+        padding: 14px;
+    }
+}

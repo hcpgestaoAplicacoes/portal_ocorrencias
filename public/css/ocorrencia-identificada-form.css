@@ -1,0 +1,1066 @@
+
+/* ==========================================================
+   NOVA NOTIFICAÇÃO DE OCORRÊNCIA IDENTIFICADA
+   Padrão visual HCP — Desktop, tablet e mobile
+   Arquivo: public/css/ocorrencia-identificada-form.css
+   ========================================================== */
+
+/* ==========================================================
+   1. CONTAINER E CABEÇALHO
+   ========================================================== */
+
+.ocorrencia-container,
+.ocorrencia-container *,
+.ocorrencia-container *::before,
+.ocorrencia-container *::after {
+    box-sizing: border-box;
+}
+
+.ocorrencia-container {
+    width: 100%;
+    max-width: 1100px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 32px 0 40px;
+    color: var(--hcp-text, #263746);
+}
+
+.ocorrencia-page-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    margin-bottom: 28px;
+}
+
+.ocorrencia-page-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 62px;
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    background: rgba(36, 87, 130, 0.10);
+    color: var(--hcp-primary, #245782);
+    font-size: 28px;
+}
+
+.ocorrencia-page-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.ocorrencia-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--hcp-primary, #245782);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    line-height: 1.4;
+}
+
+.ocorrencia-page-heading h1 {
+    margin: 0;
+    color: var(--hcp-text, #263746);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.ocorrencia-page-heading p {
+    margin: 7px 0 0;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.campo-obrigatorio {
+    margin-left: 3px;
+    color: var(--hcp-danger, #dc3545);
+    font-weight: 700;
+}
+
+/* ==========================================================
+   2. ALERTA DE VALIDAÇÃO
+   ========================================================== */
+
+.ocorrencia-validation-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    border: 1px solid rgba(220, 53, 69, 0.2);
+    border-radius: 10px;
+    background: #fff8f8;
+    color: var(--hcp-text, #263746);
+}
+
+.ocorrencia-validation-alert > i {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--hcp-danger, #dc3545);
+    font-size: 19px;
+}
+
+.ocorrencia-validation-alert > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.ocorrencia-validation-alert strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.ocorrencia-validation-alert ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+}
+
+.ocorrencia-validation-alert li {
+    overflow-wrap: anywhere;
+}
+
+.ocorrencia-validation-alert li + li {
+    margin-top: 4px;
+}
+
+/* ==========================================================
+   3. CARDS E CABEÇALHOS DAS ETAPAS
+   ========================================================== */
+
+.ocorrencia-section {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 22px;
+    overflow: visible;
+    border: 1px solid var(--hcp-border-light, #e6eaf0);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(28, 48, 70, 0.05);
+}
+
+.ocorrencia-section-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--hcp-border-light, #e6eaf0);
+    border-radius: 14px 14px 0 0;
+    background: #fff;
+}
+
+.ocorrencia-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #f0f5f9;
+    color: var(--hcp-primary, #245782);
+    font-size: 21px;
+}
+
+.ocorrencia-section-header > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.ocorrencia-section-header h2 {
+    margin: 0;
+    color: var(--hcp-text, #263746);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.ocorrencia-section-header p {
+    margin: 5px 0 0;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ocorrencia-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--hcp-border-light, #e6eaf0);
+    border-radius: 9px;
+    background: #f8fafc;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ocorrencia-section > .hcp-card-body {
+    min-width: 0;
+    padding: 28px 26px;
+}
+
+/* ==========================================================
+   4. CAMPOS DO FORMULÁRIO
+   ========================================================== */
+
+.ocorrencia-fields-row {
+    min-width: 0;
+    row-gap: 0;
+    margin-bottom: 0;
+}
+
+.ocorrencia-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 25px;
+}
+
+.ocorrencia-field > .hcp-form-label {
+    margin-bottom: 9px;
+    color: var(--hcp-text, #263746);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ocorrencia-container .hcp-form-control {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid var(--hcp-border, #ced6df);
+    border-radius: 8px;
+    background-color: #fff;
+    background-image: none;
+    color: var(--hcp-text, #263746);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ocorrencia-container .hcp-form-control::placeholder {
+    color: #98a3af;
+    opacity: 1;
+}
+
+.ocorrencia-container .hcp-form-control:focus {
+    border-color: var(--hcp-primary, #245782);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(36, 87, 130, 0.12);
+}
+
+.ocorrencia-container .hcp-form-control[readonly] {
+    background-color: #f5f7f9;
+    color: var(--hcp-text-muted, #6c757d);
+    cursor: default;
+}
+
+.ocorrencia-container select.hcp-form-control {
+    padding-right: 32px;
+}
+
+.ocorrencia-container .ocorrencia-textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.ocorrencia-field-help {
+    display: block;
+    margin-top: 7px;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ocorrencia-classification-help {
+    margin-top: 8px;
+    color: var(--hcp-danger, #dc3545);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   5. TIPO DE NOTIFICAÇÃO
+   ========================================================== */
+
+.ocorrencia-type-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+.ocorrencia-type-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 78px;
+    margin: 0;
+    padding: 15px;
+    border: 1px solid var(--hcp-border, #ced6df);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--hcp-text, #263746);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ocorrencia-type-option:hover {
+    border-color: var(--hcp-primary, #245782);
+    background: #f8fafc;
+}
+
+.ocorrencia-type-option:has(input:checked) {
+    border-color: var(--hcp-primary, #245782);
+    background: rgba(36, 87, 130, 0.05);
+}
+
+.ocorrencia-type-option input {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--hcp-primary, #245782);
+}
+
+.ocorrencia-type-option-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #f0f5f9;
+    color: var(--hcp-primary, #245782);
+    font-size: 19px;
+}
+
+.ocorrencia-type-option > span:last-child {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ocorrencia-type-option strong {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.ocorrencia-type-option small {
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* ==========================================================
+   6. SELECT2
+   ========================================================== */
+
+.ocorrencia-container .select2-container {
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.ocorrencia-container .select2-container--default .select2-selection--single {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    border: 1px solid var(--hcp-border, #ced6df);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.ocorrencia-container .select2-container--default
+.select2-selection--single .select2-selection__rendered {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 24px 0 0;
+    color: var(--hcp-text, #263746);
+    font-size: 14px;
+    line-height: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ocorrencia-container .select2-container--default
+.select2-selection--single .select2-selection__placeholder {
+    color: var(--hcp-text-muted, #6c757d);
+}
+
+.ocorrencia-container .select2-container--default
+.select2-selection--single .select2-selection__arrow {
+    top: 9px;
+    right: 8px;
+}
+
+.ocorrencia-container #descricao_id:disabled + .select2-container .select2-selection--single {
+    background: #e9edf2;
+    border-color: #b8c4d0;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.ocorrencia-container #descricao_id:disabled + .select2-container .select2-selection__rendered,
+.ocorrencia-container #descricao_id:disabled + .select2-container .select2-selection__placeholder {
+    color: #667789;
+}
+
+.ocorrencia-container #descricao_id:not(:disabled) ~ .descricao-bloqueada-ajuda {
+    display: none;
+}
+
+.ocorrencia-container .select2-container--default.select2-container--focus
+.select2-selection--single,
+.ocorrencia-container .select2-container--default.select2-container--open
+.select2-selection--single {
+    border-color: var(--hcp-primary, #245782);
+    box-shadow: 0 0 0 3px rgba(36, 87, 130, 0.12);
+}
+
+.ocorrencia-container .select2-container--default
+.select2-selection--single .select2-selection__clear {
+    margin-right: 8px;
+    color: var(--hcp-text-muted, #6c757d);
+}
+
+.ocorrencia-container .select2-dropdown {
+    max-width: 100%;
+    overflow: hidden;
+    border-color: var(--hcp-border, #ced6df);
+    border-radius: 8px;
+}
+
+.ocorrencia-container .select2-container--open {
+    z-index: 1060;
+}
+
+.ocorrencia-container .select2-container--default
+.select2-results__option--highlighted[aria-selected] {
+    background-color: var(--hcp-primary, #245782);
+}
+
+.ocorrencia-container .select2-results__option {
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   7. ANEXOS
+   ========================================================== */
+
+.ocorrencia-upload-area {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px dashed var(--hcp-border, #ced6df);
+    border-radius: 10px;
+    background: #fbfcfd;
+}
+
+.ocorrencia-upload-area > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #f0f5f9;
+    color: var(--hcp-primary, #245782);
+    font-size: 22px;
+}
+
+.ocorrencia-upload-area > div {
+    min-width: 0;
+}
+
+.ocorrencia-upload-area strong {
+    display: block;
+    color: var(--hcp-text, #263746);
+    font-size: 14px;
+}
+
+.ocorrencia-upload-area p {
+    margin: 4px 0 0;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ocorrencia-upload-area input[type="file"] {
+    grid-column: 1 / -1;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--hcp-border, #ced6df);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--hcp-text, #263746);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.ocorrencia-upload-area input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 10px;
+    border: 1px solid var(--hcp-border, #ced6df);
+    border-radius: 6px;
+    background: #f3f7fa;
+    color: var(--hcp-text, #263746);
+    font: inherit;
+    cursor: pointer;
+}
+
+.ocorrencia-add-attachment {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.ocorrencia-secondary-attachment {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid var(--hcp-border-light, #e6eaf0);
+    border-radius: 10px;
+    background: #fbfcfd;
+}
+
+.ocorrencia-secondary-attachment .hcp-form-label {
+    margin-bottom: 0;
+    color: var(--hcp-text, #263746);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ocorrencia-secondary-attachment input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 9px;
+    border: 1px solid var(--hcp-border, #ced6df);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 13px;
+}
+
+.ocorrencia-secondary-attachment .hcp-btn {
+    align-self: flex-start;
+}
+
+/* ==========================================================
+   8. BOTÕES DE AÇÃO
+   ========================================================== */
+
+.ocorrencia-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid var(--hcp-border-light, #e6eaf0);
+}
+
+.ocorrencia-form-actions .hcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ocorrencia-form-actions .hcp-btn-outline {
+    border: 1px solid var(--hcp-border, #ced6df);
+    background: #fff;
+    color: var(--hcp-text, #263746);
+}
+
+.ocorrencia-form-actions .hcp-btn-outline:hover {
+    border-color: var(--hcp-primary, #245782);
+    background: #f3f7fa;
+    color: var(--hcp-primary, #245782);
+}
+
+.ocorrencia-form-actions .hcp-btn-primary {
+    border: 1px solid var(--hcp-primary, #245782);
+    background: var(--hcp-primary, #245782);
+    color: #fff;
+}
+
+.ocorrencia-form-actions .hcp-btn-primary:hover {
+    border-color: var(--hcp-primary-dark, #194264);
+    background: var(--hcp-primary-dark, #194264);
+    color: #fff;
+}
+
+.ocorrencia-form-actions .hcp-btn:focus-visible {
+    outline: 3px solid rgba(36, 87, 130, 0.15);
+    outline-offset: 2px;
+}
+
+/* ==========================================================
+   9. RESPONSIVIDADE — TABLETS E CELULARES
+   ========================================================== */
+
+@media (max-width: 767px) {
+    .ocorrencia-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 14px 28px;
+        overflow-wrap: break-word;
+    }
+
+    /* Cabeçalho da página */
+    .ocorrencia-page-header {
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .ocorrencia-page-icon {
+        flex-basis: 46px;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .ocorrencia-eyebrow {
+        margin-bottom: 4px;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .ocorrencia-page-heading h1 {
+        margin: 3px 0 7px;
+        font-size: 22px;
+        line-height: 1.3;
+    }
+
+    .ocorrencia-page-heading p {
+        margin-top: 0;
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+    /* Alerta */
+    .ocorrencia-validation-alert {
+        gap: 10px;
+        margin-bottom: 18px;
+        padding: 13px;
+        font-size: 13px;
+    }
+
+    .ocorrencia-validation-alert ul {
+        padding-left: 18px;
+        margin-top: 8px;
+    }
+
+    /* Cards */
+    .ocorrencia-section {
+        margin-bottom: 16px;
+        border-radius: 12px;
+    }
+
+    .ocorrencia-section-header {
+        gap: 10px;
+        padding: 15px 14px;
+    }
+
+    .ocorrencia-section-icon {
+        flex-basis: 38px;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        font-size: 17px;
+    }
+
+    .ocorrencia-section-header h2 {
+        font-size: 15px;
+        line-height: 1.35;
+    }
+
+    .ocorrencia-section-header p {
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.45;
+    }
+
+    .ocorrencia-step {
+        flex-basis: 30px;
+        width: 30px;
+        height: 30px;
+        margin-left: auto;
+        font-size: 11px;
+    }
+
+    .ocorrencia-section > .hcp-card-body {
+        padding: 18px 14px;
+    }
+
+    /* Campos: uma coluna sem alterar o grid global */
+    .ocorrencia-container .hcp-row.ocorrencia-fields-row {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .ocorrencia-container .hcp-row.ocorrencia-fields-row
+    > [class*="hcp-col-"] {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .ocorrencia-field {
+        margin-bottom: 18px;
+    }
+
+    .ocorrencia-field > .hcp-form-label {
+        margin-bottom: 7px;
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    /* Evita zoom automático em campos no iPhone */
+    .ocorrencia-container .hcp-form-control,
+    .ocorrencia-container .select2-container {
+        font-size: 16px;
+    }
+
+    .ocorrencia-container input.hcp-form-control,
+    .ocorrencia-container select.hcp-form-control {
+        min-height: 46px;
+    }
+
+    .ocorrencia-container .ocorrencia-textarea {
+        min-height: 120px;
+    }
+
+    .ocorrencia-field-help,
+    .ocorrencia-classification-help {
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    /* Tipo de notificação em cartões empilhados */
+    .ocorrencia-type-options {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .ocorrencia-type-option {
+        gap: 10px;
+        min-height: 70px;
+        padding: 12px;
+    }
+
+    .ocorrencia-type-option-icon {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .ocorrencia-type-option strong {
+        font-size: 14px;
+    }
+
+    .ocorrencia-type-option small {
+        font-size: 12px;
+        line-height: 1.45;
+    }
+
+    /* Select2 */
+    .ocorrencia-container .select2-container {
+        width: 100% !important;
+        max-width: 100%;
+    }
+
+    .ocorrencia-container .select2-container--default
+    .select2-selection--single {
+        min-height: 46px;
+        height: auto;
+        padding: 0 10px;
+    }
+
+    .ocorrencia-container .select2-container--default
+    .select2-selection--single .select2-selection__rendered {
+        width: 100%;
+        padding: 12px 28px 12px 2px;
+        font-size: 16px;
+        line-height: 1.35;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .ocorrencia-container .select2-container--default
+    .select2-selection--single .select2-selection__arrow {
+        top: 0;
+        right: 5px;
+        height: 100%;
+    }
+
+    .ocorrencia-container .select2-container--open {
+        z-index: 1060;
+    }
+
+    .ocorrencia-container .select2-dropdown {
+        max-width: calc(100vw - 28px);
+        box-sizing: border-box;
+    }
+
+    .ocorrencia-container .select2-results__option {
+        padding: 11px 12px;
+        font-size: 14px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    /* Anexo principal */
+    .ocorrencia-upload-area {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .ocorrencia-upload-area > i {
+        align-self: flex-start;
+        font-size: 25px;
+    }
+
+    .ocorrencia-upload-area input[type="file"],
+    .ocorrencia-secondary-attachment input[type="file"] {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        font-size: 13px;
+    }
+
+    .ocorrencia-upload-area input[type="file"]::file-selector-button {
+        max-width: 100%;
+        margin-right: 8px;
+        margin-bottom: 5px;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .ocorrencia-add-attachment {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .ocorrencia-secondary-attachment {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .ocorrencia-secondary-attachment .hcp-btn {
+        align-self: stretch;
+        justify-content: center;
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* Botões finais */
+    .ocorrencia-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 10px;
+        margin-top: 20px;
+        padding-top: 18px;
+    }
+
+    .ocorrencia-form-actions .hcp-btn {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        min-height: 46px;
+        padding: 12px 16px;
+        font-size: 14px;
+        white-space: normal;
+    }
+}
+
+/* ==========================================================
+   10. CELULARES ESTREITOS
+   ========================================================== */
+
+@media (max-width: 380px) {
+    .ocorrencia-container {
+        padding: 16px 10px 24px;
+    }
+
+    .ocorrencia-page-header {
+        gap: 9px;
+    }
+
+    .ocorrencia-page-icon {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        font-size: 18px;
+    }
+
+    .ocorrencia-page-heading h1 {
+        font-size: 19px;
+    }
+
+    .ocorrencia-page-heading p {
+        font-size: 12px;
+    }
+
+    .ocorrencia-section-header {
+        gap: 8px;
+        padding: 13px 10px;
+    }
+
+    .ocorrencia-section-icon {
+        flex-basis: 33px;
+        width: 33px;
+        height: 33px;
+        font-size: 15px;
+    }
+
+    .ocorrencia-section-header h2 {
+        font-size: 14px;
+    }
+
+    .ocorrencia-section-header p {
+        font-size: 11px;
+    }
+
+    .ocorrencia-step {
+        flex-basis: 26px;
+        width: 26px;
+        height: 26px;
+        font-size: 10px;
+    }
+
+    .ocorrencia-section > .hcp-card-body {
+        padding: 15px 11px;
+    }
+
+    .ocorrencia-type-option {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .ocorrencia-type-option-icon {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+    }
+
+    .ocorrencia-upload-area {
+        padding: 12px;
+    }
+}
+
+/* ==========================================================
+   11. ACESSIBILIDADE
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ocorrencia-container *,
+    .ocorrencia-container *::before,
+    .ocorrencia-container *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+/* Select desabilitado */
+.hcp-form-control-select-disabled,
+.hcp-form-control-select-disabled:disabled {
+    background-color: #f1f3f5;
+    color: var(--hcp-text-muted, #6c757d);
+    border: 1px solid var(--hcp-border, #ced6df);
+    cursor: not-allowed;
+    opacity: 1;
+    box-shadow: none;
+}
+
+/* Remove o destaque de foco */
+.hcp-form-control-select-disabled:focus {
+    border-color: var(--hcp-border, #ced6df);
+    outline: none;
+    box-shadow: none;
+}
+
+/* Opções do select */
+.hcp-form-control-select-disabled option {
+    color: var(--hcp-text-muted, #6c757d);
+    background-color: #fff;
+}

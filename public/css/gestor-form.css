@@ -1,0 +1,348 @@
+/* =========================================================
+   GESTOR — CADASTRO
+   Arquivo: public/css/gestor-form.css
+   ========================================================= */
+
+.gestor-form-container {
+    --gestor-primary: var(--hcp-primary, #245782);
+    --gestor-primary-dark: var(--hcp-primary-dark, #194264);
+    --gestor-border: #dce3ea;
+    --gestor-text: #34495b;
+    --gestor-muted: #718096;
+    --gestor-danger: #b42318;
+
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 40px;
+    color: var(--gestor-text);
+}
+
+/* Cabeçalho */
+
+.gestor-form-container .gestor-form-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+}
+
+.gestor-form-container .gestor-form-heading-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.gestor-form-container .gestor-form-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    background: #eaf1f7;
+    color: var(--gestor-primary);
+    font-size: 25px;
+}
+
+.gestor-form-container .gestor-form-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--gestor-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.gestor-form-container .gestor-form-heading h1 {
+    margin: 0;
+    color: #243b53;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.gestor-form-container .gestor-form-heading p {
+    margin: 6px 0 0;
+    color: var(--gestor-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Alerta de validação */
+
+.gestor-form-container .gestor-form-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 15px 17px;
+    border: 1px solid #f0d99a;
+    border-radius: 9px;
+    background: #fff9e8;
+    color: #745b18;
+    font-size: 13px;
+}
+
+.gestor-form-container .gestor-form-alert-icon {
+    flex-shrink: 0;
+    font-size: 19px;
+}
+
+.gestor-form-container .gestor-form-alert strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.gestor-form-container .gestor-form-alert ul {
+    margin: 5px 0 0;
+    padding-left: 19px;
+}
+
+/* Card do formulário */
+
+.gestor-form-container .gestor-form-card {
+    overflow: hidden;
+    border: 1px solid var(--gestor-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(28, 48, 68, 0.04);
+}
+
+.gestor-form-container .gestor-form-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--gestor-border);
+    background: #f8fafc;
+}
+
+.gestor-form-container .gestor-form-card-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: #eaf1f7;
+    color: var(--gestor-primary);
+    font-size: 19px;
+}
+
+.gestor-form-container .gestor-form-card-header h2 {
+    margin: 0;
+    color: #243b53;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.gestor-form-container .gestor-form-card-header p {
+    margin: 4px 0 0;
+    color: var(--gestor-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.gestor-form-container .gestor-form-card-body {
+    padding: 25px 24px;
+}
+
+/* Campos */
+
+.gestor-form-container .gestor-form-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 24px;
+}
+
+.gestor-form-container .gestor-form-field {
+    min-width: 0;
+}
+
+.gestor-form-container .gestor-form-field .hcp-form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #34495b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gestor-form-container .gestor-form-required {
+    color: var(--gestor-danger);
+    font-weight: 700;
+}
+
+.gestor-form-container .gestor-form-field .hcp-form-control {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #d7dfe7;
+    border-radius: 7px;
+    background-color: #fff;
+    color: #34495b;
+    font-size: 13px;
+    box-shadow: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.gestor-form-container .gestor-form-field .hcp-form-control::placeholder {
+    color: #9aa7b4;
+}
+
+.gestor-form-container .gestor-form-field .hcp-form-control:focus {
+    border-color: var(--gestor-primary);
+    box-shadow: 0 0 0 3px rgba(36, 87, 130, 0.1);
+    outline: none;
+}
+
+.gestor-form-container .gestor-form-field .hcp-form-control.is-invalid {
+    border-color: var(--gestor-danger);
+}
+
+.gestor-form-container .gestor-form-error {
+    display: block;
+    margin-top: 6px;
+    color: var(--gestor-danger);
+    font-size: 12px;
+}
+
+/* Legenda */
+
+.gestor-form-container .gestor-form-legend {
+    margin: 22px 0 0;
+    color: var(--gestor-muted);
+    font-size: 12px;
+}
+
+/* Rodapé e botões */
+
+.gestor-form-container .gestor-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--gestor-border);
+}
+
+.gestor-form-container .hcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.gestor-form-container .hcp-btn-primary {
+    border-color: var(--gestor-primary);
+    background: var(--gestor-primary);
+    color: #fff;
+}
+
+.gestor-form-container .hcp-btn-primary:hover {
+    border-color: var(--gestor-primary-dark);
+    background: var(--gestor-primary-dark);
+    color: #fff;
+}
+
+.gestor-form-container .hcp-btn-outline {
+    border-color: #ced6df;
+    background: #fff;
+    color: #34495b;
+}
+
+.gestor-form-container .hcp-btn-outline:hover {
+    border-color: var(--gestor-primary);
+    background: #f3f7fa;
+    color: var(--gestor-primary);
+}
+
+.gestor-form-container .hcp-btn:focus-visible {
+    outline: 3px solid rgba(36, 87, 130, 0.2);
+    outline-offset: 2px;
+}
+
+/* Responsividade */
+
+@media (max-width: 767px) {
+    .gestor-form-container {
+        padding: 24px 16px 32px;
+    }
+
+    .gestor-form-container .gestor-form-heading {
+        margin-bottom: 21px;
+    }
+
+    .gestor-form-container .gestor-form-heading-icon {
+        flex-basis: 46px;
+        width: 46px;
+        height: 46px;
+        font-size: 22px;
+    }
+
+    .gestor-form-container .gestor-form-heading h1 {
+        font-size: 21px;
+    }
+
+    .gestor-form-container .gestor-form-card-header {
+        padding: 17px;
+    }
+
+    .gestor-form-container .gestor-form-card-body {
+        padding: 20px 17px;
+    }
+
+    .gestor-form-container .gestor-form-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .gestor-form-container .gestor-form-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .gestor-form-container .gestor-form-footer .hcp-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .gestor-form-container {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .gestor-form-container .gestor-form-heading-content {
+        align-items: flex-start;
+        gap: 11px;
+    }
+
+    .gestor-form-container .gestor-form-heading h1 {
+        font-size: 19px;
+    }
+
+    .gestor-form-container .gestor-form-card-body {
+        padding: 17px 13px;
+    }
+}

@@ -1,0 +1,17 @@
+.gestor-registradas-page .oc-metrics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gestor-registradas-page .oc-metric-card.oc-decision-4 { --oc-decision-ink: #a34235; --oc-decision-border: #e8c2ba; --oc-decision-tint: #fff5f2; }
+.gestor-registradas-page .ov-table tbody tr.oc-row.oc-decision-4 { --oc-decision-ink: #a34235; --oc-decision-border: #e8c2ba; --oc-decision-tint: #fff5f2; }
+.gestor-registradas-page .ov-table td { max-width: 320px; overflow-wrap: anywhere; }
+.gestor-registradas-page .gr-decision-label { display: inline-block; padding: 5px 9px; border: 1px solid var(--oc-decision-border); border-radius: 6px; background: var(--oc-decision-tint); color: var(--oc-decision-ink); font-size: 11px; font-weight: 700; white-space: nowrap; }
+#modalFiltrosRegistradas .modal-content { border-color: #d9e7d2; }
+#modalFiltrosRegistradas .modal-header, #modalFiltrosRegistradas .modal-footer { border-color: #e3eddd; }
+#modalFiltrosRegistradas .modal-footer { background: #f8fcf5; }
+#modalFiltrosRegistradas .oc-filter-heading-icon { border-color: #d5e9c7; background: var(--hcp-primary-light, #e8f5e3); color: #3d7128; }
+#modalFiltrosRegistradas .ov-eyebrow, #modalFiltrosRegistradas .oc-filter-section legend { color: #3d7128; }
+#modalFiltrosRegistradas .oc-filter-section { border-color: #e3eddd; }
+#modalFiltrosRegistradas .form-select { border-color: #cfdec7; }
+#modalFiltrosRegistradas .form-select:focus { border-color: var(--hcp-primary, #80c52e); box-shadow: 0 0 0 3px rgba(var(--hcp-primary-rgb, 128, 197, 46), .18); }
+#modalFiltrosRegistradas .modal-footer .ov-btn-primary { border-color: var(--hcp-primary, #80c52e); background: var(--hcp-primary, #80c52e); color: #203118; }
+#modalFiltrosRegistradas .modal-footer .ov-btn-primary:hover { border-color: var(--hcp-primary-dark, #65b345); background: var(--hcp-primary-dark, #65b345); color: #203118; }
+@media (max-width: 1050px) { .gestor-registradas-page .oc-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) { .gestor-registradas-page .oc-metrics-grid { grid-template-columns: 1fr; } }

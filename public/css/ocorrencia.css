@@ -1,0 +1,724 @@
+/* =========================================
+   Listagem de Ocorrências
+   Padrão visual HCP
+========================================= */
+
+.ocorrencia-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 20px 40px;
+}
+
+/* =========================================
+   Cabeçalho
+========================================= */
+
+.ocorrencia-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.ocorrencia-heading-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+}
+
+.ocorrencia-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 62px;
+    height: 62px;
+    border-radius: 15px;
+    background: rgba(36, 87, 130, 0.10);
+    color: var(--hcp-primary, #245782);
+    font-size: 27px;
+}
+
+.ocorrencia-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--hcp-primary, #245782);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.ocorrencia-heading h1 {
+    margin: 0;
+    color: var(--hcp-text, #263746);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ocorrencia-heading p {
+    margin: 7px 0 0;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Botão de nova ocorrência no cabeçalho */
+
+.ocorrencia-new-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 1px solid var(--hcp-primary, #245782);
+    border-radius: 8px;
+    background: var(--hcp-primary, #245782);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.ocorrencia-new-btn:hover,
+.ocorrencia-new-btn:focus {
+    border-color: var(--hcp-primary-dark, #194264);
+    background: var(--hcp-primary-dark, #194264);
+    color: #fff;
+}
+
+/* =========================================
+   Alertas
+========================================= */
+
+.ocorrencia-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    border-radius: 10px;
+}
+
+.ocorrencia-alert > i {
+    flex-shrink: 0;
+    padding-top: 1px;
+    font-size: 19px;
+}
+
+.ocorrencia-alert strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.ocorrencia-alert ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.ocorrencia-alert li + li {
+    margin-top: 3px;
+}
+
+/* =========================================
+   Cards de pesquisa e listagem
+========================================= */
+
+.ocorrencia-search-card,
+.ocorrencia-list-card {
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    margin-bottom: 24px;
+    border: 1px solid var(--hcp-border-light, #e6eaf0);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(28, 48, 70, 0.05);
+}
+
+/* Cabeçalho dos cards */
+
+.ocorrencia-card-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--hcp-border-light, #e6eaf0);
+    background: #fff;
+}
+
+.ocorrencia-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #f0f5f9;
+    color: var(--hcp-primary, #245782);
+    font-size: 21px;
+}
+
+.ocorrencia-card-header h2 {
+    margin: 0;
+    color: var(--hcp-text, #263746);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.ocorrencia-card-header p {
+    margin: 5px 0 0;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ocorrencia-card-body {
+    padding: 24px 26px;
+}
+
+/* =========================================
+   Formulário de pesquisa
+========================================= */
+
+.ocorrencia-search-form {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 180px auto;
+    align-items: end;
+    gap: 14px;
+}
+
+.ocorrencia-search-field,
+.ocorrencia-search-filter {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ocorrencia-search-form .hcp-form-label {
+    margin-bottom: 9px;
+    color: var(--hcp-text, #263746);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ocorrencia-search-form .hcp-form-control {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid var(--hcp-border, #ced6df);
+    border-radius: 8px;
+    color: var(--hcp-text, #263746);
+    background: #fff;
+    font-size: 14px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.ocorrencia-search-form .hcp-form-control::placeholder {
+    color: #98a3af;
+}
+
+.ocorrencia-search-form .hcp-form-control:focus {
+    border-color: var(--hcp-primary, #245782);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(36, 87, 130, 0.12);
+}
+
+/* Ações de pesquisa */
+
+.ocorrencia-search-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ocorrencia-search-form .hcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.ocorrencia-search-form .hcp-btn-primary {
+    border: 1px solid var(--hcp-primary, #245782);
+    background: var(--hcp-primary, #245782);
+    color: #fff;
+}
+
+.ocorrencia-search-form .hcp-btn-primary:hover,
+.ocorrencia-search-form .hcp-btn-primary:focus {
+    border-color: var(--hcp-primary-dark, #194264);
+    background: var(--hcp-primary-dark, #194264);
+    color: #fff;
+}
+
+.ocorrencia-search-form .hcp-btn-outline {
+    border: 1px solid var(--hcp-border, #ced6df);
+    background: #fff;
+    color: var(--hcp-text, #263746);
+}
+
+.ocorrencia-search-form .hcp-btn-outline:hover,
+.ocorrencia-search-form .hcp-btn-outline:focus {
+    border-color: var(--hcp-primary, #245782);
+    background: #f3f7fa;
+    color: var(--hcp-primary, #245782);
+}
+
+/* Compatibilidade caso ainda exista no Blade antigo */
+
+.ocorrencia-search-navigation {
+    display: none;
+}
+
+/* =========================================
+   Cabeçalho da listagem
+========================================= */
+
+.ocorrencia-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.ocorrencia-list-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.ocorrencia-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 7px;
+    padding: 7px 12px;
+    border: 1px solid #dce7f0;
+    border-radius: 20px;
+    background: #f0f5f9;
+    color: var(--hcp-primary, #245782);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================
+   Tabela
+========================================= */
+
+.ocorrencia-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ocorrencia-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--hcp-text, #263746);
+    font-size: 14px;
+}
+
+.ocorrencia-table thead th {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--hcp-border-light, #e6eaf0);
+    background: #f7f9fb;
+    color: #657384;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ocorrencia-table tbody td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #edf0f4;
+    vertical-align: middle;
+}
+
+.ocorrencia-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ocorrencia-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.ocorrencia-table tbody tr:hover {
+    background: #fafcfe;
+}
+
+/* Nome da ocorrência */
+
+.ocorrencia-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+    font-weight: 600;
+}
+
+.ocorrencia-row-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #f0f5f9;
+    color: var(--hcp-primary, #245782);
+    font-size: 17px;
+}
+
+/* Colunas de ações */
+
+.ocorrencia-action-column {
+    width: 110px;
+    text-align: center;
+}
+
+.ocorrencia-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 16px;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Detalhes */
+
+.ocorrencia-action-details {
+    border-color: #d6e5f2;
+    background: #edf5fc;
+    color: #245782;
+}
+
+.ocorrencia-action-details:hover {
+    border-color: #b6d2e8;
+    background: #dcecf9;
+    color: #194264;
+}
+
+/* Alterar */
+
+.ocorrencia-action-edit {
+    border-color: #f1dfb5;
+    background: #fff8e8;
+    color: #9a6a0b;
+}
+
+.ocorrencia-action-edit:hover {
+    border-color: #e8ce8f;
+    background: #fff0c9;
+    color: #785108;
+}
+
+/* Excluir */
+
+.ocorrencia-action-delete {
+    border-color: #f0d2d5;
+    background: #fff0f1;
+    color: #c92a3a;
+}
+
+.ocorrencia-action-delete:hover {
+    border-color: #e7b5bb;
+    background: #ffe0e3;
+    color: #a71d2a;
+}
+
+/* =========================================
+   Estado vazio
+========================================= */
+
+.ocorrencia-empty-state {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 42px 20px;
+    text-align: center;
+}
+
+.ocorrencia-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 15px;
+    border-radius: 16px;
+    background: #f0f5f9;
+    color: #7890a5;
+    font-size: 27px;
+}
+
+.ocorrencia-empty-state strong {
+    color: var(--hcp-text, #263746);
+    font-size: 15px;
+}
+
+.ocorrencia-empty-state p {
+    margin: 7px 0 18px;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 13px;
+}
+
+.ocorrencia-empty-state .hcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 1px solid var(--hcp-primary, #245782);
+    border-radius: 8px;
+    background: var(--hcp-primary, #245782);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.ocorrencia-empty-state .hcp-btn:hover {
+    border-color: var(--hcp-primary-dark, #194264);
+    background: var(--hcp-primary-dark, #194264);
+    color: #fff;
+}
+
+/* =========================================
+   Responsividade
+========================================= */
+
+@media (max-width: 1100px) {
+    .ocorrencia-search-form {
+        grid-template-columns: minmax(180px, 1fr) 160px auto;
+    }
+
+    .ocorrencia-search-form .hcp-btn {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+}
+
+@media (max-width: 900px) {
+    .ocorrencia-search-form {
+        grid-template-columns: minmax(180px, 1fr) 160px;
+    }
+
+    .ocorrencia-search-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .ocorrencia-container {
+        padding-top: 26px;
+    }
+
+    .ocorrencia-heading {
+        gap: 18px;
+    }
+
+    .ocorrencia-search-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ocorrencia-search-field {
+        grid-column: 1 / -1;
+    }
+
+    .ocorrencia-search-actions {
+        grid-column: 1 / -1;
+    }
+
+    .ocorrencia-list-header {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 576px) {
+    .ocorrencia-container {
+        padding: 22px 14px 30px;
+    }
+
+    /* Cabeçalho */
+    .ocorrencia-heading {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 18px;
+        margin-bottom: 22px;
+    }
+
+    .ocorrencia-heading-content {
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .ocorrencia-heading-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        font-size: 23px;
+    }
+
+    .ocorrencia-eyebrow {
+        font-size: 10px;
+    }
+
+    .ocorrencia-heading h1 {
+        font-size: 21px;
+    }
+
+    .ocorrencia-heading p {
+        font-size: 13px;
+    }
+
+    .ocorrencia-new-btn {
+        align-self: flex-start;
+    }
+
+    /* Cards */
+    .ocorrencia-search-card,
+    .ocorrencia-list-card {
+        margin-bottom: 20px;
+    }
+
+    .ocorrencia-card-header {
+        padding: 18px 16px;
+    }
+
+    .ocorrencia-card-body {
+        padding: 20px 16px;
+    }
+
+    .ocorrencia-section-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .ocorrencia-card-header h2 {
+        font-size: 15px;
+    }
+
+    .ocorrencia-card-header p {
+        font-size: 12px;
+    }
+
+    /* Pesquisa */
+    .ocorrencia-search-form {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .ocorrencia-search-field,
+    .ocorrencia-search-filter,
+    .ocorrencia-search-actions {
+        grid-column: auto;
+    }
+
+    .ocorrencia-search-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .ocorrencia-search-form .hcp-btn {
+        width: 100%;
+    }
+
+    /* Listagem */
+    .ocorrencia-list-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .ocorrencia-list-title {
+        align-items: flex-start;
+    }
+
+    .ocorrencia-count {
+        align-self: flex-start;
+    }
+
+    .ocorrencia-table thead th,
+    .ocorrencia-table tbody td {
+        padding: 12px 14px;
+    }
+
+    .ocorrencia-action-column {
+        width: 80px;
+    }
+
+    .ocorrencia-name-cell {
+        min-width: 190px;
+    }
+
+    /* Estado vazio */
+    .ocorrencia-empty-state {
+        padding: 32px 12px;
+    }
+
+    .ocorrencia-empty-state p {
+        max-width: 280px;
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 360px) {
+    .ocorrencia-heading-content {
+        gap: 10px;
+    }
+
+    .ocorrencia-heading h1 {
+        font-size: 19px;
+    }
+
+    .ocorrencia-new-btn {
+        width: 100%;
+    }
+
+    .ocorrencia-table thead th,
+    .ocorrencia-table tbody td {
+        padding: 10px;
+    }
+}

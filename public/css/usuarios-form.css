@@ -1,0 +1,470 @@
+/* =========================================================
+   ALTERAÇÃO DE SENHA — PORTAL HCP
+   Padrão visual dos formulários operacionais.
+   ========================================================= */
+
+.usuarios-senha-form-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    color: var(--hcp-text, #263746);
+    box-sizing: border-box;
+}
+
+.usuarios-senha-form-container *,
+.usuarios-senha-form-container *::before,
+.usuarios-senha-form-container *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   CABEÇALHO
+   ========================================================= */
+
+.usuarios-senha-form-container .usuarios-senha-form-heading {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-heading-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    color: #80c52e;
+    font-size: 25px;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: #80c52e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-heading h1 {
+    margin: 0;
+    color: #194264;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-heading p {
+    margin: 5px 0 0;
+    color: #6c7a89;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   ALERTA DE VALIDAÇÃO
+   ========================================================= */
+
+.usuarios-senha-form-container .usuarios-senha-form-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 16px 18px;
+    border: 1px solid #f0d58a;
+    border-radius: 10px;
+    background: #fff9e8;
+    color: #765719;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-alert-icon {
+    flex-shrink: 0;
+    padding-top: 2px;
+    font-size: 20px;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-alert-content {
+    min-width: 0;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-alert-content strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-alert-content p {
+    margin-bottom: 8px;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-alert-content ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+/* =========================================================
+   CARD DO FORMULÁRIO
+   ========================================================= */
+
+.usuarios-senha-form-container .usuarios-senha-form-card {
+    overflow: hidden;
+    margin-bottom: 24px;
+    border: 1px solid #e1e7ed;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(29, 53, 75, 0.05);
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e8edf2;
+    background: #fff;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-card-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: #f0f5f9;
+    color: var(--hcp-primary, #245782);
+    font-size: 20px;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-card-header h2 {
+    margin: 0;
+    color: #263746;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-card-header p {
+    margin: 4px 0 0;
+    color: #748292;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-card-body {
+    padding: 26px 24px;
+}
+
+/* =========================================================
+   CAMPOS DO FORMULÁRIO
+   ========================================================= */
+
+.usuarios-senha-form-container .usuarios-senha-form-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 20px;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-group {
+    min-width: 0;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #34495b;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-required {
+    margin-left: 3px;
+    color: #c0392b;
+    font-weight: 700;
+}
+
+/* Campos sem transparência ou efeito glass */
+
+.usuarios-senha-form-container .usuarios-senha-form-control {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 43px;
+    min-height: 43px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #ced6df;
+    border-radius: 8px;
+    background-color: #fff !important;
+    background-image: none !important;
+    color: #263746;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    opacity: 1;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-control:focus {
+    border-color: #80c52e !important;
+    background-color: #fff !important;
+    background-image: none !important;
+    color: #263746;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-control::placeholder {
+    color: #8996a3;
+    opacity: 1;
+}
+
+/* Autofill do navegador */
+
+.usuarios-senha-form-container .usuarios-senha-form-control:-webkit-autofill,
+.usuarios-senha-form-container .usuarios-senha-form-control:-webkit-autofill:hover,
+.usuarios-senha-form-container .usuarios-senha-form-control:-webkit-autofill:focus {
+    -webkit-text-fill-color: #263746;
+    -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+    transition: background-color 9999s ease-out;
+}
+
+/* =========================================================
+   VALIDAÇÃO DA CONFIRMAÇÃO DE SENHA
+   ========================================================= */
+
+.usuarios-senha-form-container .usuarios-senha-form-control.is-invalid,
+.usuarios-senha-form-container #password_confirmation.is-invalid {
+    border-color: #dc3545 !important;
+    background-color: #fff !important;
+}
+
+.usuarios-senha-form-container #password_confirmation.is-invalid:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.12) !important;
+}
+
+.usuarios-senha-form-container .invalid-feedback {
+    display: block;
+    margin-top: 5px;
+    color: #dc3545;
+    font-size: 12px;
+}
+
+/* Mensagem dinâmica de divergência */
+
+.usuarios-senha-form-container #password-confirmation-error {
+    display: block;
+    margin-top: 7px;
+    color: #dc3545;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.usuarios-senha-form-container #password-confirmation-error[hidden] {
+    display: none !important;
+}
+
+/* Texto auxiliar */
+
+.usuarios-senha-form-container .usuarios-senha-form-help {
+    display: block;
+    margin-top: 6px;
+    color: #748292;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   ANIMAÇÃO DO CAMPO DE CONFIRMAÇÃO
+   ========================================================= */
+
+@keyframes usuariosSenhaShake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-6px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(6px);
+    }
+}
+
+.usuarios-senha-form-container #password_confirmation.usuarios-senha-shake {
+    animation: usuariosSenhaShake 0.4s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .usuarios-senha-form-container #password_confirmation.usuarios-senha-shake {
+        animation: none;
+    }
+}
+
+/* =========================================================
+   RODAPÉ E AÇÕES
+   ========================================================= */
+
+.usuarios-senha-form-container .usuarios-senha-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #e8edf2;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-legend {
+    color: #748292;
+    font-size: 12px;
+}
+
+.usuarios-senha-form-container .usuarios-senha-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* =========================================================
+   BOTÕES — PADRÃO OFICIAL HCP
+   ========================================================= */
+
+.usuarios-senha-form-container .hcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.usuarios-senha-form-container .hcp-btn-primary {
+    border-color: var(--hcp-primary, #245782);
+    background: var(--hcp-primary, #245782);
+    color: #fff;
+}
+
+.usuarios-senha-form-container .hcp-btn-primary:hover {
+    border-color: var(--hcp-primary-dark, #194264);
+    background: var(--hcp-primary-dark, #194264);
+    color: #fff;
+}
+
+.usuarios-senha-form-container .hcp-btn-outline {
+    border-color: #ced6df;
+    background: #fff;
+    color: #34495b;
+}
+
+.usuarios-senha-form-container .hcp-btn-outline:hover {
+    border-color: var(--hcp-primary, #245782);
+    background: #f3f7fa;
+    color: var(--hcp-primary, #245782);
+}
+
+/* =========================================================
+   RESPONSIVIDADE — TABLET
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .usuarios-senha-form-container {
+        padding: 22px 15px 28px;
+    }
+
+    .usuarios-senha-form-container .usuarios-senha-form-heading h1 {
+        font-size: 21px;
+    }
+
+    .usuarios-senha-form-container .usuarios-senha-form-card-header {
+        padding: 18px;
+    }
+
+    .usuarios-senha-form-container .usuarios-senha-form-card-body {
+        padding: 22px 18px;
+    }
+
+    .usuarios-senha-form-container .usuarios-senha-form-fields {
+        gap: 20px 16px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVIDADE — CELULAR
+   ========================================================= */
+
+@media (max-width: 576px) {
+    .usuarios-senha-form-container .usuarios-senha-form-heading-content {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .usuarios-senha-form-container .usuarios-senha-form-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+    }
+
+    .usuarios-senha-form-container .usuarios-senha-form-heading h1 {
+        font-size: 19px;
+    }
+
+    .usuarios-senha-form-container .usuarios-senha-form-heading p {
+        line-height: 1.5;
+    }
+
+    .usuarios-senha-form-container .usuarios-senha-form-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .usuarios-senha-form-container .usuarios-senha-form-footer {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .usuarios-senha-form-container .usuarios-senha-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .usuarios-senha-form-container .usuarios-senha-form-actions .hcp-btn {
+        width: 100%;
+    }
+}

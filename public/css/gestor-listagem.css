@@ -1,0 +1,110 @@
+.gestor-listagem-page .oc-metrics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gestor-listagem-page .og-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #eef5ee;
+    color: #376b2d;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.gestor-listagem-page .og-status-0,
+.gestor-listagem-page .og-status-2 { background: #eaf2fb; color: #245782; }
+.gestor-listagem-page .og-status-3,
+.gestor-listagem-page .og-status-6 { background: #fff0ec; color: #a34235; }
+.gestor-listagem-page .og-status-4 { background: #fff1f1; color: #a33f45; }
+
+.gestor-listagem-page .og-action { white-space: nowrap; }
+.gestor-listagem-page .ov-table tbody tr.oc-row .og-action-button {
+    padding: 7px 10px;
+    border-color: var(--oc-decision-ink);
+    background-color: var(--oc-decision-ink);
+    color: #fff;
+    font-size: 11px;
+}
+.gestor-listagem-page .ov-table tbody tr.oc-row .og-action-button:hover {
+    border-color: var(--oc-decision-ink);
+    background-color: var(--oc-decision-ink);
+    color: #fff;
+    filter: brightness(.88);
+}
+.gestor-listagem-page .og-action-pending {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border: 1px solid var(--oc-decision-border);
+    border-radius: 6px;
+    background: var(--oc-decision-tint);
+    color: var(--oc-decision-ink);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#modalFiltrosGestor .modal-content { border-color: #d9e7d2; }
+#modalFiltrosGestor .modal-header,
+#modalFiltrosGestor .modal-footer { border-color: #e3eddd; }
+#modalFiltrosGestor .modal-footer { background: #f8fcf5; }
+#modalFiltrosGestor .oc-filter-heading-icon {
+    border-color: #d5e9c7;
+    background: var(--hcp-primary-light, #e8f5e3);
+    color: #3d7128;
+}
+#modalFiltrosGestor .ov-eyebrow,
+#modalFiltrosGestor .oc-filter-section legend { color: #3d7128; }
+#modalFiltrosGestor .oc-filter-section { border-color: #e3eddd; }
+#modalFiltrosGestor .form-select { border-color: #cfdec7; }
+#modalFiltrosGestor .form-select:focus {
+    border-color: var(--hcp-primary, #80c52e);
+    box-shadow: 0 0 0 3px rgba(var(--hcp-primary-rgb, 128, 197, 46), .18);
+}
+#modalFiltrosGestor .modal-footer .ov-btn-secondary {
+    border-color: #cfdec7;
+    color: #3d7128;
+}
+#modalFiltrosGestor .modal-footer .ov-btn-secondary:hover {
+    background: var(--hcp-primary-light, #e8f5e3);
+    color: #305d21;
+}
+#modalFiltrosGestor .modal-footer .ov-btn-primary {
+    border-color: var(--hcp-primary, #80c52e);
+    background: var(--hcp-primary, #80c52e);
+    color: #203118;
+}
+#modalFiltrosGestor .modal-footer .ov-btn-primary:hover {
+    border-color: var(--hcp-primary-dark, #65b345);
+    background: var(--hcp-primary-dark, #65b345);
+    color: #203118;
+}
+
+@media (max-width: 800px) {
+    .gestor-listagem-page .oc-metrics-grid { grid-template-columns: 1fr; }
+}
+
+.gestor-listagem-page .og-status-reprovada {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+/* HSS (unidade 7): próxima atualização vencida no acompanhamento mensal. */
+.gestor-listagem-page .ov-table tbody tr.oc-row .og-action-button.og-action-button-vencida {
+    border-color: #d79a06;
+    background-color: #f2b705;
+    color: #4a3200;
+}
+.gestor-listagem-page .ov-table tbody tr.oc-row .og-action-button.og-action-button-vencida:hover {
+    border-color: #d79a06;
+    background-color: #f2b705;
+    color: #4a3200;
+}
+.gestor-listagem-page .ov-table tbody tr.oc-row td.og-next-update-vencida {
+    color: #b3261e;
+    font-weight: 700;
+}

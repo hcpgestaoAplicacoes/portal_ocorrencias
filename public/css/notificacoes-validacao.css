@@ -1,0 +1,189 @@
+.occurrences-user-nav {
+    gap: 12px;
+}
+
+.validation-notifications {
+    --validation-green-contrast: #356b25;
+    position: relative;
+    flex: none;
+}
+
+.validation-notifications [hidden] {
+    display: none !important;
+}
+
+.validation-notifications-toggle[aria-expanded="true"] {
+    border-color: var(--hcp-primary, #80c52e);
+    background-color: var(--hcp-primary, #80c52e);
+    color: var(--hcp-white, #fff);
+}
+
+.hcp-occurrences-app .validation-notifications-menu button:focus-visible,
+.hcp-occurrences-app .validation-notifications-menu a:focus-visible {
+    outline-color: var(--validation-green-contrast);
+}
+
+.validation-notifications-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 99px;
+    background: var(--hcp-danger, #dc2626);
+    color: var(--hcp-white, #fff);
+    font-size: 11px;
+    line-height: 1;
+}
+
+.validation-notifications-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 1050;
+    width: min(360px, calc(100vw - 24px));
+    overflow: hidden;
+    border: 1px solid var(--hcp-border-light, #e5e7eb);
+    border-radius: 14px;
+    background: var(--hcp-white, #fff);
+    box-shadow: 0 14px 38px rgba(31, 70, 29, .14);
+    color: var(--hcp-text, #374151);
+}
+
+.validation-notifications-header,
+.validation-notifications-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+}
+
+.validation-notifications-header {
+    border-bottom: 1px solid var(--hcp-border-light, #e5e7eb);
+}
+
+.validation-notifications-footer {
+    border-top: 1px solid var(--hcp-border-light, #e5e7eb);
+    font-size: 13px;
+    flex-wrap: wrap;
+}
+
+.validation-notifications-sound-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.validation-notifications-header button,
+.validation-notifications-footer button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--validation-green-contrast);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.validation-notifications-footer .validation-notifications-sound {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px;
+    border: 1px solid var(--hcp-primary, #80c52e);
+    border-radius: 8px;
+    background: var(--hcp-primary-light, #e8f5e3);
+    color: var(--validation-green-contrast);
+    font-size: 13px;
+}
+
+.validation-notifications-footer .validation-notifications-sound:hover,
+.validation-notifications-footer .validation-notifications-sound:focus-visible {
+    background: #d5eecb;
+}
+
+.validation-notifications-footer .validation-notifications-sound[data-enabled="true"] {
+    border-color: var(--hcp-primary-dark, #65b345);
+    background: var(--hcp-primary-light, #e8f5e3);
+    color: var(--validation-green-contrast);
+}
+
+.validation-notifications-list {
+    max-height: 310px;
+    overflow-y: auto;
+}
+
+.validation-notifications-empty {
+    margin: 0;
+    padding: 22px 14px;
+    color: var(--hcp-text-muted, #6b7280);
+    text-align: center;
+}
+
+.validation-notifications-item {
+    display: block;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--hcp-border-light, #e5e7eb);
+    color: var(--validation-green-contrast);
+    text-decoration: none;
+}
+
+.validation-notifications-item:hover,
+.validation-notifications-item:focus-visible {
+    background: var(--hcp-primary-light, #e8f5e3);
+    color: var(--validation-green-contrast);
+}
+
+.validation-notifications-item strong,
+.validation-notifications-item small {
+    display: block;
+}
+
+.validation-notifications-item small {
+    margin-top: 3px;
+    color: var(--hcp-text-muted, #6b7280);
+}
+
+.validation-new-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    border: 1px solid var(--hcp-primary, #80c52e);
+    border-radius: 10px;
+    background: var(--hcp-primary-light, #e8f5e3);
+    color: var(--validation-green-contrast);
+    font-weight: 700;
+}
+
+.validation-new-banner a {
+    color: inherit;
+    white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+    .validation-notifications-label {
+        display: none;
+    }
+
+    .validation-notifications-toggle {
+        padding: 8px;
+    }
+
+    .validation-new-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .occurrences-navbar .occurrences-brand-text,
+    .occurrences-navbar .occurrences-brand-divider {
+        display: none;
+    }
+}

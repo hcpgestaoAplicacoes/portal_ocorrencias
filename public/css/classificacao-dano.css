@@ -1,0 +1,466 @@
+
+/* ==========================================
+   Classificação do Dano - Portal HCP
+   ========================================== */
+
+.classificacao-dano-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    color: var(--hcp-text, #253746);
+}
+
+.classificacao-dano-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.classificacao-dano-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.classificacao-dano-heading-icon {
+    display: flex;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #edf4fb;
+    color: var(--hcp-primary, #245782);
+    font-size: 1.6rem;
+}
+
+.classificacao-dano-eyebrow {
+    color: var(--hcp-text-muted, #718096);
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+}
+
+.classificacao-dano-header h1 {
+    margin: 0.3rem 0;
+    color: var(--hcp-primary-dark, #194264);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+.classificacao-dano-header p {
+    margin: 0;
+    color: var(--hcp-text-muted, #718096);
+    font-size: 0.86rem;
+    line-height: 1.6;
+}
+
+.classificacao-dano-new {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.classificacao-dano-search-card,
+.classificacao-dano-list-card {
+    margin: 0 0 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--hcp-border-light, #e5eaf0);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(25, 50, 75, 0.035);
+}
+
+.classificacao-dano-section-heading {
+    padding: 1.25rem 1.5rem 0;
+}
+
+.classificacao-dano-section-heading h2,
+.classificacao-dano-list-header h2 {
+    margin: 0;
+    color: var(--hcp-primary-dark, #194264);
+    font-size: 1rem;
+    font-weight: 750;
+}
+
+.classificacao-dano-section-heading h2 i {
+    margin-right: 0.4rem;
+    color: var(--hcp-primary, #245782);
+}
+
+.classificacao-dano-section-heading p,
+.classificacao-dano-list-header p {
+    margin: 0.35rem 0 0;
+    color: var(--hcp-text-muted, #718096);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.classificacao-dano-search-form {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 170px auto;
+    align-items: end;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.classificacao-dano-search-field,
+.classificacao-dano-filter-field {
+    min-width: 0;
+}
+
+.classificacao-dano-search-form .hcp-form-label {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: var(--hcp-text, #344054);
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.classificacao-dano-search-form .hcp-form-control {
+    width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    border: 1px solid var(--hcp-border, #d7e0e8);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--hcp-text, #344054);
+    font-size: 0.85rem;
+}
+
+.classificacao-dano-search-form .hcp-form-control:focus {
+    border-color: var(--hcp-primary, #245782);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(36, 87, 130, 0.12);
+}
+
+.classificacao-dano-search-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.classificacao-dano-search-actions .hcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 43px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.classificacao-dano-search-actions .hcp-btn-outline {
+    border: 1px solid var(--hcp-border, #ced6df);
+    background: #fff;
+    color: var(--hcp-text, #263746);
+}
+
+.classificacao-dano-search-actions .hcp-btn-outline:hover {
+    border-color: var(--hcp-primary, #245782);
+    background: #f3f7fa;
+    color: var(--hcp-primary, #245782);
+}
+
+.classificacao-dano-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--hcp-border-light, #e5eaf0);
+}
+
+.classificacao-dano-record-count {
+    flex-shrink: 0;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--hcp-border-light, #e5eaf0);
+    border-radius: 8px;
+    background: #f8fafc;
+    color: var(--hcp-text-muted, #718096);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.classificacao-dano-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.classificacao-dano-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.classificacao-dano-table thead th {
+    padding: 0.9rem 1.5rem;
+    border-bottom: 1px solid var(--hcp-border-light, #e5eaf0);
+    background: #f8fafc;
+    color: #687789;
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.classificacao-dano-table tbody td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #edf0f4;
+    color: var(--hcp-text, #344054);
+    font-size: 0.85rem;
+    vertical-align: middle;
+}
+
+.classificacao-dano-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.classificacao-dano-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.classificacao-dano-table tbody tr:hover {
+    background: #f8fbfe;
+}
+
+.classificacao-dano-name {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.classificacao-dano-name-icon {
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #edf4fb;
+    color: var(--hcp-primary, #245782);
+    font-size: 1rem;
+}
+
+.classificacao-dano-actions-heading {
+    width: 210px;
+    text-align: right;
+}
+
+.classificacao-dano-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.classificacao-dano-action {
+    display: inline-flex;
+    min-height: 34px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.classificacao-dano-action-edit {
+    border-color: #c9dced;
+    background: #f0f6fc;
+    color: #245782;
+}
+
+.classificacao-dano-action-edit:hover {
+    border-color: #a6c5e0;
+    background: #e1eef9;
+    color: #194264;
+}
+
+.classificacao-dano-action-delete {
+    border-color: #f0cccc;
+    background: #fff5f5;
+    color: #b4232c;
+}
+
+.classificacao-dano-action-delete:hover {
+    border-color: #e5aaaa;
+    background: #ffe8e8;
+    color: #8f1d25;
+}
+
+.classificacao-dano-empty {
+    display: flex;
+    min-height: 260px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+.classificacao-dano-empty-icon {
+    display: flex;
+    width: 58px;
+    height: 58px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    border-radius: 16px;
+    background: #edf4fb;
+    color: var(--hcp-primary, #245782);
+    font-size: 1.7rem;
+}
+
+.classificacao-dano-empty h3 {
+    margin: 0;
+    color: var(--hcp-primary-dark, #194264);
+    font-size: 1rem;
+    font-weight: 750;
+}
+
+.classificacao-dano-empty p {
+    max-width: 440px;
+    margin: 0.5rem 0 1.25rem;
+    color: var(--hcp-text-muted, #718096);
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+
+.classificacao-dano-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid #f0c5c5;
+    border-radius: 10px;
+    background: #fff4f4;
+    color: #a52834;
+    font-size: 0.85rem;
+}
+
+.classificacao-dano-alert > i {
+    margin-top: 0.1rem;
+    font-size: 1.1rem;
+}
+
+.classificacao-dano-alert ul {
+    margin: 0.35rem 0 0;
+    padding-left: 1.1rem;
+}
+
+.classificacao-dano-alert-success {
+    border-color: #b7e2cc;
+    background: #effaf4;
+    color: #176c48;
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+    .classificacao-dano-search-form {
+        grid-template-columns: minmax(0, 1fr) 160px;
+    }
+
+    .classificacao-dano-search-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    .classificacao-dano-container {
+        padding-top: 1rem;
+        padding-bottom: 2rem;
+    }
+
+    .classificacao-dano-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .classificacao-dano-heading {
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .classificacao-dano-heading-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 11px;
+        font-size: 1.25rem;
+    }
+
+    .classificacao-dano-header h1 {
+        font-size: 1.45rem;
+    }
+
+    .classificacao-dano-header p {
+        font-size: 0.8rem;
+    }
+
+    .classificacao-dano-new {
+        width: 100%;
+    }
+
+    .classificacao-dano-section-heading {
+        padding: 1rem 1rem 0;
+    }
+
+    .classificacao-dano-search-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.85rem;
+        padding: 1rem;
+    }
+
+    .classificacao-dano-search-actions {
+        grid-column: auto;
+        flex-wrap: wrap;
+    }
+
+    .classificacao-dano-search-actions .hcp-btn {
+        width: 100%;
+    }
+
+    .classificacao-dano-list-header {
+        padding: 1rem;
+    }
+
+    .classificacao-dano-table {
+        min-width: 520px;
+    }
+
+    .classificacao-dano-table thead th,
+    .classificacao-dano-table tbody td {
+        padding: 0.8rem 1rem;
+    }
+
+    .classificacao-dano-row-actions {
+        gap: 0.35rem;
+    }
+
+    .classificacao-dano-action {
+        padding: 0.45rem;
+    }
+}

@@ -1,0 +1,453 @@
+/* =========================================================
+   CADASTRAR USUÁRIO — PORTAL HCP
+   CSS exclusivo da tela de cadastro.
+   ========================================================= */
+
+.usuario-cadastro-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    color: var(--hcp-text, #263746);
+    box-sizing: border-box;
+}
+
+.usuario-cadastro-container *,
+.usuario-cadastro-container *::before,
+.usuario-cadastro-container *::after {
+    box-sizing: border-box;
+}
+
+/* CABEÇALHO */
+
+.usuario-cadastro-container .usuario-cadastro-heading {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.usuario-cadastro-container .usuario-cadastro-heading-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.usuario-cadastro-container .usuario-cadastro-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    color: #80c52e;
+    font-size: 25px;
+}
+
+.usuario-cadastro-container .usuario-cadastro-eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: #80c52e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.usuario-cadastro-container .usuario-cadastro-heading h1 {
+    margin: 0;
+    color: #194264;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.usuario-cadastro-container .usuario-cadastro-heading p {
+    margin: 5px 0 0;
+    color: #6c7a89;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ALERTA DE VALIDAÇÃO */
+
+.usuario-cadastro-container .usuario-cadastro-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 16px 18px;
+    border: 1px solid #f0d58a;
+    border-radius: 10px;
+    background: #fff9e8;
+    color: #765719;
+}
+
+.usuario-cadastro-container .usuario-cadastro-alert-icon {
+    flex-shrink: 0;
+    padding-top: 2px;
+    font-size: 20px;
+}
+
+.usuario-cadastro-container .usuario-cadastro-alert-content {
+    min-width: 0;
+}
+
+.usuario-cadastro-container .usuario-cadastro-alert-content strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.usuario-cadastro-container .usuario-cadastro-alert-content p {
+    margin-bottom: 8px;
+}
+
+.usuario-cadastro-container .usuario-cadastro-alert-content ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+/* CARD */
+
+.usuario-cadastro-container .usuario-cadastro-card {
+    overflow: hidden;
+    margin-bottom: 24px;
+    border: 1px solid #e1e7ed;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(29, 53, 75, 0.05);
+}
+
+.usuario-cadastro-container .usuario-cadastro-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e8edf2;
+    background: #fff;
+}
+
+.usuario-cadastro-container .usuario-cadastro-card-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: #f0f5f9;
+    color: var(--hcp-primary, #245782);
+    font-size: 20px;
+}
+
+.usuario-cadastro-container .usuario-cadastro-card-header h2 {
+    margin: 0;
+    color: #263746;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.usuario-cadastro-container .usuario-cadastro-card-header p {
+    margin: 4px 0 0;
+    color: #748292;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.usuario-cadastro-container .usuario-cadastro-card-body {
+    padding: 26px 24px;
+}
+
+/* CAMPOS */
+
+.usuario-cadastro-container .usuario-cadastro-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 20px;
+}
+
+.usuario-cadastro-container .usuario-cadastro-group {
+    min-width: 0;
+}
+
+.usuario-cadastro-container .usuario-cadastro-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #34495b;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.usuario-cadastro-container .usuario-cadastro-required {
+    margin-left: 3px;
+    color: #c0392b;
+    font-weight: 700;
+}
+
+.usuario-cadastro-container .usuario-cadastro-control {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 43px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #ced6df;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #263746;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    box-shadow: none;
+    transition: border-color 0.2s ease;
+}
+
+.usuario-cadastro-container .usuario-cadastro-control:focus {
+    border-color: #80c52e;
+    background-color: #fff;
+    color: #263746;
+    outline: none;
+    box-shadow: none;
+}
+
+.usuario-cadastro-container .usuario-cadastro-control::placeholder {
+    color: #8996a3;
+    opacity: 1;
+}
+
+/* TEXTO AUXILIAR */
+
+.usuario-cadastro-container .usuario-cadastro-help {
+    display: block;
+    margin-top: 6px;
+    color: #748292;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* GESTÃO DE RISCO */
+
+.usuario-cadastro-container .usuario-cadastro-risk-wrapper {
+    margin-top: 12px;
+    padding: 11px 12px;
+    border: 1px solid #e1e7ed;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.usuario-cadastro-container .usuario-cadastro-risk-wrapper[hidden] {
+    display: none !important;
+}
+
+.usuario-cadastro-container .usuario-cadastro-risk-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: #34495b;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.usuario-cadastro-container .usuario-cadastro-risk-label .form-check-input {
+    float: none;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* ERRO DE CONFIRMAÇÃO DA SENHA */
+
+.usuario-cadastro-container #password_confirmation.is-invalid {
+    border-color: #dc3545 !important;
+    background-color: #fff !important;
+}
+
+.usuario-cadastro-container #password_confirmation.is-invalid:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.12) !important;
+}
+
+.usuario-cadastro-container .usuario-cadastro-password-error {
+    display: block;
+    margin-top: 7px;
+    color: #dc3545;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.usuario-cadastro-container .usuario-cadastro-password-error[hidden] {
+    display: none !important;
+}
+
+/* ANIMAÇÃO DA CONFIRMAÇÃO */
+
+@keyframes usuarioCadastroShake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-6px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(6px);
+    }
+}
+
+.usuario-cadastro-container #password_confirmation.usuario-cadastro-shake {
+    animation: usuarioCadastroShake 0.4s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .usuario-cadastro-container #password_confirmation.usuario-cadastro-shake {
+        animation: none;
+    }
+}
+
+/* RODAPÉ */
+
+.usuario-cadastro-container .usuario-cadastro-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #e8edf2;
+}
+
+.usuario-cadastro-container .usuario-cadastro-legend {
+    color: #748292;
+    font-size: 12px;
+}
+
+.usuario-cadastro-container .usuario-cadastro-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* BOTÕES OFICIAIS HCP */
+
+.usuario-cadastro-container .hcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.usuario-cadastro-container .hcp-btn-primary {
+    border-color: var(--hcp-primary, #245782);
+    background: var(--hcp-primary, #245782);
+    color: #fff;
+}
+
+.usuario-cadastro-container .hcp-btn-primary:hover {
+    border-color: var(--hcp-primary-dark, #194264);
+    background: var(--hcp-primary-dark, #194264);
+    color: #fff;
+}
+
+.usuario-cadastro-container .hcp-btn-outline {
+    border-color: #ced6df;
+    background: #fff;
+    color: #34495b;
+}
+
+.usuario-cadastro-container .hcp-btn-outline:hover {
+    border-color: var(--hcp-primary, #245782);
+    background: #f3f7fa;
+    color: var(--hcp-primary, #245782);
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+    .usuario-cadastro-container {
+        padding: 22px 15px 28px;
+    }
+
+    .usuario-cadastro-container .usuario-cadastro-heading h1 {
+        font-size: 21px;
+    }
+
+    .usuario-cadastro-container .usuario-cadastro-card-header {
+        padding: 18px;
+    }
+
+    .usuario-cadastro-container .usuario-cadastro-card-body {
+        padding: 22px 18px;
+    }
+
+    .usuario-cadastro-container .usuario-cadastro-fields {
+        gap: 20px 16px;
+    }
+}
+
+/* CELULAR */
+
+@media (max-width: 576px) {
+    .usuario-cadastro-container .usuario-cadastro-heading-content {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .usuario-cadastro-container .usuario-cadastro-heading-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+    }
+
+    .usuario-cadastro-container .usuario-cadastro-heading h1 {
+        font-size: 19px;
+    }
+
+    .usuario-cadastro-container .usuario-cadastro-heading p {
+        line-height: 1.5;
+    }
+
+    .usuario-cadastro-container .usuario-cadastro-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .usuario-cadastro-container .usuario-cadastro-footer {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .usuario-cadastro-container .usuario-cadastro-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .usuario-cadastro-container .usuario-cadastro-actions .hcp-btn {
+        width: 100%;
+    }
+}

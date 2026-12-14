@@ -1,0 +1,210 @@
+/* Ajustes visuais específicos da análise de evento.
+   A estrutura principal é compartilhada com acompanhamento-mensal.css. */
+
+.analise-evento-container .acompanhamento-header-icon {
+    background: #665095;
+}
+
+.analise-evento-container .acompanhamento-identificacao-icon,
+.analise-evento-container .acompanhamento-card-icon {
+    background: #f1edfb;
+    color: #665095;
+}
+
+.analise-evento-container .btn-hcp-success {
+    background: #665095;
+    border-color: #665095;
+}
+
+.analise-evento-container .btn-hcp-success:hover {
+    background: #503b7c;
+    border-color: #503b7c;
+}
+
+.analise-evento-container .select2-container--default .select2-selection--multiple {
+    min-height: 39px;
+    border: 1px solid var(--hcp-border-light);
+    border-radius: 6px;
+}
+
+.analise-evento-container .select2-container--default.select2-container--focus .select2-selection--multiple {
+    border-color: #665095;
+    box-shadow: 0 0 0 3px rgba(102, 80, 149, .12);
+}
+
+/* A análise de fatores contribuintes usa verde-petróleo para se distinguir da análise de evento. */
+.analise-fatores-container .acompanhamento-header-icon {
+    background: #0f766e;
+}
+
+.analise-fatores-container .acompanhamento-identificacao-icon,
+.analise-fatores-container .acompanhamento-card-icon {
+    background: #e8f6f4;
+    color: #0f766e;
+}
+
+.analise-fatores-container .btn-hcp-success {
+    background: #0f766e;
+    border-color: #0f766e;
+}
+
+.analise-fatores-container .btn-hcp-success:hover {
+    background: #0b5f59;
+    border-color: #0b5f59;
+}
+
+.analise-fatores-container .select2-container--default.select2-container--focus .select2-selection--multiple {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, .12);
+}
+
+.analise-ferramentas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.analise-ferramenta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border: 1px solid #ddd5ee;
+    border-radius: 6px;
+    color: #665095;
+    background: #f6f3fd;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.analise-ferramenta input {
+    accent-color: #665095;
+}
+
+.analise-ferramenta.indisponivel {
+    border-color: #e4e8ec;
+    color: #8a96a3;
+    background: #f8fafc;
+}
+
+.analise-fatores-container .analise-ferramenta.ativa {
+    border-color: #b9ded9;
+    color: #0f766e;
+    background: #edf9f7;
+}
+
+.analise-fatores-container .analise-ferramenta.ativa input {
+    accent-color: #0f766e;
+}
+
+/* A reunião de evento adverso recebe uma identidade própria em azul. */
+.reuniao-evento-container .acompanhamento-header-icon {
+    background: #2563a8;
+}
+
+.reuniao-evento-container .acompanhamento-identificacao-icon,
+.reuniao-evento-container .acompanhamento-card-icon {
+    background: #eaf2fb;
+    color: #2563a8;
+}
+
+.reuniao-evento-container .btn-hcp-success {
+    background: #2563a8;
+    border-color: #2563a8;
+}
+
+.reuniao-evento-container .btn-hcp-success:hover {
+    background: #1d4f86;
+    border-color: #1d4f86;
+}
+
+.reuniao-evento-container .select2-container--default.select2-container--focus .select2-selection--multiple {
+    border-color: #2563a8;
+    box-shadow: 0 0 0 3px rgba(37, 99, 168, .12);
+}
+
+/* A classificação de improcedência usa âmbar para sinalizar atenção antes da confirmação. */
+.improcedente-container .acompanhamento-header-icon {
+    background: #b45309;
+}
+
+.improcedente-container .acompanhamento-identificacao-icon,
+.improcedente-container .acompanhamento-card-icon {
+    background: #fff4e5;
+    color: #b45309;
+}
+
+.improcedente-container .btn-hcp-success {
+    background: #b45309;
+    border-color: #b45309;
+}
+
+.improcedente-container .btn-hcp-success:hover {
+    background: #8e4107;
+    border-color: #8e4107;
+}
+
+.improcedente-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    padding: 6px 10px;
+    color: #8e4107;
+    background: #fff4e5;
+    border: 1px solid #f4d4aa;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.improcedente-container .acompanhamento-field textarea[readonly] {
+    min-height: 96px;
+    resize: vertical;
+}
+
+/* A etapa de finalização usa verde para reforçar a conclusão do fluxo. */
+.finalizar-ocorrencia-container .acompanhamento-header-icon {
+    background: #198754;
+}
+
+.finalizar-ocorrencia-container .acompanhamento-identificacao-icon,
+.finalizar-ocorrencia-container .acompanhamento-card-icon {
+    background: #e9f7ef;
+    color: #198754;
+}
+
+.finalizar-ocorrencia-container .btn-hcp-success {
+    background: #198754;
+    border-color: #198754;
+}
+
+.finalizar-ocorrencia-container .btn-hcp-success:hover {
+    background: #146c43;
+    border-color: #146c43;
+}
+
+.finalizar-resumo,
+.finalizar-modal-alert {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 0 0 20px;
+    padding: 13px 14px;
+    color: #245c3f;
+    background: #edf9f1;
+    border: 1px solid #c7ead4;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.finalizar-resumo p,
+.finalizar-modal-alert {
+    margin-bottom: 0;
+}
+
+.finalizar-resumo i,
+.finalizar-modal-alert i {
+    color: #198754;
+    font-size: 16px;
+}

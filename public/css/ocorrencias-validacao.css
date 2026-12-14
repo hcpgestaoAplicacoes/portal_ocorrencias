@@ -1,0 +1,1292 @@
+/* ==========================================================
+   CONTAINER PRINCIPAL
+   ========================================================== */
+
+.ocorrencias-validacao-page {
+    width: 100%;
+    padding: 30px 24px 42px;
+    color: var(--hcp-text, #263746);
+}
+
+.ocorrencias-validacao-page .ov-content {
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+}
+
+
+/* ==========================================================
+   CABEÇALHO
+   ========================================================== */
+
+.ocorrencias-validacao-page .ov-page-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.ocorrencias-validacao-page .ov-heading-icon {
+    display: flex;
+    flex: 0 0 62px;
+    width: 62px;
+    height: 62px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(36, 87, 130, .12);
+    border-radius: 15px;
+    background-color: #edf3f8;
+    color: var(--hcp-primary, #245782);
+    font-size: 27px;
+}
+
+.ocorrencias-validacao-page .ov-heading-content {
+    min-width: 0;
+}
+
+.ocorrencias-validacao-page .ov-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--hcp-primary, #245782);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.25px;
+    text-transform: uppercase;
+}
+
+.ocorrencias-validacao-page .ov-title {
+    margin: 0;
+    color: var(--hcp-text, #263746);
+    font-size: 25px;
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+.ocorrencias-validacao-page .ov-subtitle {
+    margin: 6px 0 0;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Resumo da fila de trabalho */
+.ocorrencias-validacao-page .ov-workload-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.ocorrencias-validacao-page .ov-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 94px;
+    padding: 16px;
+    border: 1px solid var(--hcp-border-light, #e6eaf0);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(25, 48, 70, .04);
+}
+
+.ocorrencias-validacao-page .ov-summary-icon {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.ocorrencias-validacao-page .ov-summary-card > div {
+    display: grid;
+    min-width: 0;
+}
+
+.ocorrencias-validacao-page .ov-summary-label {
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ocorrencias-validacao-page .ov-summary-card strong {
+    margin: 1px 0;
+    color: var(--hcp-text, #263746);
+    font-size: 23px;
+    line-height: 1.15;
+}
+
+.ocorrencias-validacao-page .ov-summary-card small {
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 10px;
+}
+
+.ocorrencias-validacao-page .ov-summary-card-primary .ov-summary-icon {
+    background: #eaf3fb;
+    color: #245782;
+}
+
+.ocorrencias-validacao-page .ov-summary-card-warning .ov-summary-icon {
+    background: #fff4df;
+    color: #a16412;
+}
+
+.ocorrencias-validacao-page .ov-summary-card-neutral .ov-summary-icon {
+    background: #f0f3f6;
+    color: #5d6d7d;
+}
+
+
+/* ==========================================================
+   CARD DE PESQUISA E FILTROS
+   ========================================================== */
+
+.ocorrencias-validacao-page .ov-toolbar-card {
+    margin-bottom: 20px;
+    padding: 18px 20px;
+    border: 1px solid var(--hcp-border-light, #e6eaf0);
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(25, 48, 70, .04);
+}
+
+.ocorrencias-validacao-page .ov-toolbar-top,
+.ocorrencias-validacao-page .ov-toolbar-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.ocorrencias-validacao-page .ov-toolbar-bottom {
+    margin-top: 15px;
+    padding-top: 14px;
+    border-top: 1px solid var(--hcp-border-light, #e6eaf0);
+}
+
+
+/* ==========================================================
+   CAMPOS DE PESQUISA
+   Fundo sólido, sem transparência ou efeito glass.
+   ========================================================== */
+
+.ocorrencias-validacao-page .ov-search-form {
+    display: flex;
+    flex: 1;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 9px;
+}
+
+.ocorrencias-validacao-page .ov-search-field {
+    display: flex;
+    width: min(280px, 32%);
+    min-width: 190px;
+    height: 42px;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+
+    background-color: #ffffff;
+    border: 1px solid var(--hcp-border, #ced6df);
+    border-radius: 7px;
+    box-shadow: none;
+
+    color: var(--hcp-text-muted, #6c757d);
+    transition: border-color .2s ease;
+}
+
+.ocorrencias-validacao-page .ov-search-field > i {
+    flex: 0 0 auto;
+    color: var(--hcp-primary, #245782);
+    font-size: 15px;
+}
+
+.ocorrencias-validacao-page .ov-search-field .form-control {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+
+    color: var(--hcp-text, #263746);
+    font-size: 13px;
+}
+
+.ocorrencias-validacao-page .ov-search-field .form-control::placeholder {
+    color: #929ca6;
+    opacity: 1;
+}
+
+.ocorrencias-validacao-page .ov-search-field .form-control:focus {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.ocorrencias-validacao-page .ov-search-field:focus-within {
+    background-color: #ffffff;
+    border-color: var(--hcp-primary, #245782);
+    box-shadow: 0 0 0 2px rgba(36, 87, 130, .08);
+}
+
+
+/* ==========================================================
+   BOTÕES
+   ========================================================== */
+
+.ocorrencias-validacao-page .ov-btn {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 14px;
+
+    border-radius: 7px;
+    box-shadow: none;
+
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: background-color .18s ease,
+                border-color .18s ease,
+                color .18s ease;
+}
+
+.ocorrencias-validacao-page .ov-btn:focus-visible,
+.ocorrencias-validacao-page .ov-view-link:focus-visible,
+.ocorrencias-validacao-page .ov-column-option:focus-within {
+    outline: 3px solid rgba(36, 87, 130, .28);
+    outline-offset: 2px;
+}
+
+.ocorrencias-validacao-page .ov-btn-primary {
+    border: 1px solid var(--hcp-primary, #245782);
+    background-color: var(--hcp-primary, #245782);
+    color: #ffffff;
+}
+
+.ocorrencias-validacao-page .ov-btn-primary:hover {
+    border-color: var(--hcp-primary-dark, #194264);
+    background-color: var(--hcp-primary-dark, #194264);
+    color: #ffffff;
+}
+
+.ocorrencias-validacao-page .ov-btn-secondary {
+    border: 1px solid var(--hcp-border, #ced6df);
+    background-color: #ffffff;
+    color: var(--hcp-text, #263746);
+}
+
+.ocorrencias-validacao-page .ov-btn-secondary:hover {
+    border-color: var(--hcp-primary, #245782);
+    background-color: #f5f8fb;
+    color: var(--hcp-primary, #245782);
+}
+
+.ocorrencias-validacao-page .ov-search-form .ov-btn-primary {
+    min-height: 42px;
+    padding: 0 18px;
+}
+
+.ocorrencias-validacao-page .ov-toolbar-top > .ov-btn-secondary {
+    min-height: 42px;
+}
+
+
+/* ==========================================================
+   INFORMAÇÕES DA PESQUISA
+   ========================================================== */
+
+.ocorrencias-validacao-page .ov-results-context {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 12px;
+}
+
+.ocorrencias-validacao-page .ov-results-context i {
+    color: var(--hcp-primary, #245782);
+    font-size: 15px;
+}
+
+
+/* ==========================================================
+   BOTÃO DE FILTRO DE COLUNAS
+   ========================================================== */
+
+.ocorrencias-validacao-page .ov-columns-dropdown {
+    position: relative;
+}
+
+.ocorrencias-validacao-page .ov-btn-filter {
+    border: 1px solid #cbd8e4;
+    background-color: #f5f8fb;
+    color: var(--hcp-primary, #245782);
+}
+
+.ocorrencias-validacao-page .ov-btn-filter:hover,
+.ocorrencias-validacao-page .ov-btn-filter[aria-expanded="true"] {
+    border-color: var(--hcp-primary, #245782);
+    background-color: #eaf1f7;
+    color: var(--hcp-primary-dark, #194264);
+}
+
+.ocorrencias-validacao-page .ov-filter-chevron {
+    margin-left: 3px;
+    font-size: 10px;
+}
+
+
+/* ==========================================================
+   DROPDOWN DE SELEÇÃO DE COLUNAS
+   ========================================================== */
+
+.ocorrencias-validacao-page .ov-columns-menu {
+    z-index: 1055;
+    width: 300px;
+    max-height: 390px;
+    overflow-y: auto;
+    margin-top: 7px;
+    padding: 8px;
+
+    border: 1px solid var(--hcp-border-light, #e6eaf0);
+    border-radius: 9px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 22px rgba(25, 48, 70, .12);
+}
+
+.ocorrencias-validacao-page .ov-columns-menu .dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 10px;
+
+    color: var(--hcp-text, #263746);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.ocorrencias-validacao-page .ov-columns-menu .dropdown-header i {
+    color: var(--hcp-primary, #245782);
+    font-size: 15px;
+}
+
+.ocorrencias-validacao-page .ov-columns-menu .dropdown-divider {
+    margin: 5px 0 7px;
+    border-color: var(--hcp-border-light, #e6eaf0);
+}
+
+.ocorrencias-validacao-page .ov-column-option {
+    display: flex;
+    min-height: 35px;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 7px 10px;
+
+    border-radius: 6px;
+    color: var(--hcp-text, #263746);
+    cursor: pointer;
+    font-size: 12px;
+
+    transition: background-color .15s ease;
+}
+
+.ocorrencias-validacao-page .ov-column-option:hover {
+    background-color: #f3f6f9;
+}
+
+.ocorrencias-validacao-page .ov-column-option input {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    margin: 0;
+    accent-color: var(--hcp-primary, #245782);
+    cursor: pointer;
+}
+
+
+/* ==========================================================
+   CARD DA LISTAGEM
+   ========================================================== */
+
+.ocorrencias-validacao-page .ov-list-card {
+    overflow: visible;
+    border: 1px solid var(--hcp-border-light, #e6eaf0);
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(25, 48, 70, .045);
+}
+
+.ocorrencias-validacao-page .ov-list-card-header {
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+
+    border-bottom: 1px solid var(--hcp-border-light, #e6eaf0);
+    background-color: #ffffff;
+}
+
+.ocorrencias-validacao-page .ov-list-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ocorrencias-validacao-page .ov-list-icon {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+    background-color: #edf3f8;
+    color: var(--hcp-primary, #245782);
+    font-size: 18px;
+}
+
+.ocorrencias-validacao-page .ov-list-heading h2 {
+    margin: 0;
+    color: var(--hcp-text, #263746);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.ocorrencias-validacao-page .ov-list-heading p {
+    margin: 4px 0 0;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 11px;
+}
+
+.ocorrencias-validacao-page .ov-list-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+
+    border: 1px solid #d9e3ec;
+    border-radius: 20px;
+    background-color: #f5f8fb;
+    color: var(--hcp-primary, #245782);
+
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+
+/* ==========================================================
+   TABELA
+   ========================================================== */
+
+.ocorrencias-validacao-page .ov-table-scroll {
+    width: 100%;
+    overflow: auto;
+    border-radius: 0 0 10px 10px;
+}
+
+.ocorrencias-validacao-page .ov-table {
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    color: var(--hcp-text, #263746);
+    font-size: 12px;
+}
+
+.ocorrencias-validacao-page .ov-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+
+    padding: 13px 14px;
+
+    border-bottom: 1px solid var(--hcp-border-light, #e6eaf0);
+    background-color: #f3f6f9;
+
+    color: #46596b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .35px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ocorrencias-validacao-page .ov-table tbody td {
+    min-height: 52px;
+    padding: 12px 14px;
+
+    border-bottom: 1px solid #edf0f3;
+    background-color: #ffffff;
+
+    color: var(--hcp-text, #263746);
+    font-size: 12px;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+.ocorrencias-validacao-page .ov-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ocorrencias-validacao-page .ov-table tbody tr:hover td {
+    background-color: #f8fafc;
+}
+
+
+/* ==========================================================
+   CÉLULA DO NÚMERO DA OCORRÊNCIA
+   ========================================================== */
+
+.ocorrencias-validacao-page .ov-number-cell {
+    min-width: 115px;
+    white-space: nowrap;
+}
+
+.ocorrencias-validacao-page .ov-number-cell strong {
+    color: var(--hcp-primary-dark, #194264);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.ocorrencias-validacao-page .ov-view-link {
+    display: inline-flex;
+    width: 27px;
+    height: 27px;
+    align-items: center;
+    justify-content: center;
+    margin-right: 7px;
+
+    border: 1px solid #d9e3ec;
+    border-radius: 6px;
+    background-color: #f5f8fb;
+
+    color: var(--hcp-primary, #245782);
+    text-decoration: none;
+}
+
+.ocorrencias-validacao-page .ov-view-link:hover {
+    border-color: var(--hcp-primary, #245782);
+    background-color: #eaf1f7;
+}
+
+
+/* ==========================================================
+   DATAS E PRAZOS
+   ========================================================== */
+
+.ocorrencias-validacao-page .ov-date-value {
+    display: block;
+    white-space: nowrap;
+}
+
+.ocorrencias-validacao-page .ov-date-label {
+    display: block;
+    margin-bottom: 1px;
+    color: #8795a3;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+}
+
+.ocorrencias-validacao-page .ov-date-separator {
+    display: block;
+    margin-top: 3px;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+
+/* ==========================================================
+   AÇÕES DA TABELA
+   ========================================================== */
+
+.ocorrencias-validacao-page .ov-action-cell {
+    min-width: 145px;
+}
+
+.ocorrencias-validacao-page .ov-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 170px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+.ocorrencias-validacao-page .ov-status-waiting {
+    border: 1px solid #dce3ea;
+    background-color: #f6f8fa;
+    color: #687786;
+}
+
+.ocorrencias-validacao-page .ov-btn-validate {
+    min-height: 32px;
+    padding: 6px 10px;
+
+    border: 1px solid var(--hcp-primary, #245782);
+    background-color: var(--hcp-primary, #245782);
+    color: #ffffff;
+
+    font-size: 11px;
+}
+
+.ocorrencias-validacao-page .ov-btn-validate:hover {
+    border-color: var(--hcp-primary-dark, #194264);
+    background-color: var(--hcp-primary-dark, #194264);
+    color: #ffffff;
+}
+
+.ocorrencias-validacao-page .ov-btn-pending {
+    min-height: 32px;
+    padding: 6px 10px;
+
+    border: 1px solid #e6c98e;
+    background-color: #fff8e8;
+    color: #8a5b12;
+
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.ocorrencias-validacao-page .ov-btn-pending:hover {
+    border-color: #d9b66e;
+    background-color: #fff2d4;
+    color: #70480d;
+}
+
+.ocorrencias-validacao-page .ov-decision-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 180px;
+    padding: 5px 8px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.ocorrencias-validacao-page .ov-decision-monitoring {
+    border-color: #c9e6e0;
+    background: #edf9f6;
+    color: #227466;
+}
+
+.ocorrencias-validacao-page .ov-decision-analysis {
+    border-color: #d9d1f0;
+    background: #f4f1fd;
+    color: #69549b;
+}
+
+.ocorrencias-validacao-page .ov-decision-meeting {
+    border-color: #d5e2ef;
+    background: #f1f7fc;
+    color: #2b638d;
+}
+
+
+/* ==========================================================
+   ESTADO VAZIO
+   ========================================================== */
+
+.ocorrencias-validacao-page .ov-empty-state {
+    padding: 42px 20px !important;
+    text-align: center;
+}
+
+.ocorrencias-validacao-page .ov-empty-state > * {
+    display: block;
+}
+
+.ocorrencias-validacao-page .ov-empty-icon {
+    margin-bottom: 9px;
+    color: #9aa8b5;
+    font-size: 28px;
+}
+
+.ocorrencias-validacao-page .ov-empty-state strong {
+    color: var(--hcp-text, #263746);
+    font-size: 13px;
+}
+
+.ocorrencias-validacao-page .ov-empty-state span:last-child {
+    margin-top: 4px;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 11px;
+}
+
+
+/* ==========================================================
+   RODAPÉ DO CARD
+   ========================================================== */
+
+.ocorrencias-validacao-page .ov-list-card-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+
+    border-top: 1px solid var(--hcp-border-light, #e6eaf0);
+    background-color: #ffffff;
+
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 11px;
+}
+
+.ocorrencias-validacao-page .ov-list-card-footer i {
+    color: var(--hcp-primary, #245782);
+    font-size: 14px;
+}
+
+.ov-export-feedback {
+    min-height: 1.25rem;
+    margin: 12px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ov-export-feedback[data-type="success"] {
+    color: #1d6b45;
+}
+
+.ov-export-feedback[data-type="error"] {
+    color: #a13232;
+}
+
+
+/* ==========================================================
+   RESPONSIVIDADE — TABLETS
+   ========================================================== */
+
+@media (max-width: 900px) {
+    .ocorrencias-validacao-page {
+        padding: 24px 16px 34px;
+    }
+
+    .ocorrencias-validacao-page .ov-toolbar-top {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .ocorrencias-validacao-page .ov-toolbar-top > .ov-btn {
+        align-self: flex-start;
+    }
+
+    .ocorrencias-validacao-page .ov-search-form {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .ocorrencias-validacao-page .ov-search-field {
+        flex: 1 1 220px;
+        width: auto;
+    }
+
+    .ocorrencias-validacao-page .ov-workload-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================
+   RESPONSIVIDADE — DISPOSITIVOS MÓVEIS
+   ========================================================== */
+
+@media (max-width: 600px) {
+    .ocorrencias-validacao-page {
+        padding: 20px 12px 28px;
+    }
+
+    .ocorrencias-validacao-page .ov-page-heading {
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .ocorrencias-validacao-page .ov-heading-icon {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .ocorrencias-validacao-page .ov-title {
+        font-size: 20px;
+    }
+
+    .ocorrencias-validacao-page .ov-subtitle {
+        font-size: 12px;
+    }
+
+    .ocorrencias-validacao-page .ov-toolbar-card {
+        padding: 14px;
+    }
+
+    .ocorrencias-validacao-page .ov-search-form {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .ocorrencias-validacao-page .ov-search-field {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .ocorrencias-validacao-page .ov-search-form .ov-btn {
+        width: 100%;
+    }
+
+    .ocorrencias-validacao-page .ov-toolbar-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ocorrencias-validacao-page .ov-columns-dropdown,
+    .ocorrencias-validacao-page .ov-btn-filter {
+        width: 100%;
+    }
+
+    .ocorrencias-validacao-page .ov-columns-menu {
+        width: min(300px, calc(100vw - 48px));
+    }
+
+    .ocorrencias-validacao-page .ov-list-card-header {
+        align-items: flex-start;
+        padding: 14px;
+    }
+
+    .ocorrencias-validacao-page .ov-list-tag {
+        display: none;
+    }
+
+    .ocorrencias-validacao-page .ov-list-card-footer {
+        align-items: flex-start;
+        padding: 11px 14px;
+    }
+}
+
+
+/* =========================================
+   MODAL DE EXPORTAÇÃO - PORTAL HCP
+========================================= */
+
+/* Estrutura principal */
+.ocorrencias-validacao-page ~ .ov-export-modal,
+.ov-export-modal {
+    --ov-modal-bg: #ffffff;
+}
+
+.ov-export-modal .modal-dialog {
+    max-width: 760px;
+}
+
+.ov-export-modal .modal-content {
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 1px solid var(--hcp-border-light) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 35px rgba(38, 55, 70, 0.16) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: hidden;
+}
+
+/* Cabeçalho */
+.ov-export-modal .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 24px;
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--hcp-border-light) !important;
+    backdrop-filter: none !important;
+}
+
+.ov-export-modal-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ov-export-modal-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #edf3f8 !important;
+    border: 1px solid #dce7f0;
+    border-radius: 9px;
+    color: var(--hcp-primary);
+    font-size: 20px;
+}
+
+.ov-export-modal-heading h5 {
+    margin: 0 0 5px;
+    color: var(--hcp-text);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.ov-export-modal-heading p {
+    margin: 0;
+    color: var(--hcp-text-muted);
+    font-size: 12px;
+}
+
+/* Corpo */
+.ov-export-modal .modal-body {
+    padding: 24px;
+    background: #ffffff !important;
+}
+
+/* Informação */
+.ov-export-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 15px;
+    margin-bottom: 24px;
+    background: #f5f8fb !important;
+    border: 1px solid var(--hcp-border-light);
+    border-radius: 7px;
+    color: var(--hcp-text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ov-export-info i {
+    flex-shrink: 0;
+    color: var(--hcp-primary);
+    font-size: 16px;
+}
+
+/* Cabeçalho dos campos */
+.ov-export-selection-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.ov-export-selection-header h6 {
+    margin: 0 0 4px;
+    color: var(--hcp-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ov-export-selection-header span {
+    color: var(--hcp-text-muted);
+    font-size: 11px;
+}
+
+.ov-export-select-all {
+    padding: 5px 0;
+    border: 0;
+    background: transparent !important;
+    color: var(--hcp-primary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ov-export-select-all:hover {
+    color: var(--hcp-primary-dark);
+    text-decoration: underline;
+}
+
+/* Campos */
+.ov-export-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ov-export-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 12px;
+
+    background: #ffffff !important;
+    border: 1px solid var(--hcp-border-light) !important;
+    border-radius: 7px;
+
+    color: var(--hcp-text);
+    font-size: 12px;
+    cursor: pointer;
+
+    backdrop-filter: none !important;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+
+.ov-export-field:hover {
+    background: #f7f9fb !important;
+    border-color: var(--hcp-primary) !important;
+}
+
+.ov-export-field input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: var(--hcp-primary);
+    cursor: pointer;
+}
+
+/* Resumo da seleção */
+.ov-export-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 13px 15px;
+
+    background: #f5f8fb !important;
+    border: 1px solid var(--hcp-border-light);
+    border-radius: 7px;
+
+    color: var(--hcp-text-muted);
+    font-size: 12px;
+}
+
+.ov-export-summary i {
+    color: var(--hcp-primary);
+    font-size: 16px;
+}
+
+.ov-export-summary strong {
+    color: var(--hcp-text);
+}
+
+/* Rodapé */
+.ov-export-modal .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    padding: 16px 24px;
+
+    background: #ffffff !important;
+    border-top: 1px solid var(--hcp-border-light) !important;
+}
+
+/* Fundo externo do modal */
+.modal-backdrop.show {
+    opacity: .45 !important;
+    backdrop-filter: none !important;
+}
+
+/* Remove efeitos de transparência internos */
+.ov-export-modal *,
+.ov-export-modal *::before,
+.ov-export-modal *::after {
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .ov-export-modal .modal-dialog {
+        margin: 12px;
+    }
+
+    .ov-export-modal .modal-header,
+    .ov-export-modal .modal-body {
+        padding: 18px;
+    }
+
+    .ov-export-modal .modal-footer {
+        padding: 14px 18px;
+    }
+
+    .ov-export-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================
+   ALINHAMENTO DOS BOTÕES DA TOOLBAR
+========================================= */
+
+.ocorrencias-validacao-page .ov-toolbar-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.ocorrencias-validacao-page .ov-toolbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.ocorrencias-validacao-page .ov-toolbar-actions .ov-columns-dropdown {
+    width: auto;
+    flex: 0 0 auto;
+}
+
+.ocorrencias-validacao-page .ov-toolbar-actions > .btn,
+.ocorrencias-validacao-page .ov-toolbar-actions .dropdown > .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .ocorrencias-validacao-page .ov-toolbar-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ocorrencias-validacao-page .ov-toolbar-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+
+/* =========================================
+   BOTÕES DO MODAL DE EXPORTAÇÃO
+========================================= */
+
+.ov-export-modal .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.ov-export-modal .modal-footer .ov-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 9px 17px;
+
+    border-radius: 7px !important;
+    box-shadow: none !important;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+
+/* Botão cancelar */
+.ov-export-modal .modal-footer .ov-btn-secondary {
+    color: var(--hcp-text);
+    background: #ffffff !important;
+    border: 1px solid var(--hcp-border) !important;
+}
+
+.ov-export-modal .modal-footer .ov-btn-secondary:hover {
+    background: #f5f7f9 !important;
+    border-color: var(--hcp-primary) !important;
+    color: var(--hcp-primary);
+}
+
+/* Botão exportar */
+.ov-export-modal .modal-footer .ov-btn-export {
+    color: #ffffff !important;
+    background: var(--hcp-primary) !important;
+    border: 1px solid var(--hcp-primary) !important;
+}
+
+.ov-export-modal .modal-footer .ov-btn-export:hover:not(:disabled) {
+    color: #ffffff !important;
+    background: var(--hcp-primary-dark) !important;
+    border-color: var(--hcp-primary-dark) !important;
+}
+
+.ov-export-modal .modal-footer .ov-btn-export:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    box-shadow: none !important;
+}
+
+/* Feedback da exportação */
+.ov-export-feedback {
+    display: none;
+    margin: 14px 0 0;
+    padding: 12px 15px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.ov-export-feedback:not(:empty) {
+    display: block;
+}
+
+/* Sucesso */
+.ov-export-feedback[data-type="success"] {
+    color: #198754;
+    background: #f0f8f3;
+    border-color: #c9e7d4;
+}
+
+/* Erro */
+.ov-export-feedback[data-type="error"] {
+    color: #dc3545;
+    background: #fff5f5;
+    border-color: #f1cccc;
+}
+
+/* Informação */
+.ov-export-feedback[data-type="info"] {
+    color: var(--hcp-primary);
+    background: #f2f6fa;
+    border-color: #d8e4ef;
+}

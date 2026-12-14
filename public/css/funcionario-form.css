@@ -1,0 +1,412 @@
+/* =========================================================
+   CABEÇALHO
+   ========================================================= */
+
+.funcionario-form-container .funcionario-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.funcionario-form-container .funcionario-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.funcionario-form-container .funcionario-form-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border: 1px solid #d4e8da;
+    border-radius: 10px;
+    background: #edf7f0;
+    color: var(--hcp-primary);
+    font-size: 24px;
+}
+
+.funcionario-form-container .funcionario-form-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--hcp-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.funcionario-form-container .funcionario-form-header h1 {
+    margin: 0;
+    color: #263b2e;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.funcionario-form-container .funcionario-form-header p {
+    margin: 6px 0 0;
+    color: var(--hcp-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   ALERTA DE VALIDAÇÃO
+   ========================================================= */
+
+.funcionario-form-container .funcionario-form-alert {
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    border: 1px solid #f0d9a7;
+    border-radius: 8px;
+    background: #fff9e9;
+    color: #75551b;
+}
+
+.funcionario-form-container .funcionario-form-alert-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.funcionario-form-container .funcionario-form-alert-title i {
+    font-size: 17px;
+}
+
+.funcionario-form-container .funcionario-form-alert ul {
+    margin: 0;
+    padding-left: 27px;
+}
+
+.funcionario-form-container .funcionario-form-alert li {
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+/* =========================================================
+   CARD DO FORMULÁRIO
+   ========================================================= */
+
+.funcionario-form-container .funcionario-form-card {
+    overflow: hidden;
+    border: 1px solid var(--hcp-border);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgb(0 0 0 / 4%);
+}
+
+.funcionario-form-container .funcionario-form-card-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--hcp-border);
+    background: #fff;
+}
+
+.funcionario-form-container .funcionario-form-card-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.funcionario-form-container .funcionario-form-card-title > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: #edf7f0;
+    color: var(--hcp-primary);
+    font-size: 21px;
+}
+
+.funcionario-form-container .funcionario-form-card-title h2 {
+    margin: 0;
+    color: #263b2e;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.funcionario-form-container .funcionario-form-card-title p {
+    margin: 4px 0 0;
+    color: var(--hcp-muted);
+    font-size: 13px;
+}
+
+.funcionario-form-container .funcionario-form-card-body {
+    padding: 26px 24px;
+}
+
+/* =========================================================
+   CAMPOS DO FORMULÁRIO
+   ========================================================= */
+
+.funcionario-form-container .funcionario-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 24px;
+}
+
+.funcionario-form-container .funcionario-form-field {
+    min-width: 0;
+}
+
+.funcionario-form-container .funcionario-form-field-full {
+    grid-column: 1 / -1;
+}
+
+.funcionario-form-container .funcionario-form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--hcp-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.funcionario-form-container .funcionario-form-required {
+    margin-left: 3px;
+    color: #b42318;
+    font-weight: 800;
+}
+
+.funcionario-form-container .funcionario-form-control {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--hcp-text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.funcionario-form-container .funcionario-form-control::placeholder {
+    color: #94a3b8;
+}
+
+.funcionario-form-container .funcionario-form-control:hover {
+    border-color: #a8b5ad;
+}
+
+.funcionario-form-container .funcionario-form-control:focus {
+    border-color: var(--hcp-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(25 135 84 / 12%);
+}
+
+.funcionario-form-container .funcionario-form-control.is-invalid {
+    border-color: #b42318;
+}
+
+.funcionario-form-container .invalid-feedback {
+    display: block;
+    margin-top: 5px;
+    color: #b42318;
+    font-size: 12px;
+}
+
+/* =========================================================
+   RODAPÉ E BOTÕES
+   ========================================================= */
+
+.funcionario-form-container .funcionario-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hcp-border);
+}
+
+.funcionario-form-container .hcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 17px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.funcionario-form-container .hcp-btn i {
+    font-size: 15px;
+}
+
+.funcionario-form-container .hcp-btn-primary {
+    border-color: var(--hcp-primary);
+    background: var(--hcp-primary);
+    color: #fff;
+}
+
+.funcionario-form-container .hcp-btn-primary:hover {
+    border-color: var(--hcp-primary-dark);
+    background: var(--hcp-primary-dark);
+    color: #fff;
+}
+
+.funcionario-form-container .hcp-btn-outline {
+    border-color: #ced4da;
+    background: #fff;
+    color: #495057;
+}
+
+.funcionario-form-container .hcp-btn-outline:hover {
+    border-color: #adb5bd;
+    background: #f8f9fa;
+    color: #343a40;
+}
+
+.funcionario-form-container .hcp-btn:focus-visible {
+    outline: 3px solid rgb(25 135 84 / 20%);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+    .funcionario-form-container {
+        padding: 24px 16px 32px;
+    }
+
+    .funcionario-form-container .funcionario-form-header {
+        margin-bottom: 22px;
+    }
+
+    .funcionario-form-container .funcionario-form-heading {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .funcionario-form-container .funcionario-form-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 9px;
+        font-size: 21px;
+    }
+
+    .funcionario-form-container .funcionario-form-header h1 {
+        font-size: 22px;
+    }
+
+    .funcionario-form-container .funcionario-form-header p {
+        font-size: 13px;
+    }
+
+    .funcionario-form-container .funcionario-form-card-header {
+        padding: 18px;
+    }
+
+    .funcionario-form-container .funcionario-form-card-body {
+        padding: 22px 18px;
+    }
+
+    .funcionario-form-container .funcionario-form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .funcionario-form-container .funcionario-form-field-full {
+        grid-column: auto;
+    }
+
+    .funcionario-form-container .funcionario-form-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .funcionario-form-container .hcp-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .funcionario-form-container {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .funcionario-form-container .funcionario-form-eyebrow {
+        font-size: 10px;
+    }
+
+    .funcionario-form-container .funcionario-form-header h1 {
+        font-size: 20px;
+    }
+
+    .funcionario-form-container .funcionario-form-card-title h2 {
+        font-size: 15px;
+    }
+}
+
+
+/* =========================================================
+   CORREÇÃO DOS INPUTS - FUNDO SÓLIDO HCP
+   ========================================================= */
+
+.funcionario-form-container input.funcionario-form-control,
+.funcionario-form-container input.form-control.funcionario-form-control,
+.funcionario-form-container select.funcionario-form-control,
+.funcionario-form-container textarea.funcionario-form-control {
+    background: #fff !important;
+    background-color: #fff !important;
+    background-image: none !important;
+    opacity: 1 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none;
+    border: 1px solid var(--hcp-border, #ced6df);
+    color: var(--hcp-text, #263746);
+}
+
+/* Estado de foco */
+
+.funcionario-form-container input.funcionario-form-control:focus,
+.funcionario-form-container select.funcionario-form-control:focus,
+.funcionario-form-container textarea.funcionario-form-control:focus {
+    background: #fff !important;
+    background-color: #fff !important;
+    border-color: var(--hcp-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(36, 87, 130, 0.12);
+}
+
+/* Placeholder */
+
+.funcionario-form-container input.funcionario-form-control::placeholder,
+.funcionario-form-container textarea.funcionario-form-control::placeholder {
+    color: #98a3af;
+    opacity: 1;
+}
+
+/* Campos com erro */
+
+.funcionario-form-container input.funcionario-form-control.is-invalid,
+.funcionario-form-container select.funcionario-form-control.is-invalid,
+.funcionario-form-container textarea.funcionario-form-control.is-invalid {
+    background: #fff !important;
+    border-color: var(--hcp-danger, #dc3545);
+}

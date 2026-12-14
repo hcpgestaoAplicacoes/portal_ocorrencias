@@ -1,0 +1,66 @@
+.listagem-paginacao nav {
+    display: flex;
+    width: 100%;
+    justify-content: flex-end;
+}
+
+.listagem-paginacao .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.listagem-paginacao .page-item .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px;
+    margin: 0;
+    padding: 7px 11px;
+    border: 1px solid #d8e2eb;
+    border-radius: 7px;
+    background: #fff;
+    background-image: none;
+    color: var(--hcp-primary, #245782);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    box-shadow: none;
+    text-shadow: none;
+    filter: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.listagem-paginacao .page-item:not(.active):not(.disabled) .page-link:hover {
+    border-color: #a9c4d8;
+    background: #edf4f9;
+    color: var(--hcp-primary-dark, #194264);
+}
+
+.listagem-paginacao .page-item.active .page-link {
+    border-color: var(--hcp-primary, #245782);
+    background: var(--hcp-primary, #245782);
+    color: #fff;
+}
+
+.listagem-paginacao .page-item.disabled .page-link {
+    border-color: #e0e6ec;
+    background: #f2f5f8;
+    color: #8a98a7;
+}
+
+.listagem-paginacao .page-item .page-link:focus-visible {
+    outline: 2px solid var(--hcp-primary, #245782);
+    outline-offset: 2px;
+    box-shadow: none;
+}

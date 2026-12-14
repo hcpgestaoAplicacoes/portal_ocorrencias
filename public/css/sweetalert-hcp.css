@@ -1,0 +1,61 @@
+.hcp-alert-popup {
+    width: min(calc(100vw - 32px), 480px);
+    padding: 24px 26px 22px;
+    border: 1px solid #e2e9e4;
+    border-top: 4px solid #65b345;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 20px 55px rgba(31, 56, 49, .18);
+}
+
+.hcp-alert-error { border-top-color: #dc2626; }
+.hcp-alert-warning { border-top-color: #e6a23c; }
+
+.hcp-alert-popup .swal2-icon { margin: 6px auto 18px; }
+.hcp-alert-popup .swal2-title {
+    padding: 0;
+    color: #25352e;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.hcp-alert-popup .swal2-html-container {
+    margin: 12px 0 20px;
+    color: #4b5b52;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.hcp-alert-content p { margin: 0; }
+.hcp-alert-content ul {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    text-align: left;
+}
+.hcp-alert-content li + li { margin-top: 7px; }
+.hcp-alert-popup .swal2-actions { gap: 9px; margin: 0; }
+.hcp-alert-button {
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 19px;
+    border: 1px solid #347b43;
+    border-radius: 7px;
+    background: #347b43;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.hcp-alert-button:hover { border-color: #286736; background: #286736; }
+.hcp-alert-button:focus-visible {
+    outline: 3px solid rgba(52, 123, 67, .3);
+    outline-offset: 2px;
+}
+.hcp-alert-button-danger { border-color: #b73b33; background: #b73b33; }
+.hcp-alert-button-danger:hover { border-color: #962b26; background: #962b26; }
+.hcp-alert-button-secondary { border-color: #cbd5ce; background: #fff; color: #355243; }
+.hcp-alert-button-secondary:hover { border-color: #a8b8ac; background: #f3f7f4; }
+
+@media (max-width: 480px) {
+    .hcp-alert-popup { padding: 21px 18px 19px; }
+    .hcp-alert-popup .swal2-title { font-size: 19px; }
+}

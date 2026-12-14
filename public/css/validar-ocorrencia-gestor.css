@@ -1,0 +1,98 @@
+.vg-page .validacao-card-header h2 {
+    margin: 0;
+    color: var(--hcp-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.vg-page .validacao-field .form-control[readonly] {
+    text-overflow: ellipsis;
+}
+
+.vg-page .validacao-anexo span {
+    color: var(--hcp-text-muted);
+    font-size: 13px;
+}
+
+.vg-context {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+    padding: 16px 20px;
+    border: 1px solid #d7e8cc;
+    border-left: 4px solid var(--hcp-primary);
+    border-radius: 9px;
+    background: #f8fcf5;
+}
+
+.vg-context > i { color: #477b2c; font-size: 21px; }
+.vg-context > div { display: grid; gap: 2px; }
+.vg-context > div span { color: var(--hcp-text-muted); font-size: 11px; }
+.vg-context > div strong { color: var(--hcp-text); font-size: 16px; }
+.vg-context-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #e9f5e0;
+    color: #3f732a;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.vg-finalizacao .validacao-card-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 20px;
+}
+.vg-finalizacao p { margin: 0; color: var(--hcp-text-muted); font-size: 13px; }
+.vg-finalizar-button { flex-shrink: 0; }
+
+.vg-modal .modal-content {
+    overflow: hidden;
+    border: 1px solid #d9e7d2;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 20px 55px rgba(31, 56, 49, .18);
+}
+.vg-modal .modal-header,
+.vg-modal .modal-footer { padding: 17px 22px; border-color: #e3eddd; }
+.vg-modal .modal-header { align-items: flex-start; gap: 15px; }
+.vg-modal .modal-footer { background: #f8fcf5; }
+.vg-modal-heading { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.vg-modal-heading > span {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--hcp-primary-light, #e8f5e3);
+    color: #3f732a;
+    font-size: 20px;
+}
+.vg-modal-heading small { color: #3f732a; font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+.vg-modal-heading h2 { margin: 2px 0 0; color: var(--hcp-text); font-size: 18px; font-weight: 700; }
+.vg-modal-heading p { margin: 4px 0 0; color: var(--hcp-text-muted); font-size: 12px; }
+.vg-modal .modal-body { padding: 22px 22px 4px; }
+.vg-modal .validacao-field small { display: block; margin-top: 6px; color: var(--hcp-text-muted); font-size: 11px; }
+.vg-modal .validacao-field .form-control:focus {
+    border-color: var(--hcp-primary);
+    box-shadow: 0 0 0 3px rgba(var(--hcp-primary-rgb, 128, 197, 46), .18);
+}
+.vg-modal .modal-footer .btn-hcp { min-height: 38px; }
+
+@media (max-width: 650px) {
+    .vg-page .validacao-header { align-items: flex-start; }
+    .vg-context { flex-wrap: wrap; }
+    .vg-context-tag { margin-left: 0; }
+    .vg-finalizacao .validacao-card-body { align-items: flex-start; flex-direction: column; }
+    .vg-modal .modal-header,
+    .vg-modal .modal-footer { padding: 15px; }
+    .vg-modal .modal-body { padding: 18px 15px 2px; }
+}

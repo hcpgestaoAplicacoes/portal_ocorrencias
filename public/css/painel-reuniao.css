@@ -1,0 +1,23 @@
+.painel-reuniao-container {
+    max-width: 920px;
+}
+
+.painel-reuniao-container .acompanhamento-card-body {
+    padding-bottom: 3px;
+}
+
+.painel-reuniao-container .acompanhamento-field textarea.form-control {
+    min-height: 112px;
+}
+
+.painel-reuniao-container .acompanhamento-field textarea#ata_descricao {
+    min-height: 144px;
+}
+
+.painel-reuniao-container .acompanhamento-field .form-control.is-invalid {
+    border-color: var(--hcp-danger, #dc3545);
+}
+
+.painel-reuniao-container .acompanhamento-field .invalid-feedback {
+    font-size: 12px;
+}

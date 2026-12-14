@@ -1,0 +1,162 @@
+/* Alteração de ocorrência — complemento ao registronotificacao-form.css */
+.alterar-ocorrencia-container {
+    max-width: 1100px;
+}
+
+.alterar-header {
+    justify-content: space-between;
+}
+
+.alterar-page-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.alterar-page-title {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.3;
+    color: var(--hcp-text, #263746);
+    font-weight: 700;
+}
+
+.alterar-page-subtitle {
+    margin: 7px 0 0;
+    font-size: 14px;
+    color: var(--hcp-text-muted, #6c757d);
+}
+
+.alterar-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.alterar-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    background: #f8fafc;
+    border: 1px solid var(--hcp-border-light, #e6eaf0);
+    border-radius: 12px;
+}
+
+.alterar-identificacao-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.alterar-identificacao-info span {
+    font-size: 12px;
+    color: var(--hcp-text-muted, #6c757d);
+}
+
+.alterar-identificacao-info strong {
+    font-size: 16px;
+    color: var(--hcp-text, #263746);
+    overflow-wrap: anywhere;
+}
+
+.alterar-ocorrencia-container .notificacao-section-header>div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.alterar-ocorrencia-container .notificacao-section-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.alterar-ocorrencia-container .notificacao-section-header p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: var(--hcp-text-muted, #6c757d);
+}
+
+.alterar-ocorrencia-container .notificacao-form-group {
+    margin-bottom: 0;
+}
+
+.alterar-ocorrencia-container .row.g-3 {
+    row-gap: 22px !important;
+}
+
+.alterar-ocorrencia-container .notificacao-form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--hcp-text, #263746);
+}
+
+.alterar-ocorrencia-container textarea.hcp-form-control {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.alterar-ocorrencia-container .select2-container {
+    width: 100% !important;
+    max-width: 100%;
+}
+
+.alterar-ocorrencia-container .alterar-ocorrencia-anexo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    border: 1px solid var(--hcp-border-light, #e6eaf0);
+    border-radius: 8px;
+    background: #f8fafc;
+    color: var(--hcp-primary, #245782);
+    font-size: 13px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.alterar-ocorrencia-container .alterar-ocorrencia-anexo:hover {
+    background: #eaf1f7;
+}
+
+.alterar-ocorrencia-container .alterar-ocorrencia-add-anexo {
+    align-self: flex-start;
+}
+
+.alterar-ocorrencia-container [hidden] {
+    display: none !important;
+}
+
+@media(max-width:767px) {
+    .alterar-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .alterar-page-title {
+        font-size: 22px;
+    }
+
+    .alterar-page-subtitle {
+        font-size: 13px;
+    }
+
+    .alterar-voltar {
+        align-self: flex-start;
+    }
+
+    .alterar-identificacao {
+        padding: 14px;
+    }
+
+    .alterar-ocorrencia-container .row.g-3 {
+        row-gap: 18px !important;
+    }
+}
+
+.notificacao-field-help {
+    color:red;
+}

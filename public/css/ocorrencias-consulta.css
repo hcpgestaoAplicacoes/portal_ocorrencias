@@ -1,0 +1,417 @@
+.ocorrencias-validacao-page .oc-metrics {
+    margin-bottom: 20px;
+    padding: 22px;
+    border: 1px solid #e1e9f0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f5f9fc, #ffffff 62%);
+}
+
+.ocorrencias-validacao-page .oc-metrics-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.ocorrencias-validacao-page .oc-metrics-heading h2 {
+    margin: 0;
+    color: #263746;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.ocorrencias-validacao-page .oc-metrics-heading p {
+    margin: 5px 0 0;
+    color: #617383;
+    font-size: 12px;
+}
+
+.ocorrencias-validacao-page .oc-metrics-total {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 9px 13px;
+    border-radius: 999px;
+    background: #e9f2f9;
+    color: #245782;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.ocorrencias-validacao-page .oc-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 12px;
+}
+
+.ocorrencias-validacao-page .oc-metric-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 112px;
+    padding: 16px;
+    border: 1px solid #e4eaf0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(25, 48, 70, .04);
+}
+
+.ocorrencias-validacao-page .oc-metric-icon {
+    display: grid;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 10px;
+    background: #eaf3fb;
+    color: #245782;
+    font-size: 17px;
+}
+
+.ocorrencias-validacao-page .oc-metric-body {
+    min-width: 0;
+    flex: 1;
+}
+
+.ocorrencias-validacao-page .oc-metric-label {
+    display: block;
+    min-height: 30px;
+    color: #415366;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ocorrencias-validacao-page .oc-metric-values {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 5px 0 10px;
+}
+
+.ocorrencias-validacao-page .oc-metric-values strong {
+    color: #263746;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.ocorrencias-validacao-page .oc-metric-values span {
+    color: #617383;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.ocorrencias-validacao-page .oc-metric-track,
+.ocorrencias-validacao-page .oc-metric-track > span {
+    display: block;
+    height: 5px;
+    border-radius: 999px;
+}
+
+.ocorrencias-validacao-page .oc-metric-track {
+    background: #e9eff4;
+}
+
+.ocorrencias-validacao-page .oc-metric-track > span {
+    background: #3976a7;
+}
+
+.ocorrencias-validacao-page .oc-metric-card-muted .oc-metric-icon {
+    background: #f0f3f6;
+    color: #647585;
+}
+
+.ocorrencias-validacao-page .oc-metric-card-muted .oc-metric-track > span {
+    background: #91a0ad;
+}
+
+.ocorrencias-validacao-page .oc-metrics-empty {
+    padding: 20px;
+    border: 1px dashed #d9e3eb;
+    border-radius: 10px;
+    color: #617383;
+    font-size: 13px;
+}
+
+.ocorrencias-validacao-page .oc-metrics-empty i {
+    margin-right: 7px;
+}
+
+@media (max-width: 650px) {
+    .ocorrencias-validacao-page .oc-metrics { padding: 16px; }
+    .ocorrencias-validacao-page .oc-metrics-heading { flex-direction: column; }
+    .ocorrencias-validacao-page .oc-metrics-grid { grid-template-columns: 1fr; }
+}
+
+/* Filtros da consulta */
+.ocorrencias-validacao-page .oc-record-menu {
+    width: 270px;
+    padding: 8px;
+    border: 1px solid #dfe7ee;
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(25, 48, 70, .14);
+}
+
+.ocorrencias-validacao-page .oc-record-menu .dropdown-header {
+    color: #617383;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+}
+
+.ocorrencias-validacao-page .oc-record-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 7px;
+    color: #263746;
+}
+
+.ocorrencias-validacao-page .oc-record-menu .dropdown-item:hover,
+.ocorrencias-validacao-page .oc-record-menu .dropdown-item:focus {
+    background: #edf4f9;
+}
+
+.ocorrencias-validacao-page .oc-record-menu .dropdown-item > i {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 8px;
+    background: #e7f0f7;
+    color: #245782;
+}
+
+.ocorrencias-validacao-page .oc-record-menu .dropdown-item span {
+    display: grid;
+    gap: 2px;
+}
+
+.ocorrencias-validacao-page .oc-record-menu .dropdown-item strong { font-size: 12px; }
+.ocorrencias-validacao-page .oc-record-menu .dropdown-item small { color: #617383; font-size: 11px; }
+
+.oc-filter-modal .modal-content {
+    overflow: hidden;
+    border: 1px solid #dfe7ee;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 20px 55px rgba(25, 48, 70, .18);
+    backdrop-filter: none;
+}
+
+.oc-filter-modal .modal-header,
+.oc-filter-modal .modal-footer {
+    padding: 18px 22px;
+    border-color: #e6ebf0;
+    background: #fff;
+}
+
+.oc-filter-modal .modal-header { align-items: flex-start; gap: 16px; }
+.oc-filter-modal .oc-filter-heading { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.oc-filter-modal .oc-filter-heading-icon {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid #dce7f0;
+    border-radius: 10px;
+    background: #edf3f8;
+    color: #245782;
+    font-size: 19px;
+}
+.oc-filter-modal .modal-header h2 { margin: 0; color: #263746; font-size: 20px; font-weight: 750; }
+.oc-filter-modal .modal-header p { margin: 5px 0 0; color: #617383; font-size: 12px; }
+.oc-filter-modal .modal-body { min-height: 0; padding: 20px 22px; overflow-y: auto; background: #fff; }
+.oc-filter-modal .modal-footer { gap: 8px; background: #f8fafc; }
+
+.oc-filter-modal .oc-filter-section {
+    margin: 0 0 19px;
+    padding: 0 0 19px;
+    border: 0;
+    border-bottom: 1px solid #e6ebf0;
+}
+
+.oc-filter-modal .oc-filter-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.oc-filter-modal .oc-filter-section legend { float: none; width: auto; margin-bottom: 14px; color: #245782; font-size: 13px; font-weight: 750; }
+.oc-filter-modal .oc-filter-section legend i { margin-right: 6px; }
+.oc-filter-modal .oc-filter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+.oc-filter-modal .oc-filter-field,
+.oc-filter-modal .oc-filter-range { display: grid; align-content: start; gap: 6px; min-width: 0; color: #415366; font-size: 12px; font-weight: 650; }
+.oc-filter-modal .oc-filter-label { display: block; }
+.oc-filter-modal .oc-filter-date-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.oc-filter-modal .oc-filter-date-pair label { display: grid; gap: 5px; min-width: 0; font-size: 11px; }
+.oc-filter-modal .form-control,
+.oc-filter-modal .form-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 11px;
+    border: 1px solid #ccd8e3;
+    border-radius: 7px;
+    background-color: #fff;
+    color: #263746;
+    font-size: 12px;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+.oc-filter-modal .form-select:not([multiple]) { box-shadow: none; }
+.oc-filter-modal .form-control:focus,
+.oc-filter-modal .form-select:focus { border-color: #3976a7; box-shadow: 0 0 0 3px rgba(57, 118, 167, .12); }
+.oc-filter-modal .oc-filter-checks { display: grid; gap: 7px; padding: 9px 11px; border: 1px solid #dfe7ee; border-radius: 7px; }
+.oc-filter-modal .oc-filter-checks label { display: flex; align-items: center; gap: 7px; font-weight: 500; cursor: pointer; }
+.oc-filter-modal .oc-filter-checks input { accent-color: #245782; }
+
+@media (max-width: 650px) {
+    .oc-filter-modal .oc-filter-grid { grid-template-columns: 1fr; }
+    .oc-filter-modal .modal-header,
+    .oc-filter-modal .modal-body,
+    .oc-filter-modal .modal-footer { padding: 16px; }
+    .oc-filter-modal .modal-footer { justify-content: stretch; }
+    .oc-filter-modal .modal-footer .btn { flex: 1 1 auto; }
+    .oc-filter-modal .modal-footer .ov-btn-primary { flex-basis: 100%; }
+    .oc-filter-modal .oc-filter-heading-icon { display: none; }
+    .ocorrencias-validacao-page .ov-toolbar-actions { flex-wrap: wrap; }
+}
+
+.oc-filter-modal .ov-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: #245782;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.oc-filter-modal .modal-footer .ov-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.oc-filter-modal .modal-footer .ov-btn-secondary {
+    border: 1px solid #cbd8e4;
+    background: #fff;
+    color: #245782;
+}
+
+.oc-filter-modal .modal-footer .ov-btn-primary {
+    border: 1px solid #245782;
+    background: #245782;
+    color: #fff;
+}
+
+.oc-filter-modal .modal-footer .ov-btn-primary:hover { background: #194264; }
+
+/* Cores das deliberações, alinhadas às etiquetas da tela de validação */
+.ocorrencias-validacao-page .oc-decision-1 {
+    --oc-decision-ink: #227466;
+    --oc-decision-border: #c9e6e0;
+    --oc-decision-tint: #edf9f6;
+    --oc-decision-hover: #e3f4ef;
+}
+
+.ocorrencias-validacao-page .oc-decision-2 {
+    --oc-decision-ink: #69549b;
+    --oc-decision-border: #d9d1f0;
+    --oc-decision-tint: #f4f1fd;
+    --oc-decision-hover: #ede7fb;
+}
+
+.ocorrencias-validacao-page .oc-decision-3 {
+    --oc-decision-ink: #2b638d;
+    --oc-decision-border: #d5e2ef;
+    --oc-decision-tint: #f1f7fc;
+    --oc-decision-hover: #e8f1fa;
+}
+
+.ocorrencias-validacao-page .oc-decision-4 {
+    --oc-decision-ink: #9b3b42;
+    --oc-decision-border: #eed2d5;
+    --oc-decision-tint: #fff3f3;
+    --oc-decision-hover: #fce8e9;
+}
+
+.ocorrencias-validacao-page .oc-decision-5 {
+    --oc-decision-ink: #2f6b55;
+    --oc-decision-border: #cde3d8;
+    --oc-decision-tint: #f0f8f4;
+    --oc-decision-hover: #e6f3ec;
+}
+
+.ocorrencias-validacao-page .oc-decision-6 {
+    --oc-decision-ink: #1f6f8b;
+    --oc-decision-border: #cde2ea;
+    --oc-decision-tint: #eff8fb;
+    --oc-decision-hover: #e3f2f7;
+}
+
+.ocorrencias-validacao-page .oc-decision-other {
+    --oc-decision-ink: #647585;
+    --oc-decision-border: #dce3e8;
+    --oc-decision-tint: #f6f8fa;
+    --oc-decision-hover: #eef2f5;
+}
+
+.ocorrencias-validacao-page .oc-metric-card[class*="oc-decision-"] {
+    border-color: var(--oc-decision-border);
+    border-left: 4px solid var(--oc-decision-ink);
+    background: linear-gradient(135deg, var(--oc-decision-tint), #fff 74%);
+}
+
+.ocorrencias-validacao-page .oc-metric-card[class*="oc-decision-"] .oc-metric-icon {
+    background: var(--oc-decision-tint);
+    color: var(--oc-decision-ink);
+}
+
+.ocorrencias-validacao-page .oc-metric-card[class*="oc-decision-"] .oc-metric-values strong,
+.ocorrencias-validacao-page .oc-metric-card[class*="oc-decision-"] .oc-metric-label {
+    color: var(--oc-decision-ink);
+}
+
+.ocorrencias-validacao-page .oc-metric-card[class*="oc-decision-"] .oc-metric-track > span {
+    background: var(--oc-decision-ink);
+}
+
+.ocorrencias-validacao-page .ov-table tbody tr.oc-row td {
+    --bs-table-accent-bg: transparent;
+    background-color: var(--oc-decision-tint);
+}
+
+.ocorrencias-validacao-page .ov-table tbody tr.oc-row:hover td {
+    background-color: var(--oc-decision-hover);
+}
+
+.ocorrencias-validacao-page .ov-table tbody tr.oc-row td:first-child {
+    border-left: 4px solid var(--oc-decision-ink);
+}
+
+.ocorrencias-validacao-page .ov-table tbody tr.oc-row td:first-child b,
+.ocorrencias-validacao-page .ov-table tbody tr.oc-row td:first-child a {
+    color: var(--oc-decision-ink);
+}
+
+.ocorrencias-validacao-page .oc-decision-label {
+    display: inline-flex;
+    max-width: 220px;
+    padding: 5px 9px;
+    border: 1px solid var(--oc-decision-border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--oc-decision-ink);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.35;
+}

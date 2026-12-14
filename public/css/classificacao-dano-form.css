@@ -1,0 +1,417 @@
+
+/* =========================================
+   Cadastro de Classificação do Dano
+   Padrão visual HCP
+========================================= */
+
+.classificacao-dano-form-container {
+    padding-top: 32px;
+    padding-bottom: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Cabeçalho */
+
+.classificacao-dano-form-heading {
+    margin-bottom: 28px;
+}
+
+.classificacao-dano-form-heading-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.classificacao-dano-form-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    background: rgba(36, 87, 130, 0.10);
+    color: var(--hcp-primary, #245782);
+    font-size: 28px;
+}
+
+.classificacao-dano-form-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--hcp-primary, #245782);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.classificacao-dano-form-heading h1 {
+    margin: 0;
+    color: var(--hcp-text, #263746);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.classificacao-dano-form-heading p {
+    margin: 7px 0 0;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 14px;
+}
+
+/* Mensagens */
+
+.classificacao-dano-form-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    border-radius: 10px;
+}
+
+.classificacao-dano-form-alert-icon {
+    font-size: 19px;
+    padding-top: 1px;
+}
+
+.classificacao-dano-form-alert strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.classificacao-dano-form-alert ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.classificacao-dano-form-alert li + li {
+    margin-top: 3px;
+}
+
+/* Card */
+
+.classificacao-dano-form-card {
+    overflow: hidden;
+    border: 1px solid var(--hcp-border-light, #e6eaf0);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(28, 48, 70, 0.05);
+}
+
+.classificacao-dano-form-card-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--hcp-border-light, #e6eaf0);
+    background: #fff;
+}
+
+.classificacao-dano-form-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #f0f5f9;
+    color: var(--hcp-primary, #245782);
+    font-size: 21px;
+}
+
+.classificacao-dano-form-card-header h2 {
+    margin: 0;
+    color: var(--hcp-text, #263746);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.classificacao-dano-form-card-header p {
+    margin: 5px 0 0;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 13px;
+}
+
+.classificacao-dano-form-card .hcp-card-body {
+    padding: 28px 26px;
+}
+
+/* Campos */
+
+.classificacao-dano-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.classificacao-dano-form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.classificacao-dano-form-field .hcp-form-label {
+    margin-bottom: 9px;
+    color: var(--hcp-text, #263746);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.classificacao-dano-required {
+    margin-left: 3px;
+    color: var(--hcp-danger, #dc3545);
+}
+
+.classificacao-dano-form-field .hcp-form-control {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid var(--hcp-border, #ced6df);
+    border-radius: 8px;
+    color: var(--hcp-text, #263746);
+    background-color: #fff;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.classificacao-dano-form-field .hcp-form-control::placeholder {
+    color: #98a3af;
+}
+
+.classificacao-dano-form-field .hcp-form-control:focus {
+    border-color: var(--hcp-primary, #245782);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(36, 87, 130, 0.12);
+}
+
+.classificacao-dano-form-field .hcp-form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+.classificacao-dano-form-textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.classificacao-dano-form-help {
+    display: block;
+    margin-top: 7px;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Botões */
+
+.classificacao-dano-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid var(--hcp-border-light, #e6eaf0);
+}
+
+.classificacao-dano-form-actions .hcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.classificacao-dano-form-actions .hcp-btn-primary {
+    border: 1px solid var(--hcp-primary, #245782);
+    background: var(--hcp-primary, #245782);
+    color: #fff;
+}
+
+.classificacao-dano-form-actions .hcp-btn-primary:hover {
+    border-color: var(--hcp-primary-dark, #194264);
+    background: var(--hcp-primary-dark, #194264);
+    color: #fff;
+}
+
+.classificacao-dano-form-actions .hcp-btn-outline {
+    border: 1px solid var(--hcp-border, #ced6df);
+    background: #fff;
+    color: var(--hcp-text, #263746);
+}
+
+.classificacao-dano-form-actions .hcp-btn-outline:hover {
+    border-color: var(--hcp-primary, #245782);
+    background: #f3f7fa;
+    color: var(--hcp-primary, #245782);
+}
+
+/* Rodapé */
+
+.classificacao-dano-form-footer {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 17px;
+    color: var(--hcp-text-muted, #6c757d);
+    font-size: 12px;
+}
+
+.classificacao-dano-form-footer i {
+    color: var(--hcp-primary, #245782);
+}
+
+.classificacao-dano-form-footer span {
+    color: var(--hcp-danger, #dc3545);
+    font-weight: 700;
+}
+
+/* Responsividade */
+
+@media (max-width: 576px) {
+    .classificacao-dano-form-container {
+        padding: 22px 14px 30px;
+    }
+
+    .classificacao-dano-form-heading-content {
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .classificacao-dano-form-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        font-size: 23px;
+    }
+
+    .classificacao-dano-form-heading h1 {
+        font-size: 21px;
+    }
+
+    .classificacao-dano-form-heading p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .classificacao-dano-form-card-header {
+        padding: 18px 16px;
+    }
+
+    .classificacao-dano-form-card .hcp-card-body {
+        padding: 22px 16px;
+    }
+
+    .classificacao-dano-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .classificacao-dano-form-actions .hcp-btn {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   Exclusão de Classificação do Dano
+========================================= */
+
+.classificacao-dano-delete-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    background: #fff0f0;
+    color: #c0392b;
+    font-size: 27px;
+}
+
+.classificacao-dano-delete-section-icon {
+    background: #fff0f0;
+    color: #c0392b;
+}
+
+.classificacao-dano-delete-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 26px;
+    padding: 17px 18px;
+    border: 1px solid #f1cccc;
+    border-radius: 10px;
+    background: #fff8f8;
+    color: #842029;
+}
+
+.classificacao-dano-delete-warning > i {
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 21px;
+}
+
+.classificacao-dano-delete-warning strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.classificacao-dano-delete-warning p {
+    margin: 0;
+    color: #75464a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.classificacao-dano-delete-readonly {
+    background-color: #f5f7f9 !important;
+    color: #536171 !important;
+    cursor: default;
+}
+
+.classificacao-dano-delete-readonly:focus {
+    border-color: var(--hcp-border, #ced6df) !important;
+    box-shadow: none !important;
+}
+
+.classificacao-dano-form-actions .classificacao-dano-delete-button {
+    border: 1px solid #c0392b;
+    background: #c0392b;
+    color: #fff;
+}
+
+.classificacao-dano-form-actions .classificacao-dano-delete-button:hover {
+    border-color: #962d22;
+    background: #962d22;
+    color: #fff;
+}
+
+.classificacao-dano-delete-footer i {
+    color: #168477;
+}
+
+@media (max-width: 576px) {
+    .classificacao-dano-delete-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        font-size: 23px;
+    }
+
+    .classificacao-dano-delete-warning {
+        padding: 14px;
+    }
+}
+

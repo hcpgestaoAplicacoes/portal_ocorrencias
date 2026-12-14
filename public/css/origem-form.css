@@ -1,0 +1,431 @@
+
+/* =========================================================
+   FORMULÁRIO DE ORIGEM — PADRÃO HCP
+   ========================================================= */
+
+.origem-form-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px 40px;
+}
+
+/* Cabeçalho */
+
+.origem-form-heading {
+    margin-bottom: 28px;
+}
+
+.origem-form-heading-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.origem-form-icon {
+    display: flex;
+    flex: 0 0 62px;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 14px;
+    background: #eaf1f7;
+    color: var(--hcp-primary, #245782);
+    font-size: 28px;
+}
+
+.origem-form-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--hcp-primary, #245782);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.origem-form-heading h1 {
+    margin: 0 0 6px;
+    color: var(--hcp-text, #263746);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.origem-form-heading p {
+    margin: 0;
+    color: var(--hcp-text-muted, #6c7a89);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Alerta de validação */
+
+.origem-form-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    border: 1px solid #f1c6c9;
+    border-radius: 10px;
+    background: #fff5f5;
+    color: #842029;
+}
+
+.origem-form-alert-icon {
+    flex-shrink: 0;
+    padding-top: 2px;
+    font-size: 20px;
+}
+
+.origem-form-alert strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.origem-form-alert p {
+    margin: 0 0 8px;
+    font-size: 13px;
+}
+
+.origem-form-alert ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+}
+
+/* Card */
+
+.origem-form-card {
+    overflow: hidden;
+    border: 1px solid var(--hcp-border-light, #e5eaf0);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgb(30 55 80 / 5%);
+}
+
+.origem-form-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--hcp-border-light, #e5eaf0);
+}
+
+.origem-form-section-icon {
+    display: flex;
+    flex: 0 0 42px;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #f0f5f9;
+    color: var(--hcp-primary, #245782);
+    font-size: 20px;
+}
+
+.origem-form-card-header h2 {
+    margin: 0 0 4px;
+    color: var(--hcp-text, #263746);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.origem-form-card-header p {
+    margin: 0;
+    color: var(--hcp-text-muted, #6c7a89);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.origem-form-card-body {
+    padding: 24px;
+}
+
+/* Campos */
+
+.origem-form-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+}
+
+.origem-form-field {
+    min-width: 0;
+}
+
+.origem-form-field .hcp-form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--hcp-text, #263746);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.origem-form-required {
+    color: #dc3545;
+    font-weight: 700;
+}
+
+.origem-form-field .hcp-form-control {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--hcp-border, #ced6df);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--hcp-text, #263746);
+    font-size: 14px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.origem-form-field .hcp-form-control:focus {
+    border-color: var(--hcp-primary, #245782);
+    outline: 0;
+    box-shadow: 0 0 0 3px rgb(36 87 130 / 12%);
+}
+
+.origem-form-field .hcp-form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+.origem-form-field .invalid-feedback {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+.origem-form-help {
+    display: block;
+    margin-top: 7px;
+    color: var(--hcp-text-muted, #6c7a89);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Rodapé */
+
+.origem-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hcp-border-light, #e5eaf0);
+}
+
+.origem-form-required-note {
+    margin: 0;
+    color: var(--hcp-text-muted, #6c7a89);
+    font-size: 12px;
+}
+
+/* Botões: padrão HCP */
+
+.origem-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.origem-form-actions .hcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+
+.origem-form-actions .hcp-btn-primary {
+    border: 1px solid var(--hcp-primary, #245782);
+    background: var(--hcp-primary, #245782);
+    color: #fff;
+}
+
+.origem-form-actions .hcp-btn-primary:hover {
+    border-color: var(--hcp-primary-dark, #194264);
+    background: var(--hcp-primary-dark, #194264);
+    color: #fff;
+}
+
+.origem-form-actions .hcp-btn-outline {
+    border: 1px solid var(--hcp-border, #ced6df);
+    background: #fff;
+    color: var(--hcp-text, #263746);
+}
+
+.origem-form-actions .hcp-btn-outline:hover {
+    border-color: var(--hcp-primary, #245782);
+    background: #f3f7fa;
+    color: var(--hcp-primary, #245782);
+}
+
+/* Responsividade */
+
+@media (max-width: 576px) {
+    .origem-form-container {
+        padding: 24px 14px 30px;
+    }
+
+    .origem-form-heading-content {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .origem-form-icon {
+        flex-basis: 48px;
+        width: 48px;
+        height: 48px;
+        border-radius: 11px;
+        font-size: 22px;
+    }
+
+    .origem-form-heading h1 {
+        font-size: 21px;
+    }
+
+    .origem-form-card-header {
+        padding: 17px;
+    }
+
+    .origem-form-card-body {
+        padding: 18px;
+    }
+
+    .origem-form-footer {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .origem-form-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .origem-form-actions .hcp-btn {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   EXCLUSÃO DE ORIGEM — PADRÃO HCP
+   ========================================================= */
+
+.origem-delete-icon {
+    background: #fff0f0;
+    color: #c62828;
+}
+
+.origem-delete-section-icon {
+    background: #fff0f0;
+    color: #c62828;
+}
+
+/* Campo somente para consulta */
+
+.origem-delete-container .origem-form-field .hcp-form-control[readonly] {
+    background-color: #f6f8fa;
+    border-color: var(--hcp-border-light, #e5eaf0);
+    color: var(--hcp-text, #263746);
+    cursor: default;
+}
+
+/* Aviso de confirmação */
+
+.origem-delete-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 16px 18px;
+    border: 1px solid #f0c36d;
+    border-radius: 10px;
+    background: #fff8e8;
+    color: #79540b;
+}
+
+.origem-delete-warning > i {
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 20px;
+}
+
+.origem-delete-warning strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.origem-delete-warning p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.origem-delete-note {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    color: var(--hcp-text-muted, #6c7a89);
+    font-size: 12px;
+}
+
+/* Botão de exclusão */
+
+.origem-form-actions .hcp-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 1px solid #c62828;
+    border-radius: 8px;
+    background: #c62828;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+
+.origem-form-actions .hcp-btn-danger:hover {
+    border-color: #a61f1f;
+    background: #a61f1f;
+    color: #fff;
+}
+
+.origem-form-actions .hcp-btn-danger:focus-visible {
+    outline: 3px solid rgb(198 40 40 / 25%);
+    outline-offset: 2px;
+}
+
+/* Responsividade */
+
+@media (max-width: 576px) {
+    .origem-delete-warning {
+        padding: 14px;
+    }
+
+    .origem-form-actions .hcp-btn-danger {
+        width: 100%;
+    }
+}

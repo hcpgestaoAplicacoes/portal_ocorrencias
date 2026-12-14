@@ -1,0 +1,79 @@
+.aeg-review-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 18px;
+    padding: 16px 18px;
+    border: 1px solid #ebd4a8;
+    border-left: 4px solid #bd842a;
+    border-radius: 9px;
+    background: #fffaf0;
+}
+
+.aeg-review-icon {
+    display: grid;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 8px;
+    background: #f8e9c9;
+    color: #8a5a16;
+    font-size: 17px;
+}
+
+.aeg-review-content {
+    min-width: 0;
+}
+
+.aeg-review-eyebrow {
+    display: block;
+    margin-bottom: 3px;
+    color: #8a5a16;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.aeg-review-content h2 {
+    margin: 0 0 8px;
+    color: #573e1f;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.aeg-review-content p {
+    margin: 0;
+    color: #514638;
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.aeg-guidance, .aeg-form-card { margin-bottom: 16px; border: 1px solid #dfe6e8; border-radius: 10px; background: #fff; box-shadow: 0 3px 12px rgba(31, 56, 49, .035); }
+.aeg-card-heading { display: flex; align-items: center; gap: 12px; padding: 15px 18px; border-bottom: 1px solid #e7ede7; background: #fbfcfb; }
+.aeg-card-icon { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border-radius: 7px; background: #eef6e9; color: #4b7a34; font-size: 16px; }
+.aeg-card-heading h2 { margin: 0; color: #263746; font-size: 15px; font-weight: 750; }
+.aeg-guidance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 18px; }
+.aeg-guidance-block { display: flex; align-items: flex-start; gap: 11px; padding: 14px; border: 1px solid #e4ebe6; border-radius: 8px; background: #fafcf9; }
+.aeg-guidance-number { display: grid; flex: 0 0 28px; width: 28px; height: 28px; place-items: center; border-radius: 6px; background: #e6f3df; color: #46752d; font-size: 11px; font-weight: 800; }
+.aeg-guidance-block h3 { margin: 2px 0 8px; color: #344554; font-size: 13px; font-weight: 750; }
+.aeg-guidance-block ul { margin: 0; padding-left: 17px; }
+.aeg-guidance-block li, .aeg-guidance-block p { margin: 0 0 6px; color: #52616b; font-size: 12px; line-height: 1.5; }
+.aeg-guidance-block li:last-child, .aeg-guidance-block p:last-child { margin-bottom: 0; }
+.aeg-form-body { padding: 18px; }
+.aeg-form-body label { display: block; margin-bottom: 8px; color: #455664; font-size: 12px; font-weight: 800; }
+.aeg-form-body label span { color: #a34235; }
+.aeg-form-body textarea { width: 100%; min-height: 245px; padding: 11px 12px; border: 1px solid #d4ded7; border-radius: 7px; background: #fff; color: #374151; font-size: 13px; line-height: 1.55; resize: vertical; box-shadow: none; }
+.aeg-form-body textarea::placeholder { color: #8a9690; }
+.aeg-form-body textarea:focus { outline: none; border-color: var(--hcp-primary, #80c52e); background: #fff; box-shadow: 0 0 0 3px rgba(var(--hcp-primary-rgb, 128, 197, 46), .16); }
+.aeg-form-body small { display: block; margin-top: 7px; color: #718078; font-size: 11px; }
+.aeg-form-actions { margin-top: 14px; padding-top: 16px; border-top: 1px solid #e4ebe6; }
+.aeg-form-actions .hcp-btn { min-height: 38px; padding: 8px 14px; border: 1px solid transparent; border-radius: 7px; font-size: 12px; font-weight: 700; line-height: 1.4; box-shadow: none; filter: none; backdrop-filter: none; }
+.aeg-form-actions .aeg-action-cancel { border-color: #ced9d1; background: #fff; color: #4d5f55; }
+.aeg-form-actions .aeg-action-cancel:hover { border-color: #aabeb0; background: #f5f9f4; color: #344b39; }
+.aeg-form-actions .aeg-action-save { border-color: var(--hcp-primary, #80c52e); background: var(--hcp-primary, #80c52e); color: #203118; }
+.aeg-form-actions .aeg-action-save:hover { border-color: var(--hcp-primary-dark, #64a322); background: var(--hcp-primary-dark, #64a322); color: #fff; }
+.aeg-form-actions .hcp-btn:focus-visible { outline: 2px solid #46752d; outline-offset: 2px; }
+@media (max-width: 700px) { .aeg-guidance-grid { grid-template-columns: 1fr; gap: 10px; padding: 14px; } .aeg-card-heading, .aeg-form-body { padding: 14px; } .aeg-form-body textarea { min-height: 220px; } }

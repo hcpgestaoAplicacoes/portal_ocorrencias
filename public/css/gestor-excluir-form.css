@@ -1,0 +1,362 @@
+/* =========================================================
+   GESTOR — EXCLUSÃO
+   Arquivo: public/css/gestor-excluir-form.css
+   ========================================================= */
+
+.gestor-excluir-form-container {
+    --gestor-excluir-primary: var(--hcp-primary, #245782);
+    --gestor-excluir-primary-dark: var(--hcp-primary-dark, #194264);
+    --gestor-excluir-danger: #b42318;
+    --gestor-excluir-danger-dark: #8f1c13;
+    --gestor-excluir-border: #dce3ea;
+    --gestor-excluir-text: #34495b;
+    --gestor-excluir-muted: #718096;
+
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 40px;
+    color: var(--gestor-excluir-text);
+}
+
+/* Cabeçalho */
+
+.gestor-excluir-form-container .gestor-excluir-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+}
+
+.gestor-excluir-form-container .gestor-excluir-heading-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.gestor-excluir-form-container .gestor-excluir-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    background: #fbeceb;
+    color: var(--gestor-excluir-danger);
+    font-size: 25px;
+}
+
+.gestor-excluir-form-container .gestor-excluir-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--gestor-excluir-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.gestor-excluir-form-container .gestor-excluir-heading h1 {
+    margin: 0;
+    color: #243b53;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.gestor-excluir-form-container .gestor-excluir-heading p {
+    margin: 6px 0 0;
+    color: var(--gestor-excluir-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Alerta */
+
+.gestor-excluir-form-container .gestor-excluir-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 15px 17px;
+    border: 1px solid #f0d99a;
+    border-radius: 9px;
+    background: #fff9e8;
+    color: #745b18;
+    font-size: 13px;
+}
+
+.gestor-excluir-form-container .gestor-excluir-alert-icon {
+    flex-shrink: 0;
+    font-size: 19px;
+}
+
+.gestor-excluir-form-container .gestor-excluir-alert strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.gestor-excluir-form-container .gestor-excluir-alert ul {
+    margin: 5px 0 0;
+    padding-left: 19px;
+}
+
+/* Card */
+
+.gestor-excluir-form-container .gestor-excluir-card {
+    overflow: hidden;
+    border: 1px solid var(--gestor-excluir-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(28, 48, 68, 0.04);
+}
+
+.gestor-excluir-form-container .gestor-excluir-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--gestor-excluir-border);
+    background: #f8fafc;
+}
+
+.gestor-excluir-form-container .gestor-excluir-card-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: #fbeceb;
+    color: var(--gestor-excluir-danger);
+    font-size: 19px;
+}
+
+.gestor-excluir-form-container .gestor-excluir-card-header h2 {
+    margin: 0;
+    color: #243b53;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.gestor-excluir-form-container .gestor-excluir-card-header p {
+    margin: 4px 0 0;
+    color: var(--gestor-excluir-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.gestor-excluir-form-container .gestor-excluir-card-body {
+    padding: 25px 24px;
+}
+
+/* Campos somente para leitura */
+
+.gestor-excluir-form-container .gestor-excluir-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 24px;
+}
+
+.gestor-excluir-form-container .gestor-excluir-field {
+    min-width: 0;
+}
+
+.gestor-excluir-form-container .gestor-excluir-field .hcp-form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #34495b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gestor-excluir-form-container .gestor-excluir-field .hcp-form-control {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #d7dfe7;
+    border-radius: 7px;
+    background: #f5f7f9;
+    color: #526273;
+    font-size: 13px;
+    box-shadow: none;
+    opacity: 1;
+    cursor: default;
+    -webkit-text-fill-color: #526273;
+}
+
+.gestor-excluir-form-container .gestor-excluir-field .hcp-form-control:disabled {
+    border-color: #d7dfe7;
+    background: #f5f7f9;
+    color: #526273;
+    opacity: 1;
+    -webkit-text-fill-color: #526273;
+}
+
+/* Confirmação */
+
+.gestor-excluir-form-container .gestor-excluir-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 17px;
+    border: 1px solid #f0c9c5;
+    border-radius: 9px;
+    background: #fff4f2;
+}
+
+.gestor-excluir-form-container .gestor-excluir-confirmation-icon {
+    flex-shrink: 0;
+    color: var(--gestor-excluir-danger);
+    font-size: 21px;
+}
+
+.gestor-excluir-form-container .gestor-excluir-confirmation h3 {
+    margin: 0 0 5px;
+    color: #8f1c13;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.gestor-excluir-form-container .gestor-excluir-confirmation p {
+    margin: 0;
+    color: #7d332d;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Rodapé e botões */
+
+.gestor-excluir-form-container .gestor-excluir-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--gestor-excluir-border);
+}
+
+.gestor-excluir-form-container .hcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* Botão de exclusão */
+
+.gestor-excluir-form-container .hcp-btn-danger {
+    border-color: var(--gestor-excluir-danger);
+    background: var(--gestor-excluir-danger);
+    color: #fff;
+}
+
+.gestor-excluir-form-container .hcp-btn-danger:hover {
+    border-color: var(--gestor-excluir-danger-dark);
+    background: var(--gestor-excluir-danger-dark);
+    color: #fff;
+}
+
+/* Botão voltar */
+
+.gestor-excluir-form-container .hcp-btn-outline {
+    border-color: #ced6df;
+    background: #fff;
+    color: #34495b;
+}
+
+.gestor-excluir-form-container .hcp-btn-outline:hover {
+    border-color: var(--gestor-excluir-primary);
+    background: #f3f7fa;
+    color: var(--gestor-excluir-primary);
+}
+
+/* Foco acessível */
+
+.gestor-excluir-form-container .hcp-btn:focus-visible {
+    outline: 3px solid rgba(180, 35, 24, 0.22);
+    outline-offset: 2px;
+}
+
+/* Responsividade */
+
+@media (max-width: 767px) {
+    .gestor-excluir-form-container {
+        padding: 24px 16px 32px;
+    }
+
+    .gestor-excluir-form-container .gestor-excluir-heading {
+        margin-bottom: 21px;
+    }
+
+    .gestor-excluir-form-container .gestor-excluir-heading-icon {
+        flex-basis: 46px;
+        width: 46px;
+        height: 46px;
+        font-size: 22px;
+    }
+
+    .gestor-excluir-form-container .gestor-excluir-heading h1 {
+        font-size: 21px;
+    }
+
+    .gestor-excluir-form-container .gestor-excluir-card-header {
+        padding: 17px;
+    }
+
+    .gestor-excluir-form-container .gestor-excluir-card-body {
+        padding: 20px 17px;
+    }
+
+    .gestor-excluir-form-container .gestor-excluir-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .gestor-excluir-form-container .gestor-excluir-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .gestor-excluir-form-container .gestor-excluir-footer .hcp-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .gestor-excluir-form-container {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .gestor-excluir-form-container .gestor-excluir-heading-content {
+        align-items: flex-start;
+        gap: 11px;
+    }
+
+    .gestor-excluir-form-container .gestor-excluir-heading h1 {
+        font-size: 19px;
+    }
+
+    .gestor-excluir-form-container .gestor-excluir-card-body {
+        padding: 17px 13px;
+    }
+}

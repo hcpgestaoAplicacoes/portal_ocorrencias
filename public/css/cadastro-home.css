@@ -1,0 +1,320 @@
+
+/* ==========================================
+   Central de Cadastros - Portal HCP
+   ========================================== */
+
+.cadastro-home-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    color: var(--hcp-text, #253746);
+}
+
+.cadastro-home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 1.75rem 2rem;
+    border: 1px solid var(--hcp-border-light, #e5eaf0);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(25, 50, 75, 0.035);
+}
+
+.cadastro-home-eyebrow {
+    color: var(--hcp-text-muted, #718096);
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+}
+
+.cadastro-home-header h1 {
+    margin: 0.45rem 0;
+    color: var(--hcp-primary-dark, #194264);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+
+.cadastro-home-header p {
+    max-width: 650px;
+    margin: 0;
+    color: var(--hcp-text-muted, #718096);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.cadastro-home-back {
+    margin-top: 1rem;
+}
+
+.cadastro-home-header-icon {
+    display: flex;
+    width: 66px;
+    height: 66px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: #edf4fb;
+    color: var(--hcp-primary, #245782);
+    font-size: 1.8rem;
+}
+
+.cadastro-home-section {
+    margin-top: 2rem;
+}
+
+.cadastro-home-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.cadastro-home-section-header h2 {
+    margin: 0;
+    color: var(--hcp-primary-dark, #194264);
+    font-size: 1.15rem;
+    font-weight: 750;
+}
+
+.cadastro-home-section-header p {
+    margin: 0.35rem 0 0;
+    color: var(--hcp-text-muted, #718096);
+    font-size: 0.83rem;
+    line-height: 1.6;
+}
+
+.cadastro-home-section-count {
+    flex-shrink: 0;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--hcp-border-light, #e5eaf0);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--hcp-text-muted, #718096);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.cadastro-home-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.cadastro-home-card {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 150px;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.25rem;
+    border: 1px solid var(--hcp-border-light, #e5eaf0);
+    border-radius: 14px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(25, 50, 75, 0.025);
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+a.cadastro-home-card:hover {
+    transform: translateY(-3px);
+    border-color: #b7cce0;
+    box-shadow: 0 10px 26px rgba(25, 50, 75, 0.09);
+    color: inherit;
+    text-decoration: none;
+}
+
+a.cadastro-home-card:focus-visible {
+    outline: 3px solid rgba(36, 87, 130, 0.25);
+    outline-offset: 3px;
+}
+
+.cadastro-home-card-icon {
+    display: flex;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.3rem;
+}
+
+.icon-blue {
+    background: #edf4fb;
+    color: #245782;
+}
+
+.icon-purple {
+    background: #f2edff;
+    color: #7252a3;
+}
+
+.icon-teal {
+    background: #e8f7f4;
+    color: #168477;
+}
+
+.icon-red {
+    background: #fff0f0;
+    color: #bd3b43;
+}
+
+.icon-orange {
+    background: #fff4e8;
+    color: #b96c24;
+}
+
+.icon-gray {
+    background: #f0f2f5;
+    color: #7a8795;
+}
+
+.cadastro-home-card-content {
+    min-width: 0;
+    padding-right: 0.3rem;
+}
+
+.cadastro-home-card-content h3 {
+    margin: 0.15rem 0 0.5rem;
+    color: var(--hcp-primary-dark, #194264);
+    font-size: 0.9rem;
+    font-weight: 750;
+    line-height: 1.45;
+}
+
+.cadastro-home-card-content p {
+    margin: 0;
+    color: var(--hcp-text-muted, #718096);
+    font-size: 0.78rem;
+    line-height: 1.65;
+}
+
+.cadastro-home-card-arrow {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.1rem;
+    color: #9aa8b7;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+a.cadastro-home-card:hover .cadastro-home-card-arrow {
+    transform: translate(2px, -2px);
+    color: var(--hcp-primary, #245782);
+}
+
+.cadastro-home-card-disabled {
+    cursor: not-allowed;
+    background: #fafbfc;
+    box-shadow: none;
+    opacity: 0.8;
+}
+
+.cadastro-home-coming-soon {
+    position: absolute;
+    right: 0.85rem;
+    bottom: 0.85rem;
+    color: #7a8795;
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.cadastro-home-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid #f0c5c5;
+    border-radius: 10px;
+    background: #fff4f4;
+    color: #a52834;
+    font-size: 0.85rem;
+}
+
+.cadastro-home-alert > i {
+    margin-top: 0.1rem;
+    font-size: 1.15rem;
+}
+
+.cadastro-home-alert ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.1rem;
+}
+
+.cadastro-home-grid-secondary .cadastro-home-card {
+    min-height: 135px;
+}
+
+/* Tablets */
+@media (max-width: 1100px) {
+    .cadastro-home-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    .cadastro-home-container {
+        padding-top: 1rem;
+        padding-bottom: 2rem;
+    }
+
+    .cadastro-home-header {
+        align-items: flex-start;
+        padding: 1.25rem;
+    }
+
+    .cadastro-home-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .cadastro-home-header p {
+        font-size: 0.82rem;
+    }
+
+    .cadastro-home-header-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        font-size: 1.3rem;
+    }
+
+    .cadastro-home-section {
+        margin-top: 1.5rem;
+    }
+
+    .cadastro-home-section-header h2 {
+        font-size: 1rem;
+    }
+
+    .cadastro-home-section-header p {
+        font-size: 0.77rem;
+    }
+
+    .cadastro-home-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+
+    .cadastro-home-card {
+        min-height: 125px;
+        padding: 1rem;
+    }
+
+    .cadastro-home-card-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.15rem;
+    }
+}

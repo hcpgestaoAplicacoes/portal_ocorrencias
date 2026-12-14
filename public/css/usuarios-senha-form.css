@@ -1,0 +1,329 @@
+
+/* =========================================================
+   ALTERAÇÃO DE SENHA — PORTAL HCP
+   Padrão visual dos formulários operacionais.
+   ========================================================= */
+
+.usuarios-senha-form-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* =========================================================
+   CABEÇALHO
+   ========================================================= */
+
+/* =========================================================
+   CABEÇALHO — PADRÃO VISUAL HCP
+   ========================================================= */
+
+.usuarios-senha-form-heading {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.usuarios-senha-form-heading-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Ícone do cabeçalho */
+.usuarios-senha-form-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    color: #80c52e;
+    font-size: 25px;
+}
+
+/* Categoria: GESTÃO DE ACESSOS */
+.usuarios-senha-form-eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: #80c52e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+/* Título principal */
+.usuarios-senha-form-container .usuarios-senha-form-heading h1 {
+    margin: 0;
+    color: #194264;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Subtítulo */
+.usuarios-senha-form-heading p {
+    margin: 5px 0 0;
+    color: #6c757d;
+    font-size: 13px;
+}
+
+/* =========================================================
+   ALERTA DE VALIDAÇÃO
+   ========================================================= */
+
+.usuarios-senha-form-alert {
+    margin-bottom: 20px;
+}
+
+.usuarios-senha-form-alert-content strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.usuarios-senha-form-alert-content p {
+    margin-bottom: 8px;
+}
+
+.usuarios-senha-form-alert-content ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+/* =========================================================
+   CARD DO FORMULÁRIO
+   ========================================================= */
+
+.usuarios-senha-form-card {
+    overflow: hidden;
+}
+
+.usuarios-senha-form-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.usuarios-senha-form-card-header-icon {
+    color: #80c52e;
+    font-size: 20px;
+}
+
+.usuarios-senha-form-card-header h2 {
+    margin: 0;
+    color: #194264;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.usuarios-senha-form-card-header p {
+    margin: 4px 0 0;
+    color: #6c757d;
+    font-size: 12px;
+}
+
+.usuarios-senha-form-card-body {
+    padding: 22px;
+}
+
+/* =========================================================
+   CAMPOS DO FORMULÁRIO
+   ========================================================= */
+
+.usuarios-senha-form-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.usuarios-senha-form-group {
+    min-width: 0;
+}
+
+.usuarios-senha-form-label {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.usuarios-senha-form-required {
+    margin-left: 3px;
+    color: #dc3545;
+}
+
+.usuarios-senha-form-control {
+    width: 100%;
+    background-color: #fff !important;
+    background-image: none !important;
+    opacity: 1;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: 1px solid #ced4da;
+    color: #495057;
+}
+
+/* Foco: verde institucional HCP */
+
+.usuarios-senha-form-container .usuarios-senha-form-control:focus {
+    background-color: #fff !important;
+    background-image: none !important;
+    border-color: #80c52e !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Placeholder */
+
+.usuarios-senha-form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+/* Preenchimento automático do navegador */
+
+.usuarios-senha-form-control:-webkit-autofill,
+.usuarios-senha-form-control:-webkit-autofill:hover,
+.usuarios-senha-form-control:-webkit-autofill:focus {
+    -webkit-text-fill-color: #495057;
+    -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+    transition: background-color 9999s ease-out;
+}
+
+/* =========================================================
+   RODAPÉ E AÇÕES
+   ========================================================= */
+
+.usuarios-senha-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid #dee2e6;
+}
+
+.usuarios-senha-form-legend {
+    color: #6c757d;
+    font-size: 12px;
+}
+
+.usuarios-senha-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/*
+ * Os botões utilizam as classes globais do HCP.
+ * Não redefinir cores, bordas, fundos ou sombras aqui.
+ */
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .usuarios-senha-form-container {
+        padding: 18px 14px 24px;
+    }
+
+    .usuarios-senha-form-fields {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .usuarios-senha-form-card-header,
+    .usuarios-senha-form-card-body {
+        padding: 16px;
+    }
+
+    .usuarios-senha-form-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .usuarios-senha-form-actions {
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+    .usuarios-senha-form-heading h1 {
+        font-size: 19px;
+    }
+
+    .usuarios-senha-form-heading p {
+        line-height: 1.5;
+    }
+
+    .usuarios-senha-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .usuarios-senha-form-actions .hcp-btn {
+        width: 100%;
+    }
+}
+
+/* CAMPO COM SENHAS DIFERENTES */
+.usuarios-senha-form-container #password_confirmation.is-invalid {
+    border: 1px solid #dc3545 !important;
+    background-color: #fff !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.12) !important;
+}
+
+/* MENSAGEM DE ERRO */
+.usuarios-senha-form-container #password-confirmation-error {
+    display: block;
+    margin-top: 7px;
+    color: #dc3545;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.usuarios-senha-form-container #password-confirmation-error[hidden] {
+    display: none !important;
+}
+
+/* ANIMAÇÃO DE TREMEDEIRA */
+@keyframes usuariosSenhaShake {
+    0% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-7px);
+    }
+
+    40% {
+        transform: translateX(7px);
+    }
+
+    60% {
+        transform: translateX(-5px);
+    }
+
+    80% {
+        transform: translateX(5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.usuarios-senha-form-container #password_confirmation.usuarios-senha-shake {
+    animation: usuariosSenhaShake 0.4s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .usuarios-senha-form-container #password_confirmation.usuarios-senha-shake {
+        animation: none;
+    }
+}

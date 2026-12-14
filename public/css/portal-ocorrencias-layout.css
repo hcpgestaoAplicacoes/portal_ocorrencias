@@ -1,0 +1,457 @@
+
+/* =========================================================
+   PORTAL DE OCORRÊNCIAS HCP
+   Layout institucional
+   ========================================================= */
+
+.hcp-occurrences-app {
+    --occ-layout-primary: var(--hcp-primary, #245782);
+    --occ-layout-primary-dark: var(--hcp-primary-dark, #194264);
+    --occ-layout-secondary: var(--hcp-secondary, #168477);
+    --occ-layout-text: var(--hcp-text, #263746);
+    --occ-layout-muted: var(--hcp-text-muted, #6b7b8b);
+    --occ-layout-border: var(--hcp-border-light, #dce5ec);
+    --occ-layout-background: #f4f7fa;
+    --occ-layout-surface: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    margin: 0;
+    background: var(--occ-layout-background);
+    color: var(--occ-layout-text);
+
+    font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.hcp-occurrences-app *,
+.hcp-occurrences-app *::before,
+.hcp-occurrences-app *::after {
+    box-sizing: border-box;
+}
+
+#app {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Cabeçalho */
+
+.occurrences-navbar {
+    position: relative;
+    z-index: 10;
+
+    display: block;
+    width: 100%;
+    min-height: 82px;
+    padding: 0;
+
+    background: var(--occ-layout-surface);
+    border-bottom: 1px solid var(--occ-layout-border);
+    box-shadow: 0 2px 10px rgba(24, 54, 79, 0.035);
+}
+
+.occurrences-navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    width: min(1240px, calc(100% - 48px));
+    min-height: 82px;
+    margin: 0 auto;
+}
+
+/* Marca */
+
+.occurrences-navbar .occurrences-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+
+    min-width: 0;
+    padding: 0;
+
+    color: var(--occ-layout-primary);
+    text-decoration: none;
+}
+
+.occurrences-brand img {
+    display: block;
+    width: 112px;
+    max-height: 58px;
+    object-fit: contain;
+}
+
+.occurrences-brand-divider {
+    display: block;
+    width: 1px;
+    height: 38px;
+    flex-shrink: 0;
+
+    background: var(--occ-layout-border);
+}
+
+.occurrences-brand-text {
+    display: block;
+
+    color: var(--occ-layout-primary-dark);
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+}
+
+.occurrences-brand-text small {
+    display: block;
+    margin-top: 2px;
+
+    color: var(--occ-layout-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+/* Navegação do usuário */
+
+.occurrences-user-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+}
+
+.occurrences-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.occurrences-user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #eaf1f8;
+    color: var(--occ-layout-primary);
+
+    font-size: 20px;
+}
+
+.occurrences-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    max-width: 220px;
+    min-width: 0;
+}
+
+.occurrences-user-label {
+    color: var(--occ-layout-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.occurrences-user-info strong {
+    overflow: hidden;
+
+    color: var(--occ-layout-primary-dark);
+    font-size: 13px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.occurrences-logout-form {
+    margin: 0 0 0 8px;
+}
+
+.occurrences-logout-button,
+.occurrences-login-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 9px 13px;
+
+    border: 1px solid var(--occ-layout-border);
+    border-radius: 7px;
+    background: var(--occ-layout-surface);
+
+    color: var(--occ-layout-primary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+}
+
+.occurrences-logout-button:hover,
+.occurrences-login-link:hover {
+    border-color: var(--occ-layout-primary);
+    background: var(--occ-layout-primary);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.occurrences-logout-button i,
+.occurrences-login-link i {
+    font-size: 16px;
+}
+
+/* Conteúdo */
+
+.hcp-occurrences-app .occurrences-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+}
+
+/*
+ * Os componentes internos das páginas devem continuar utilizando
+ * as classes do design-system-hcp.css.
+ */
+
+/* Rodapé */
+
+.occurrences-footer {
+    width: 100%;
+    margin-top: auto;
+
+    border-top: 1px solid var(--occ-layout-border);
+    background: var(--occ-layout-surface);
+}
+
+.occurrences-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    width: min(1240px, calc(100% - 48px));
+    min-height: 66px;
+    margin: 0 auto;
+    padding: 15px 0;
+}
+
+.occurrences-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--occ-layout-primary);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.occurrences-footer-brand i {
+    color: var(--occ-layout-secondary);
+    font-size: 17px;
+}
+
+.occurrences-footer-text,
+.occurrences-footer-caption {
+    color: var(--occ-layout-muted);
+    font-size: 11px;
+}
+
+/* Foco e acessibilidade */
+
+.hcp-occurrences-app a:focus-visible,
+.hcp-occurrences-app button:focus-visible {
+    outline: 3px solid var(--occ-layout-secondary);
+    outline-offset: 3px;
+}
+
+/* Tablets */
+
+@media (max-width: 768px) {
+    .occurrences-navbar,
+    .occurrences-navbar-inner {
+        min-height: 74px;
+    }
+
+    .occurrences-navbar-inner {
+        width: calc(100% - 32px);
+        gap: 12px;
+    }
+
+    .occurrences-navbar .occurrences-brand {
+        gap: 10px;
+    }
+
+    .occurrences-brand img {
+        width: 88px;
+        max-height: 48px;
+    }
+
+    .occurrences-brand-text {
+        font-size: 12px;
+    }
+
+    .occurrences-brand-text small {
+        font-size: 10px;
+    }
+
+    .occurrences-user {
+        gap: 8px;
+    }
+
+    .occurrences-user-avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .occurrences-user-info {
+        max-width: 130px;
+    }
+
+    .occurrences-logout-form {
+        margin-left: 0;
+    }
+
+    .occurrences-logout-button {
+        padding: 9px 10px;
+    }
+
+    .hcp-occurrences-app .occurrences-main {
+        padding: 26px 20px 36px;
+    }
+
+    .occurrences-footer-inner {
+        width: calc(100% - 32px);
+    }
+
+    .occurrence-header-label {
+        padding: 9px;
+        font-size: 0;
+    }
+
+    .occurrence-header-label i {
+        font-size: 19px;
+    }
+}
+
+/* Celulares */
+
+@media (max-width: 480px) {
+    .occurrences-navbar-inner {
+        width: calc(100% - 24px);
+        gap: 8px;
+    }
+
+    .occurrences-navbar .occurrences-brand {
+        gap: 7px;
+    }
+
+    .occurrences-brand img {
+        width: 68px;
+    }
+
+    .occurrences-brand-divider {
+        height: 30px;
+    }
+
+    .occurrences-brand-text {
+        font-size: 10px;
+    }
+
+    .occurrences-brand-text small {
+        font-size: 9px;
+    }
+
+    .occurrences-user-avatar {
+        display: none;
+    }
+
+    .occurrences-user-info {
+        max-width: 105px;
+    }
+
+    .occurrences-user-label {
+        font-size: 9px;
+    }
+
+    .occurrences-user-info strong {
+        font-size: 10px;
+    }
+
+    .occurrences-logout-button {
+        min-height: 36px;
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .occurrences-login-link {
+        min-height: 36px;
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .hcp-occurrences-app .occurrences-main {
+        padding: 22px 16px 30px;
+    }
+
+    .occurrences-footer-inner {
+        justify-content: center;
+        gap: 8px;
+        padding: 18px 0;
+        text-align: center;
+    }
+
+    .occurrences-footer-brand,
+    .occurrences-footer-text,
+    .occurrences-footer-caption {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hcp-occurrences-app *,
+    .hcp-occurrences-app *::before,
+    .hcp-occurrences-app *::after {
+        transition: none !important;
+    }
+}
+
+.occurrence-header-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 15px;
+    border: 1px solid var(--occ-border);
+    border-radius: 50px;
+
+    color: var(--occ-primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+.occurrence-header-label i {
+    color: var(--occ-secondary);
+    font-size: 16px;
+}

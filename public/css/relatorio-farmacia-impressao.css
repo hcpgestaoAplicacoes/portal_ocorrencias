@@ -1,0 +1,627 @@
+:root {
+    color-scheme: light;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #edf1ec;
+    color: #203326;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+    font: inherit;
+}
+
+.pharmacy-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-bottom: 1px solid #d6e4d5;
+    background: #fff;
+    box-shadow: 0 3px 14px #17321a16;
+}
+
+.pharmacy-toolbar>div {
+    display: grid;
+    gap: 2px;
+    margin-right: auto;
+}
+
+.pharmacy-toolbar>div span {
+    color: #4f8054;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.pharmacy-toolbar>div strong {
+    color: #214c30;
+    font-size: 16px;
+}
+
+.pharmacy-toolbar>div small {
+    color: #647568;
+    font-size: 11px;
+}
+
+.pharmacy-toolbar a,
+.pharmacy-toolbar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 37px;
+    padding: 8px 14px;
+    border: 1px solid #a9cba7;
+    border-radius: 6px;
+    background: #fff;
+    color: #315d37;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pharmacy-toolbar button {
+    border-color: #347b43;
+    background: #347b43;
+    color: #fff;
+}
+
+.pharmacy-toolbar a:hover,
+.pharmacy-toolbar button:hover {
+    filter: brightness(.95);
+}
+
+.pharmacy-toolbar a:focus-visible,
+.pharmacy-toolbar button:focus-visible {
+    outline: 3px solid #8cc27d;
+    outline-offset: 2px;
+}
+
+.pharmacy-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 22px auto;
+    padding: 14mm 12mm;
+    background: #fff;
+    box-shadow: 0 8px 26px #17321a20;
+}
+
+.pharmacy-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.pharmacy-cover-logo {
+    display: block;
+    width: 49mm;
+    height: auto;
+    object-fit: contain;
+}
+
+.pharmacy-cover-title {
+    display: grid;
+    justify-items: center;
+    gap: 7mm;
+    max-width: 155mm;
+    margin: auto 0;
+}
+
+.pharmacy-cover-title span {
+    color: #438047;
+    font-size: 10pt;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.pharmacy-cover-title h1 {
+    margin: 0;
+    color: #173e27;
+    font-size: 24pt;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+.pharmacy-cover-title p {
+    margin: 0;
+    color: #3a6b3e;
+    font-size: 15pt;
+    font-weight: 800;
+}
+
+.pharmacy-cover footer {
+    width: 100%;
+    padding-top: 5mm;
+    border-top: 1.5px solid #75ae5e;
+    color: #617565;
+    font-size: 9pt;
+}
+
+.pharmacy-page-heading {
+    display: flex;
+    align-items: center;
+    gap: 4mm;
+    min-height: 18mm;
+    padding-bottom: 4mm;
+    border-bottom: 1px solid #d9e7d7;
+}
+
+.pharmacy-page-heading img {
+    display: block;
+    width: 25mm;
+    height: 13mm;
+    object-fit: contain;
+}
+
+.pharmacy-page-heading div {
+    min-width: 0;
+}
+
+.pharmacy-page-heading span {
+    color: #59805e;
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.pharmacy-page-heading h2 {
+    margin: 1mm 0 0;
+    color: #1f4a2d;
+    font-size: 15pt;
+}
+
+.pharmacy-page-heading>strong {
+    margin-left: auto;
+    color: #315f39;
+    font-size: 9pt;
+    white-space: nowrap;
+}
+
+.pharmacy-section-description {
+    margin: 8mm 0 4mm;
+    color: #273f2e;
+    font-size: 10pt;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.pharmacy-source {
+    margin: 4mm 0 0;
+    color: #4f5f53;
+    font-size: 8pt;
+    font-weight: 700;
+}
+
+.pharmacy-empty {
+    padding: 9mm 4mm !important;
+    color: #657368;
+    text-align: center !important;
+    font-style: italic;
+}
+
+.pharmacy-records-table,
+.pharmacy-summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.pharmacy-records-table {
+    font-size: 7.8pt;
+    line-height: 1.35;
+}
+
+.pharmacy-records-table th {
+    padding: 2.5mm 1.5mm;
+    border: 1px solid #bad2b9;
+    background: #dbead7;
+    color: #21462a;
+    font-size: 7.5pt;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.pharmacy-records-table th:nth-child(1) {
+    width: 18%;
+}
+
+.pharmacy-records-table th:nth-child(2) {
+    width: 18%;
+}
+
+.pharmacy-records-table th:nth-child(3) {
+    width: 12%;
+}
+
+.pharmacy-records-table th:nth-child(4) {
+    width: 17%;
+}
+
+.pharmacy-records-table th:nth-child(5) {
+    width: 35%;
+}
+
+.pharmacy-records-table.has-action {
+    font-size: 7pt;
+}
+
+.pharmacy-records-table.has-action th {
+    font-size: 6.8pt;
+}
+
+.pharmacy-records-table.has-action th:nth-child(1) {
+    width: 13%;
+}
+
+.pharmacy-records-table.has-action th:nth-child(2) {
+    width: 15%;
+}
+
+.pharmacy-records-table.has-action th:nth-child(3) {
+    width: 11%;
+}
+
+.pharmacy-records-table.has-action th:nth-child(4) {
+    width: 14%;
+}
+
+.pharmacy-records-table.has-action th:nth-child(5) {
+    width: 24%;
+}
+
+.pharmacy-records-table.has-action th:nth-child(6) {
+    width: 23%;
+}
+
+.pharmacy-records-table td {
+    padding: 2.5mm 1.5mm;
+    border: 1px solid #d5ded3;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.pharmacy-records-table tbody tr:nth-child(even) {
+    background: #f8faf7;
+}
+
+.pharmacy-records-table td:nth-child(3) {
+    white-space: nowrap;
+}
+
+.pharmacy-table-scroll {
+    overflow-x: auto;
+}
+
+.pharmacy-summary-table {
+    font-size: 7.3pt;
+    line-height: 1.25;
+}
+
+.pharmacy-summary-table th:first-child {
+    width: 50mm;
+    text-align: left;
+}
+
+.pharmacy-summary-table th,
+.pharmacy-summary-table td {
+    padding: 2mm .8mm;
+    border-bottom: 1px solid #e0e8df;
+    text-align: center;
+}
+
+.pharmacy-summary-table thead th {
+    border-bottom: 2px solid #6ca65e;
+    background: #e4f0df;
+    color: #244a2d;
+    text-transform: uppercase;
+}
+
+.pharmacy-summary-table tbody th {
+    color: #344c39;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.pharmacy-summary-table tbody tr:nth-child(even) {
+    background: #fafcf9;
+}
+
+.pharmacy-summary-table .is-selected {
+    background: #e9f5e4;
+    color: #215f34;
+    font-weight: 800;
+}
+
+.pharmacy-summary-table .pharmacy-row-total {
+    color: #245c34;
+    font-weight: 800;
+}
+
+.pharmacy-summary-table tfoot {
+    border-top: 2px solid #74a968;
+    background: #eff6eb;
+    color: #1e552e;
+    font-weight: 800;
+}
+
+.pharmacy-chart-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 3mm;
+    margin-top: 16mm;
+}
+
+.pharmacy-chart-heading span {
+    color: #46804b;
+    font-size: 8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.pharmacy-chart-heading h3 {
+    margin: 0;
+    color: #1f4a2d;
+    font-size: 13pt;
+}
+
+.pharmacy-month-chart {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2mm;
+    margin-top: 5mm;
+    padding: 5mm 3mm 0;
+    border: 1px solid #dde8da;
+    border-radius: 2mm;
+    background: #fcfdfb;
+}
+
+.pharmacy-month {
+    min-width: 0;
+    text-align: center;
+}
+
+.pharmacy-bar-plot {
+    position: relative;
+    height: 45mm;
+    border-bottom: 1px solid #a9bca9;
+}
+
+.pharmacy-bar-plot span {
+    position: absolute;
+    right: 10%;
+    bottom: 0;
+    left: 10%;
+    height: var(--bar-height);
+    min-height: 0;
+    border-radius: 1mm 1mm 0 0;
+    background: #91c478;
+}
+
+.pharmacy-month.is-selected .pharmacy-bar-plot span {
+    background: #337c44;
+}
+
+.pharmacy-bar-plot strong {
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--bar-height) + 1mm);
+    left: 0;
+    color: #2f5d38;
+    font-size: 8pt;
+}
+
+.pharmacy-month small {
+    display: block;
+    padding: 2mm 0;
+    color: #58715d;
+    font-size: 7.5pt;
+    text-transform: uppercase;
+}
+
+.pharmacy-month.is-selected small {
+    color: #235e33;
+    font-weight: 800;
+}
+
+.pharmacy-chart-caption {
+    margin: 4mm 0 0;
+    color: #647467;
+    font-size: 7.5pt;
+}
+
+.pharmacy-nursing-summary .pharmacy-year-table th:first-child {
+    width: 17mm;
+}
+
+.pharmacy-line-chart {
+    margin-top: 5mm;
+    padding: 4mm;
+    border: 1px solid #dde8da;
+    border-radius: 2mm;
+    background: #fcfdfb;
+}
+
+.pharmacy-line-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pharmacy-line-chart .chart-axis {
+    stroke: #bacdb8;
+    stroke-width: 1;
+}
+
+.pharmacy-line-chart .chart-line {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pharmacy-line-chart .chart-line.previous {
+    stroke: #3980bd;
+}
+
+.pharmacy-line-chart .chart-line.current {
+    stroke: #e2783d;
+}
+
+.pharmacy-line-chart .chart-point.previous {
+    fill: #3980bd;
+}
+
+.pharmacy-line-chart .chart-point.current {
+    fill: #e2783d;
+}
+
+.pharmacy-line-chart .chart-value {
+    font: 700 11px Arial, sans-serif;
+    paint-order: stroke;
+    stroke: #fcfdfb;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+.pharmacy-line-chart .chart-value.previous {
+    fill: #28669f;
+}
+
+.pharmacy-line-chart .chart-value.current {
+    fill: #b85a27;
+}
+
+.pharmacy-line-chart .chart-month {
+    fill: #58715d;
+    font: 10px Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+.pharmacy-chart-legend {
+    display: flex;
+    justify-content: center;
+    gap: 8mm;
+    font-size: 8pt;
+    font-weight: 700;
+}
+
+.pharmacy-chart-legend span::before {
+    display: inline-block;
+    width: 6mm;
+    height: 1mm;
+    margin-right: 2mm;
+    vertical-align: middle;
+    content: '';
+    background: #3980bd;
+}
+
+.pharmacy-chart-legend span.current::before {
+    background: #e2783d;
+}
+
+.pharmacy-oncology-details .pharmacy-page-heading:nth-of-type(2) {
+    margin-top: 11mm;
+}
+
+@media (max-width: 850px) {
+    .pharmacy-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .pharmacy-toolbar>div {
+        width: 100%;
+    }
+
+    main {
+        overflow-x: auto;
+    }
+
+    .pharmacy-page {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+}
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+    body {
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .pharmacy-toolbar {
+        display: none !important;
+    }
+
+    .pharmacy-page {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .pharmacy-cover {
+        height: 273mm;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .pharmacy-details {
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .pharmacy-summary {
+        break-before: page;
+        page-break-before: always;
+    }
+
+    .pharmacy-oncology-details {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .pharmacy-nursing-summary {
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .pharmacy-sector-summary {
+        break-before: page;
+        page-break-before: always;
+    }
+
+    .pharmacy-records-table thead,
+    .pharmacy-summary-table thead {
+        display: table-header-group;
+    }
+
+    .pharmacy-summary-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .pharmacy-table-scroll {
+        overflow: visible;
+    }
+}
