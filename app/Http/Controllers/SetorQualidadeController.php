@@ -1114,11 +1114,11 @@ class SetorQualidadeController extends Controller
             $email = $gestor[0]->email;
             $mensagem = $input['mensagem'];
             $responsavel = Gestor::where('id', $input['responsavel'])->get();
-            /*Mail::send('email.analiseEvento', ['ocorrencia' => $ocorrencia, 'mensagem' => $mensagem, 'responsavel' => $responsavel, 'email' => $email], function($m) use ($email, $ocorrencia, $mensagem, $responsavel) {
+            Mail::send('email.analiseEvento', ['ocorrencia' => $ocorrencia, 'mensagem' => $mensagem, 'responsavel' => $responsavel, 'email' => $email], function($m) use ($email, $ocorrencia, $mensagem, $responsavel) {
                 $m->from('portal@envio.hcpgestao.org.br', 'PORTAL DE OCORRÊNCIAS');
                 $m->subject('Portal de Ocorrências - Ocorrência: '.$ocorrencia[0]->numero);
                 $m->to($email);
-            });*/
+            });
             $validator = 'Ocorrência Validada com Sucesso.';
             return redirect()->route('listagemOcorrenciasQualidadeValidar')
                 ->withErrors($validator);

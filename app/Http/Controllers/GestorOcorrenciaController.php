@@ -710,6 +710,8 @@ class GestorOcorrenciaController extends Controller
                 $email2 = 'karolina.marques@upaepalmares.org.br';
             } else if($ocorrencia[0]->unidade_id == 10) {
                 $email2 = 'vivian.sobral@hma.org.br';
+            } else if($ocorrencia[0]->unidade_id == 1) {
+                $email2 = 'ilton.albuquerque@hcpgestao.org.br';
             }
             if($ocorrencia[0]->unidade_id == 2) {
                 Mail::send('email.analiseEvento', [

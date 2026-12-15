@@ -38,9 +38,13 @@ return [
             'transport' => 'smtp',
             'host' => env('MAIL_HOST', 'smtp.mailgun.org'),
             'port' => env('MAIL_PORT', 587),
-            'encryption' => env('MAIL_ENCRYPTION', 'tls'),
-            'username' => env('portal@envio.hcpgestao.org.br'),
-            'password' => env('ts2jyet$s9@31t!'),
+            // Na porta 465 o TLS é implícito (smtps). O Laravel só deduz isso
+            // quando MAIL_ENCRYPTION vale exatamente "tls", então o scheme fica
+            // explícito para aceitar também MAIL_ENCRYPTION=ssl/SSL.
+            'scheme' => env('MAIL_SCHEME', (int) env('MAIL_PORT', 587) === 465 ? 'smtps' : null),
+            'encryption' => strtolower((string) env('MAIL_ENCRYPTION', 'tls')),
+            'username' => env('MAIL_USERNAME'),
+            'password' => env('MAIL_PASSWORD'),
             'timeout' => null,
             'local_domain' => env('MAIL_EHLO_DOMAIN'),
         ],
