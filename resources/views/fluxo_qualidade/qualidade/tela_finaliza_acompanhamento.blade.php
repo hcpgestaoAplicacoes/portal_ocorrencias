@@ -312,7 +312,17 @@ if (in_array((int) $registro->origem_id, [49, 108], true)) $dadosOcorrencia['Cha
                     </div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
                 <div class="modal-body">
-                    <p>Informe o motivo da devolução da ocorrência <strong>{{ $registro->numero }}</strong> para revisão.</p><label for="justificativaReprovacao">Justificativa <span aria-hidden="true">*</span></label><textarea id="justificativaReprovacao" name="justificativa" class="hcp-form-control" rows="4" required>{{ old('justificativa') }}</textarea>
+                    @if($fluxoAnaliseEvento ?? false)
+                    <p>A ocorrência <strong>{{ $registro->numero }}</strong> volta para o gestor refazer a <strong>análise do evento</strong>. Informe o motivo da devolução e o novo prazo.</p>
+                    @else
+                    <p>Informe o motivo da devolução da ocorrência <strong>{{ $registro->numero }}</strong> para revisão.</p>
+                    @endif
+                    <label for="justificativaReprovacao">Justificativa <span aria-hidden="true">*</span></label><textarea id="justificativaReprovacao" name="justificativa" class="hcp-form-control" rows="4" required>{{ old('justificativa') }}</textarea>
+                    @if($fluxoAnaliseEvento ?? false)
+                    {{-- Novo prazo da etapa, exibido na listagem do gestor. --}}
+                    <label for="prazoReprovacao" class="mt-3">Prazo para a análise do evento <span aria-hidden="true">*</span></label>
+                    <input type="date" id="prazoReprovacao" name="prazo" class="hcp-form-control" required value="{{ old('prazo', ($prazoAnaliseEvento ?? null) ? \Illuminate\Support\Carbon::parse($prazoAnaliseEvento)->format('Y-m-d') : '') }}">
+                    @endif
                 </div>
                 <div class="modal-footer"><button type="button" class="fa-btn fa-btn-cancel" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="fa-btn fa-btn-reject"><i class="bi bi-arrow-counterclockwise"></i> Confirmar reprovação</button></div>
             </form>

@@ -207,7 +207,10 @@ class GestorOcorrenciaController extends Controller
         $ferramenta = (int) optional($analiseAtiva)->ferramenta_analise;
         $reprovada = (bool) $reprovacao;
 
-        if($fluxo === 'evento' && $ferramenta === 3 && !$this->etapaConcluida($eventosRealizados, $ocorrencia->id, $reprovacao)){
+        // Fluxo iniciado pela análise do evento: enquanto a etapa não estiver concluída (ou
+        // tiver sido devolvida pela qualidade) ela é a próxima, mesmo que a ferramenta de
+        // análise já tenha avançado para o protocolo de Londres.
+        if(($fluxo === 'evento' || $ferramenta === 3) && !$this->etapaConcluida($eventosRealizados, $ocorrencia->id, $reprovacao)){
             return ['rota' => 'analise_eventoGest', 'rotulo' => 'Análise do evento', 'disponivel' => true, 'pendencia' => null, 'reprovada' => $reprovada];
         }
         if(!$this->etapaConcluida($protocolosRealizados, $ocorrencia->id, $reprovacao)){

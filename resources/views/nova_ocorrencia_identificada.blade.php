@@ -365,8 +365,7 @@
                                 id="descricao_evento"
                                 rows="5"
                                 required
-                                placeholder="Descreva os fatos, o contexto e as circunstâncias da ocorrência...">
-                                    {{ old('descricao_evento') }}</textarea>
+                                placeholder="Descreva os fatos, o contexto e as circunstâncias da ocorrência...">{{ old('descricao_evento') }}</textarea>
                         </div>
                         <div class="notificacao-form-group">
                             <label for="acao_corretiva" class="hcp-form-label">
@@ -377,8 +376,7 @@
                                 name="acao_corretiva"
                                 id="acao_corretiva"
                                 rows="5"
-                                placeholder="Informe as medidas tomadas imediatamente, se houver...">
-                                    {{ old('acao_corretiva') }}</textarea>
+                                placeholder="Informe as medidas tomadas imediatamente, se houver...">{{ old('acao_corretiva') }}</textarea>
                         </div> 
                     </div>
                     <div class="notificacao-fields-grid">

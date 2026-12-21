@@ -1488,6 +1488,10 @@ class SetorQualidadeController extends Controller
         $problema_tipo_incidentes = ProblemaTipoIncidente::all();
         $gestores = Gestor::where('status', 'Ativo')->get();
         $unidade = Unidades::where('id', Auth::user()->unidade_id)->get();
+        // A tela de devolução precisa saber se o fluxo veio da análise do evento, para pedir
+        // o novo prazo na reprovação.
+        view()->share('fluxoAnaliseEvento', $this->fluxoAnaliseEvento($id));
+        view()->share('prazoAnaliseEvento', optional(AnaliseFatoresContribuintes::where('ocorrencia_id', $id)->orderBy('id', 'desc')->first())->prazo);
         if($ocorrencia[0]->concluido != 2){
             $validator = 'Não é possível Finalizar esta Ocorrência.';
             return redirect()->route('listagemOcorrenciasQualidadeValidar')
@@ -1545,11 +1549,6 @@ class SetorQualidadeController extends Controller
         }
     }
 
-    /**
-     * E-mail de devolutiva da tratativa aprovada para o gestor responsável.
-     * Sem gestor atribuído ou sem e-mail cadastrado nada é enviado, e qualquer
-     * falha do servidor de e-mail é registrada em log sem interromper o fluxo.
-     */
     protected function avisarGestorAprovacao($ocorrencia, $justificativa)
     {
         $gestor = $ocorrencia->gestor ? Gestor::where('id', $ocorrencia->gestor)->first() : null;
@@ -1574,26 +1573,56 @@ class SetorQualidadeController extends Controller
     public function reprovar_acompanhamento(Request $request, $id)
     {
         $input = $request->all();
-        $validator = Validator::make($request->all(), [
-            'justificativa' => 'required'
-        ]);
+        $ocorr = OcorrenciasRegistradas::where('id', $id)->get();
+        $analiseEvento = $this->fluxoAnaliseEvento($id);
+        $regras = ['justificativa' => 'required'];
+        $mensagens = [];
+        if($analiseEvento){
+            $regras['prazo'] = 'required|date';
+            $mensagens['prazo.required'] = 'Informe o novo prazo para a análise do evento.';
+            $mensagens['prazo.date']     = 'Prazo inválido.';
+        }
+        $validator = Validator::make($request->all(), $regras, $mensagens);
         if($validator->fails()){
-            return redirect()->back()->withErrors($validator);
+            return redirect()->back()->withErrors($validator)->withInput();
         } else {
-            $ocorr = OcorrenciasRegistradas::where('id', $id)->get();
             $input['ocorrencia_id'] = $id;
             $input['deliberacao'] = $ocorr[0]->deliberacao;
             $reprovacao = ReprovacaoOcorrencia::create($input);
-            
+
             $ocorrencia = OcorrenciasRegistradas::where('id', $id)->update(array('fluxo_setor' => 1, 'deliberacao' => 2, 'concluido' => 2, 'status' => 2));
             $input['deliberacao_ocorrencia'] = 2;
             $input['setor'] = 2;
             $reprovacao = ValidacaoOcorrencias::create($input);
 
+            if($analiseEvento){
+                DB::statement('UPDATE analise_fatores_contribuintes SET status = 0 WHERE ocorrencia_id = '.(int) $id.';');
+                AnaliseFatoresContribuintes::create([
+                    'ocorrencia_id'      => $id,
+                    'mensagem'           => $request->input('justificativa'),
+                    'responsavel'        => $ocorr[0]->gestor,
+                    'prazo'              => $request->input('prazo'),
+                    'ferramenta_analise' => 3,
+                    'status'             => 1,
+                ]);
+            }
+
+
+
             $validator = 'Ocorrência Retornada ao Fluxo com Sucesso';
             return redirect()->route('listagemOcorrenciasQualidadeValidar')
                 ->withErrors($validator);
         }
+    }
+
+    /**
+     * A ocorrência entrou no fluxo pela análise do evento quando a qualidade gravou a
+     * ferramenta de análise 3, ou quando o gestor já registrou a análise do evento.
+     */
+    protected function fluxoAnaliseEvento($id)
+    {
+        return AnaliseFatoresContribuintes::where('ocorrencia_id', $id)->where('ferramenta_analise', 3)->exists()
+            || AnaliseEvento::where('ocorrencia_id', $id)->exists();
     }
 
     /**

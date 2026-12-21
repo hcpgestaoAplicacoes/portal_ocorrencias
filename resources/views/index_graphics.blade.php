@@ -22,9 +22,7 @@
         'status' => ['Status', 'bi-activity'],
         'ocorrencia' => ['Ocorrência', 'bi-clipboard2-pulse'],
         'descricao' => ['Descrição', 'bi-card-text'],
-        'relatorio' => ['Relatório por filtros', 'bi-funnel'],
-        'gestao_risco' => ['Gestão de risco por setor', 'bi-clipboard2-data'],
-        'relatorios_farmacia' => ['Medicamentos e farmácia', 'bi-capsule-pill'],
+        'relatorio' => ['Relatório por filtros', 'bi-funnel']
     ];
     $graficoSolicitado = request('grafico');
     $graficoInicial = is_string($graficoSolicitado) && isset($graficos[$graficoSolicitado]) ? $graficoSolicitado : 'total_notificacoes';

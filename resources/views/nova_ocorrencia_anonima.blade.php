@@ -164,29 +164,23 @@
         @csrf
 
     <section class="hcp-card notificacao-section">
-
-            <header class="notificacao-section-header">
-                <div class="notificacao-section-icon">
-                    <i class="bi bi-person-vcard"></i>
-                </div>
-
-                <div class="notificacao-section-heading">
-                    <h2>Identificação da notificação</h2>
-                    <p>Informe o tipo de notificação e os dados de identificação.</p>
-                </div>
-
-                <span class="notificacao-step">01</span>
-            </header>
+        <header class="notificacao-section-header">
+            <div class="notificacao-section-icon">
+                <i class="bi bi-person-vcard"></i>
+            </div>
+            <div class="notificacao-section-heading">
+                <h2>Identificação da notificação</h2>
+                <p>Informe os dados da ocorrência.</p>
+            </div>
+        </header>
 
             <div class="hcp-card-body">
-
                 <div>
                     <div class="notificacao-fields-grid">
                         <div class="notificacao-form-group">
                             <label for="nome_paciente" class="hcp-form-label">
                                 Nome completo do paciente
                             </label>
-
                             <input
                                 type="text"
                                 class="hcp-form-control"
@@ -195,69 +189,38 @@
                                 value="{{ old('nome_paciente') }}"
                                 placeholder="Informe o nome completo do paciente">
                         </div>
-
                         <div class="notificacao-form-group">
                             <label for="data_nascimento" class="hcp-form-label">
                                 Data de Nascimento
                             </label>
-
                             <input
                                 type="date"
                                 class="hcp-form-control"
                                 name="data_nascimento"
                                 id="data_nascimento"
                                 value="{{ old('data_nascimento') }}"
-                                placeholder="Informe a data de nascimento, se aplicável"
-                            >
+                                placeholder="Informe a data de nascimento, se aplicável">
                         </div>
                     </div>
-
                     <div class="notificacao-form-group">
                         <label for="registro" class="hcp-form-label">
                             Registro
                         </label>
-
                         <input
                             type="text"
                             class="hcp-form-control"
                             name="registro"
                             id="registro"
                             value="{{ old('registro') }}"
-                            placeholder="Informe o registro, se aplicável"
-                        >
+                            placeholder="Informe o registro, se aplicável">
                     </div>
-                </div>
-            </div>
-        </section>
-
-        {{-- =================================================
-             ETAPA 02 — DATA E LOCALIZAÇÃO
-        ================================================== --}}
-        <section class="hcp-card notificacao-section">
-
-            <header class="notificacao-section-header">
-                <div class="notificacao-section-icon">
-                    <i class="bi bi-calendar2-week"></i>
-                </div>
-
-                <div class="notificacao-section-heading">
-                    <h2>Data e localização</h2>
-                    <p>Registre quando ocorreu o evento e os setores envolvidos.</p>
-                </div>
-
-                <span class="notificacao-step">02</span>
-            </header>
-
-            <div class="hcp-card-body">
-
+                </div> <br>
                 <div class="notificacao-fields-grid">
-
                     <div class="notificacao-form-group">
                         <label for="data_ocorrencia" class="hcp-form-label">
                             Data da Ocorrência
                             <span class="notificacao-required">*</span>
                         </label>
-
                         <input
                             type="date"
                             class="hcp-form-control"
@@ -265,16 +228,13 @@
                             id="data_ocorrencia"
                             max="{{ date('Y-m-d') }}"
                             value="{{ old('data_ocorrencia') }}"
-                            required
-                        >
+                            required>
                     </div>
-
                     <div class="notificacao-form-group">
                         <label for="data_relato" class="hcp-form-label">
                             Data do Relato
                             <span class="notificacao-required">*</span>
                         </label>
-
                         <input
                             type="date"
                             class="hcp-form-control"
@@ -282,146 +242,95 @@
                             id="data_relato"
                             value="{{ old('data_relato', date('Y-m-d')) }}"
                             readonly
-                            required
-                        >
-
-                        <small class="notificacao-field-help">
-                            Data e hora do registro da notificação.
-                        </small>
+                            required>
+                            <small class="notificacao-field-help">
+                                Data e hora do registro da notificação.
+                            </small>
                     </div>
-
-                </div>
-
+                </div> <br>
                 <div class="notificacao-fields-grid">
-
                     <div class="notificacao-form-group">
                         <label for="origem_id" class="hcp-form-label">
                             Setor notificado
                             <span class="notificacao-required">*</span>
                         </label>
-
                         <select
                             class="js-example-basic-single hcp-form-control"
                             name="origem_id"
                             id="origem_id"
                             required
                             onchange="ocorrencia_ti()">
-
                             <option value="">Selecione o setor notificado</option>
-
                             @foreach ($origem as $origemItem)
                                 <option
                                     value="{{ $origemItem->id }}"
-                                    {{ $origemItem->id == old('origem_id') ? 'selected' : '' }}
-                                >
-                                    {{ $origemItem->descricao }}
+                                    {{ $origemItem->id == old('origem_id') ? 'selected' : '' }}>
+                                        {{ $origemItem->descricao }}
                                 </option>
                             @endforeach
                         </select>
                     </div>
-
                     <div class="notificacao-form-group">
                         <label for="processo_id" class="hcp-form-label">
                             Setor notificante
                             <span class="notificacao-required">*</span>
                         </label>
-
                         <select
                             class="js-example-basic-single hcp-form-control"
                             name="processo_id"
                             id="processo_id"
-                            required
-                        >
+                            required>
                             <option value="">Selecione o setor notificante</option>
-
                             @foreach ($processo as $procItem)
                                 <option
                                     value="{{ $procItem->id }}"
-                                    {{ $procItem->id == old('processo_id') ? 'selected' : '' }}
-                                >
-                                    {{ $procItem->descricao }}
+                                    {{ $procItem->id == old('processo_id') ? 'selected' : '' }}>
+                                        {{ $procItem->descricao }}
                                 </option>
                             @endforeach
                         </select>
                     </div>
-
-                </div>
-
-                {{-- Chamado de TI: exibição controlada pela função existente --}}
-                <div id="chamado" class="notificacao-conditional-block" hidden>
-                    <div class="notificacao-form-group">
-                        <label for="chamado_id" class="hcp-form-label">
-                            Chamado
-                        </label>
-
-                        <input
-                            type="text"
-                            class="hcp-form-control"
-                            name="chamado"
-                            id="chamado_id"
-                            value="{{ old('chamado') }}"
-                            placeholder="Informe o número do chamado"
-                        >
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        {{-- =================================================
-             ETAPA 03 — CLASSIFICAÇÃO
-        ================================================== --}}
-        <section class="hcp-card notificacao-section">
-
-            <header class="notificacao-section-header">
-                <div class="notificacao-section-icon">
-                    <i class="bi bi-tags"></i>
-                </div>
-
-                <div class="notificacao-section-heading">
-                    <h2>Classificação da ocorrência</h2>
-                    <p>Selecione a categoria, a descrição e as classificações correspondentes.</p>
-                </div>
-
-                <span class="notificacao-step">03</span>
-            </header>
-
-            <div class="hcp-card-body">
-
+                    {{-- Chamado de TI: exibição controlada pela função existente --}}
+                        <div id="chamado" class="notificacao-form-group" hidden>
+                            <label for="chamado_id" class="hcp-form-label">
+                                Chamado
+                            </label>
+                            <input
+                                type="text"
+                                class="hcp-form-control"
+                                name="chamado"
+                                id="chamado_id"
+                                value="{{ old('chamado') }}"
+                                placeholder="Informe o número do chamado">
+                        </div>
+                </div> <br>
                 <div class="notificacao-fields-grid">
-
                     <div class="notificacao-form-group">
                         <label for="ocorrencia_id" class="hcp-form-label">
                             Ocorrência relacionada
                             <span class="notificacao-required">*</span>
                         </label>
-
                         <select
                             class="js-example-basic-single hcp-form-control"
                             name="ocorrencia_id"
                             id="ocorrencia_id"
                             required
-                            onchange="ocorrencia_itens()"
-                        >
+                            onchange="ocorrencia_itens()">
                             <option value="">Selecione a ocorrência</option>
-
                             @foreach ($ocorrencia as $ocorrenciaItem)
                                 <option
                                     value="{{ $ocorrenciaItem->id }}"
-                                    {{ $ocorrenciaItem->id == old('ocorrencia_id') ? 'selected' : '' }}
-                                >
-                                    {{ $ocorrenciaItem->descricao }}
+                                    {{ $ocorrenciaItem->id == old('ocorrencia_id') ? 'selected' : '' }}>
+                                        {{ $ocorrenciaItem->descricao }}
                                 </option>
                             @endforeach
                         </select>
                     </div>
-
                     <div class="notificacao-form-group">
                         <label for="descricao_id" class="hcp-form-label">
                             Descrição da ocorrência
                             <span class="notificacao-required">*</span>
                         </label>
-
                         <select
                             class="hcp-form-control hcp-form-control-select"
                             name="descricao_id"
@@ -429,336 +338,165 @@
                             required>
                             <option value="">Selecione a descrição</option>
                         </select>
-
                         <small class="notificacao-field-help">
                             As opções serão carregadas após selecionar a ocorrência relacionada.
                         </small>
                     </div>
-
-                </div>
-
+                </div> <br>
                 <div class="notificacao-fields-grid">
-
                     <div class="notificacao-form-group">
                         <label for="tipo_incidente_id" class="hcp-form-label">
                             Classificar o Tipo de Incidente
                         </label>
-
                         <select
                             class="js-example-basic-single hcp-form-control"
                             name="tipo_incidente_id"
                             id="tipo_incidente_id"
                             onchange="ocorrencia_tipos()" 
                             required>
-
                             <option value="">Selecione a notificação</option>
-
                             @foreach ($tipo_incidentes as $tipo_incidente)
                                 <option
                                     title="{{ $tipo_incidente->descricao }}"
                                     value="{{ $tipo_incidente->id }}"
-                                    {{ $tipo_incidente->id == old('tipo_incidente_id') ? 'selected' : '' }}
-                                >
-                                    {{ $tipo_incidente->descricao }}
+                                    {{ $tipo_incidente->id == old('tipo_incidente_id') ? 'selected' : '' }}>
+                                        {{ $tipo_incidente->descricao }}
                                 </option>
                             @endforeach
                         </select>
                     </div>
-
                     <div class="notificacao-form-group">
                         <label for="notificacao_id" class="hcp-form-label">
                             Esta Notificação é?
                             <span class="notificacao-required">*</span>
                         </label>
-
                         <select
                             class="js-example-basic-single hcp-form-control"
                             name="notificacao_id"
                             id="notificacao_id"
                             required>
-
                             <option value="">Selecione a notificação</option>
-
                             @foreach ($notificacao as $notificacao)
                                 <option
                                     title="{{ $notificacao->descricao }}"
                                     value="{{ $notificacao->id }}"
-                                    {{ $notificacao->id == old('notificacao') ? 'selected' : '' }}
-                                >
-                                    {{ $notificacao->descricao }}
+                                    {{ $notificacao->id == old('notificacao') ? 'selected' : '' }}>
+                                        {{ $notificacao->descricao }}
                                 </option>
                             @endforeach
                         </select>
                     </div>
-                    
                 </div>
-
                 <div class="notificacao-fields-grid">
-
                     <div class="notificacao-form-group">
                         <label for="classificacao_ocorrencia_id" class="hcp-form-label">
                             Classificação da ocorrência
                             <span class="notificacao-required">*</span>
                         </label>
-
                         <select
                             class="js-example-basic-single hcp-form-control"
                             name="classificacao_ocorrencia_id"
                             id="classificacao_ocorrencia_id"
                             required
-                            onchange="classificacao_ocorrencia_func()"
-                        >
+                            onchange="classificacao_ocorrencia_func()">
                             <option value="">Selecione a classificação</option>
-
                             @foreach ($classificacao_ocorrencia as $classifOcorrItem)
                                 <option
                                     title="{{ $classifOcorrItem->texto }}"
                                     value="{{ $classifOcorrItem->id }}"
-                                    {{ $classifOcorrItem->id == old('classificacao_ocorrencia_id') ? 'selected' : '' }}
-                                >
-                                    {{ $classifOcorrItem->descricao }}
+                                    {{ $classifOcorrItem->id == old('classificacao_ocorrencia_id') ? 'selected' : '' }}>
+                                        {{ $classifOcorrItem->descricao }}
                                 </option>
                             @endforeach
                         </select>
-
                         <div
                             id="titleClasOcorr"
-                            class="notificacao-classification-help"
-                        ></div>
+                            class="notificacao-classification-help">
+                        </div>
                     </div>
-
                     <div class="notificacao-form-group">
                         <label for="classificacao_dano_id" class="hcp-form-label">
                             Classificação do dano
                             <span class="notificacao-required">*</span>
                         </label>
-
                         <select
                             class="js-example-basic-single hcp-form-control"
                             name="classificacao_dano_id"
                             id="classificacao_dano_id"
                             required
-                            onchange="classificacaoDanoTitle()"
-                        >
+                            onchange="classificacaoDanoTitle()">
                             <option value="">Selecione a classificação do dano</option>
-
                             @foreach ($classificacao_dano as $classifDanoItem)
                                 <option
                                     title="{{ $classifDanoItem->texto }}"
                                     value="{{ $classifDanoItem->id }}"
-                                    {{ $classifDanoItem->id == old('classificacao_dano_id') ? 'selected' : '' }}
-                                >
-                                    {{ $classifDanoItem->descricao }}
+                                    {{ $classifDanoItem->id == old('classificacao_dano_id') ? 'selected' : '' }}>
+                                        {{ $classifDanoItem->descricao }}
                                 </option>
                             @endforeach
                         </select>
-
                         <div
                             id="titleClasDano"
-                            class="notificacao-classification-help"
-                        ></div>
+                            class="notificacao-classification-help">
+                        </div>
                     </div> 
                 </div>
-
-                
-
-                <!--div class="notificacao-fields-grid">
+                <div class="notificacao-fields-grid">
                     <div class="notificacao-form-group">
-                        <label for="processo_tipo_incidente_id" class="hcp-form-label">
-                            Processo (Tipo de Incidente)
+                        <label for="descricao_evento" class="hcp-form-label">
+                            Descrição do evento
+                            <span class="notificacao-required">*</span>
                         </label>
-
-                        <select
-                            class="js-example-basic-single hcp-form-control"
-                            name="processo_tipo_incidente_id"
-                            id="processo_tipo_incidente_id"
+                        <textarea
+                            class="hcp-form-control notificacao-form-textarea"
+                            name="descricao_evento"
+                            id="descricao_evento"
+                            rows="5"
                             required
-                            onchange="ocorrencia_processos()">
-
-                            <option value="">Selecione a notificação</option>
-
-                            @foreach ($processo_tipo_incidentes as $processo_tipo_incidente)
-                                <option
-                                    title="{{ $processo_tipo_incidente->descricao }}"
-                                    value="{{ $processo_tipo_incidente->id }}"
-                                    {{ $processo_tipo_incidente->id == old('processo_tipo_incidente_id') ? 'selected' : '' }}
-                                >
-                                    {{ $processo_tipo_incidente->descricao }}
-                                </option>
-                            @endforeach
-                        </select>
+                            placeholder="Descreva os fatos, o contexto e as circunstâncias da ocorrência...">{{ old('descricao_evento') }}</textarea>
                     </div>
-
                     <div class="notificacao-form-group">
-                        <label for="problema_tipo_incidente_id" class="hcp-form-label">
-                            Problema (Tipo de Incidente)
+                        <label for="acao_corretiva" class="hcp-form-label">
+                            Ação corretiva imediata
                         </label>
-
-                        <select
-                            class="js-example-basic-single hcp-form-control"
-                            name="problema_tipo_incidente_id"
-                            id="problema_tipo_incidente_id"
-                            required>
-
-                            <option value="">Selecione a notificação</option>
-
-                            @foreach ($problema_tipo_incidentes as $problema_tipo_incidente)
-                                <option
-                                    title="{{ $problema_tipo_incidente->descricao }}"
-                                    value="{{ $problema_tipo_incidente->id }}"
-                                    {{ $problema_tipo_incidente->id == old('problema_tipo_incidente_id') ? 'selected' : '' }}
-                                >
-                                    {{ $problema_tipo_incidente->descricao }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div-->
-            </div>
-        </section>
-
-        {{-- =================================================
-             ETAPA 04 — DESCRIÇÃO DO EVENTO
-        ================================================== --}}
-        <section class="hcp-card notificacao-section">
-
-            <header class="notificacao-section-header">
-                <div class="notificacao-section-icon">
-                    <i class="bi bi-card-text"></i>
+                        <textarea
+                            class="hcp-form-control notificacao-form-textarea"
+                            name="acao_corretiva"
+                            id="acao_corretiva"
+                            rows="5"
+                            placeholder="Informe as medidas tomadas imediatamente, se houver..."
+                        >{{ old('acao_corretiva') }}</textarea>
+                    </div> 
                 </div>
-
-                <div class="notificacao-section-heading">
-                    <h2>Descrição do evento</h2>
-                    <p>Descreva o ocorrido e as medidas corretivas adotadas.</p>
-                </div>
-
-                <span class="notificacao-step">04</span>
-            </header>
-
-            <div class="hcp-card-body">
-
-              <div class="notificacao-fields-grid">
-
-                <div class="notificacao-form-group">
-                    <label for="descricao_evento" class="hcp-form-label">
-                        Descrição do evento
-                        <span class="notificacao-required">*</span>
-                    </label>
-
-                    <textarea
-                        class="hcp-form-control notificacao-form-textarea"
-                        name="descricao_evento"
-                        id="descricao_evento"
-                        rows="5"
-                        required
-                        placeholder="Descreva os fatos, o contexto e as circunstâncias da ocorrência..."
-                    >{{ old('descricao_evento') }}</textarea>
-                </div>
-
-                <div class="notificacao-form-group">
-                    <label for="acao_corretiva" class="hcp-form-label">
-                        Ação corretiva imediata
-                    </label>
-
-                    <textarea
-                        class="hcp-form-control notificacao-form-textarea"
-                        name="acao_corretiva"
-                        id="acao_corretiva"
-                        rows="5"
-                        placeholder="Informe as medidas tomadas imediatamente, se houver..."
-                    >{{ old('acao_corretiva') }}</textarea>
-                </div> 
-              </div>
-
-              <!--div class="notificacao-fields-grid">
-                <div class="notificacao-form-group"> 
-                    <label for="data_acao_corretiva" class="hcp-form-label">
-                        Data da Ação Corretiva
-                    </label>
-                    <input
-                            type="date"
-                            class="hcp-form-control"
-                            name="data_acao_corretiva"
-                            id="data_acao_corretiva"
-                            max="{{ date('Y-m-d') }}"
-                            value="{{ old('data_acao_corretiva') }}">
-                </div>
-
-                <div class="notificacao-form-group">
-                    <div class="notificacao-form-group">
-                        <label for="responsavel_acao" class="hcp-form-label">
-                            Responsável pela Ação
-                        </label>
-
-                        <input
-                            type="text"
-                            class="hcp-form-control"
-                            name="responsavel_acao"
-                            id="responsavel_acao"
-                            value="{{ old('registro') }}"
-                            placeholder="Informe o responsável pela ação">
-                    </div>
-                </div-->
-              </div>
-        </section>
-
-        {{-- =================================================
-             ETAPA 05 — ANEXOS
-        ================================================== --}}
-        <section class="hcp-card notificacao-section">
-
-            <header class="notificacao-section-header">
-                <div class="notificacao-section-icon">
-                    <i class="bi bi-paperclip"></i>
-                </div>
-
-                <div class="notificacao-section-heading">
-                    <h2>Documentos e anexos</h2>
-                    <p>Adicione arquivos que ajudem a documentar a ocorrência.</p>
-                </div>
-
-                <span class="notificacao-step">05</span>
-            </header>
-
-            <div class="hcp-card-body">
-
                 <div class="notificacao-upload-area">
                     <i class="bi bi-cloud-arrow-up"></i>
-
                     <div class="notificacao-upload-content">
                         <strong>Anexo principal</strong>
                         <p>Selecione um arquivo PDF, JPG ou PNG.</p>
                     </div>
-
                     <input
                         type="file"
                         name="anexo"
                         id="anexo"
                         class="notificacao-form-file"
-                        accept=".pdf,.jpg,.jpeg,.png"
-                    >
+                        accept=".pdf,.jpg,.jpeg,.png">
                 </div>
-
                 <button
                     type="button"
                     class="hcp-btn hcp-btn-outline notificacao-add-attachment"
                     id="addAnexo2"
                     title="Adicionar anexo secundário"
-                    onclick="addAnexo(event)"
-                >
+                    onclick="addAnexo(event)">
                     <i class="bi bi-plus-circle"></i>
                     Adicionar outro anexo
                 </button>
-
                 <div
                     id="trAnexoSecundario"
-                    class="notificacao-secondary-attachment"
-                ></div>
-
+                    class="notificacao-secondary-attachment">
+                </div>
                 <small class="notificacao-field-help">
                     Formatos aceitos: PDF, JPG e PNG.
                 </small>
-
             </div>
         </section>
 
@@ -767,20 +505,16 @@
 
         {{-- AÇÕES --}}
         <div class="notificacao-form-actions">
-
             <a
                 href="{{ url('/') }}"
-                class="hcp-btn hcp-btn-outline"
-            >
+                class="hcp-btn hcp-btn-outline">
                 <i class="bi bi-x-lg"></i>
                 Cancelar
             </a>
-
             <button type="submit" class="hcp-btn hcp-btn-primary">
                 <i class="bi bi-check2-circle"></i>
                 Registrar ocorrência
             </button>
-
         </div>
     </form>
 </main>
