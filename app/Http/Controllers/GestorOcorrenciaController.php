@@ -323,7 +323,43 @@ class GestorOcorrenciaController extends Controller
         $qtd = $ocorrenciasReg->count();
         $metricas = $ocorrenciasReg->groupBy(fn ($ocorrencia) => (int) $ocorrencia->deliberacao_codigo)->map->count();
         $deliberacoes = DeliberacaoOcorrencia::descricoes();
-        return view('fluxo_qualidade/gestor/ocorrencias_registradas', compact('ocorrenciasReg', 'unidade', 'qtd', 'metricas', 'deliberacoes'));
+        $devolutivas = $this->devolutivasQualidade($ocorrenciasReg->pluck('id')->all());
+        return view('fluxo_qualidade/gestor/ocorrencias_registradas', compact('ocorrenciasReg', 'unidade', 'qtd', 'metricas', 'deliberacoes', 'devolutivas'));
+    }
+
+    /**
+     * Última devolutiva da qualidade de cada ocorrência: a aprovação ou a reprovação
+     * mais recente, o que valer agora. A reprovação o gestor já recebe nas telas do
+     * fluxo; a aprovação só aparece aqui, depois que a ocorrência é encerrada.
+     */
+    protected function devolutivasQualidade(array $ocorrenciaIds)
+    {
+        if(!$ocorrenciaIds){
+            return collect();
+        }
+        $aprovacoes = AprovacaoOcorrencia::whereIn('ocorrencia_id', $ocorrenciaIds)
+            ->orderBy('id', 'desc')->get()->unique('ocorrencia_id')->keyBy('ocorrencia_id');
+        $reprovacoes = ReprovacaoOcorrencia::whereIn('ocorrencia_id', $ocorrenciaIds)
+            ->orderBy('id', 'desc')->get()->unique('ocorrencia_id')->keyBy('ocorrencia_id');
+
+        return collect($ocorrenciaIds)->mapWithKeys(function ($ocorrenciaId) use ($aprovacoes, $reprovacoes) {
+            $aprovacao = $aprovacoes->get($ocorrenciaId);
+            $reprovacao = $reprovacoes->get($ocorrenciaId);
+            $registro = $aprovacao;
+            $tipo = 'aprovada';
+            if($reprovacao && (!$aprovacao || $reprovacao->created_at > $aprovacao->created_at)){
+                $registro = $reprovacao;
+                $tipo = 'reprovada';
+            }
+            if(!$registro || !filled($registro->justificativa)){
+                return [$ocorrenciaId => null];
+            }
+            return [$ocorrenciaId => [
+                'tipo'          => $tipo,
+                'justificativa' => $registro->justificativa,
+                'data'          => $registro->created_at,
+            ]];
+        })->filter();
     }
 
     /**
@@ -532,7 +568,10 @@ class GestorOcorrenciaController extends Controller
             $validator = "Validação do Cinco Porques já realizada";
             return redirect()->route('cinco_w_dois_h', [$id])->withErrors($validator);
         }
-        return view('fluxo_qualidade/gestor/porques', compact('ocorrencia', 'gestores',  'classificacao_dano', 'classificacao_ocorrencia', 'descricao_ocorrencia', 'notificacao', 'ocorren', 'origem', 'processo', 'tipo_incidentes', 'processo_tipo_incidentes', 'problema_tipo_incidentes', 'unidade'));
+        // Respostas já enviadas: ao refazer a etapa o gestor revisa o que escreveu
+        // em vez de digitar tudo de novo.
+        $cincoPorques = CincoPorques::where('ocorrencia_id', $id)->orderBy('id', 'asc')->get();
+        return view('fluxo_qualidade/gestor/porques', compact('ocorrencia', 'gestores',  'classificacao_dano', 'classificacao_ocorrencia', 'descricao_ocorrencia', 'notificacao', 'ocorren', 'origem', 'processo', 'tipo_incidentes', 'processo_tipo_incidentes', 'problema_tipo_incidentes', 'unidade', 'cincoPorques'));
     }
 
     public function storePorques(Request $request, $id)
@@ -586,9 +625,12 @@ class GestorOcorrenciaController extends Controller
         $gestores = Gestor::where('status', 'Ativo')->get();
         $ocorrencia = OcorrenciasRegistradas::where('id', $id)->get();
         $cincos = CincoPorques::where('ocorrencia_id', $id)->where('causa_raiz', 1)->get();
-        $planosExistentes = $cincos->isNotEmpty()
-            ? CincoWDoisH::where('ocorrencia_id', $id)->where('cinco_porques_id', $cincos->first()->id)->get()
-            : collect();
+        // O plano é gravado uma vez por causa raiz, então basta um dos grupos para
+        // remontar as ações. Não dá para filtrar por cinco_porques_id da causa atual:
+        // ao refazer os cinco porquês as linhas são recriadas com novos ids e o
+        // plano anterior ficaria invisível.
+        $planosExistentes = CincoWDoisH::where('ocorrencia_id', $id)->orderBy('id', 'asc')->get()
+            ->groupBy('cinco_porques_id')->first() ?? collect();
         $arquivoExistente = ArquivoCWDH::where('ocorrencia_id', $id)->first();
         $unidade = Unidades::where('id', Auth::user()->unidade_id)->get();
         return view('fluxo_qualidade/gestor/5w2h', compact('gestores', 'ocorrencia', 'cincos', 'planosExistentes', 'arquivoExistente', 'unidade'));

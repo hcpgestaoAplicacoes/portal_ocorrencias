@@ -57,3 +57,4 @@
 .fa-decision-modal textarea:focus { outline: none; border-color: var(--hcp-primary, #80c52e); box-shadow: 0 0 0 3px rgba(var(--hcp-primary-rgb, 128, 197, 46), .16); }
 @media (max-width: 800px) { .fa-review-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .fa-review-grid, .fa-decision-body { padding: 14px; } .fa-review-card { flex-wrap: wrap; } .fa-review-card .pl-btn { width: 100%; } .fa-actions { flex-direction: column; } .fa-actions .fa-btn, .fa-modal .modal-footer .fa-btn { width: 100%; } .fa-plan-grid, .fa-recommendation { grid-template-columns: 1fr; } .fa-modal .modal-footer { flex-direction: column; } }
+.fa-why p.fa-analysis-text { margin-bottom: 0; white-space: pre-line; }

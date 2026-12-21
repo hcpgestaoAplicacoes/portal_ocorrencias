@@ -25,6 +25,7 @@ $protocolos = collect($protocoloLondres ?? []);
 $recomendacoes = collect($recomendacoesProt ?? []);
 $complemento = collect($complementoProt ?? [])->first();
 $arquivoPlano = collect($arquivo ?? [])->first();
+$analisesEvento = collect($analise ?? [])->sortByDesc('id')->values();
 $tiposFatores = [1 => 'Fatores do paciente', 2 => 'Fatores tecnológicos e individuais', 3 => 'Fatores profissionais', 4 => 'Fatores da equipe', 5 => 'Fatores do ambiente de trabalho', 6 => 'Fatores organizacionais e administrativos', 7 => 'Fatores do contexto institucional'];
 $nomesFatores = [
 1 => 'Condições clínicas (complexidade e gravidade)', 2 => 'Linguagem de comunicação', 3 => 'Fatores sociais',
@@ -101,6 +102,14 @@ if (in_array((int) $registro->origem_id, [49, 108], true)) $dadosOcorrencia['Cha
                     <p>Dados da notificação, classificação, descrição e anexo.</p>
                 </div><button type="button" class="pl-btn pl-btn-outline" data-bs-toggle="modal" data-bs-target="#modalOcorrencia"><i class="bi bi-eye"></i> Visualizar</button>
             </article>
+            @if($analisesEvento->isNotEmpty())
+            <article class="fa-review-card"><span class="fa-review-icon"><i class="bi bi-chat-left-text"></i></span>
+                <div>
+                    <h3>Análise do evento</h3>
+                    <p>{{ $analisesEvento->count() }} {{ $analisesEvento->count() === 1 ? 'registro do gestor' : 'registros do gestor' }} · último em {{ $formatarData(optional($analisesEvento->first())->created_at) }}</p>
+                </div><button type="button" class="pl-btn pl-btn-outline" data-bs-toggle="modal" data-bs-target="#modalAnaliseEvento"><i class="bi bi-eye"></i> Visualizar</button>
+            </article>
+            @endif
             @if($temAnalises)
             <article class="fa-review-card"><span class="fa-review-icon"><i class="bi bi-question-circle"></i></span>
                 <div>
@@ -163,6 +172,24 @@ if (in_array((int) $registro->origem_id, [49, 108], true)) $dadosOcorrencia['Cha
 </div>
 
 @if($temAnalises)
+<div class="modal fade pl-modal fa-modal" id="modalAnaliseEvento" tabindex="-1" aria-labelledby="modalAnaliseEventoTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div><span class="pl-modal-eyebrow">REGISTRO DO GESTOR</span>
+                    <h2 class="modal-title" id="modalAnaliseEventoTitulo">Análise do evento</h2>
+                </div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">@forelse($analisesEvento as $indice => $analiseEvento)<div class="fa-why"><span class="fa-item-number">{{ str_pad($indice + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                    <div><small>Registrada em {{ $formatarData($analiseEvento->created_at) }}</small>
+                        <p class="fa-analysis-text">{{ $campo($analiseEvento->mensagem) }}</p>
+                    </div>
+                </div>@empty<p class="fa-empty">Nenhuma análise do evento registrada.</p>@endforelse</div>
+            <div class="modal-footer"><button type="button" class="fa-btn fa-btn-cancel" data-bs-dismiss="modal">Fechar</button></div>
+        </div>
+    </div>
+</div>
+
 <div class="modal fade pl-modal fa-modal" id="modalPorques" tabindex="-1" aria-labelledby="modalPorquesTitulo" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">

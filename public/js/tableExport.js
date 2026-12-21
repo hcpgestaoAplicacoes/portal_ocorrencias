@@ -112,7 +112,9 @@ document.addEventListener('DOMContentLoaded', function () {
             ...new Set(
                 Array.from(
                     document.querySelectorAll(
-                        '.ov-table tbody tr[data-ocorrencia-id]'
+                        // Linhas escondidas por um filtro da tela ficam de fora
+                        // do CSV, para exportar só o que está listado.
+                        '.ov-table tbody tr[data-ocorrencia-id]:not(.ov-row-hidden)'
                     )
                 )
                 .map(linha => linha.dataset.ocorrenciaId)

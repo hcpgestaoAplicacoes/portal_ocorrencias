@@ -15,3 +15,60 @@
 #modalFiltrosRegistradas .modal-footer .ov-btn-primary:hover { border-color: var(--hcp-primary-dark, #65b345); background: var(--hcp-primary-dark, #65b345); color: #203118; }
 @media (max-width: 1050px) { .gestor-registradas-page .oc-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 650px) { .gestor-registradas-page .oc-metrics-grid { grid-template-columns: 1fr; } }
+
+/* Devolutiva da qualidade (aprovação/reprovação) na consulta do gestor. */
+.gestor-registradas-page .gr-feedback-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.gestor-registradas-page .gr-feedback-aprovada {
+    border: 1px solid #1f9254;
+    background-color: #eaf6ee;
+    color: #1f9254;
+}
+
+.gestor-registradas-page .gr-feedback-aprovada:hover {
+    background-color: #1f9254;
+    color: #fff;
+}
+
+.gestor-registradas-page .gr-feedback-reprovada {
+    border: 1px solid #b3261e;
+    background-color: #fdecea;
+    color: #b3261e;
+}
+
+.gestor-registradas-page .gr-feedback-reprovada:hover {
+    background-color: #b3261e;
+    color: #fff;
+}
+
+.gr-feedback-modal .modal-header p {
+    margin: 4px 0 0;
+    font-size: .85rem;
+    color: #64748b;
+}
+
+.gr-feedback-modal .gr-feedback-label {
+    display: block;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.gr-feedback-modal .gr-feedback-text {
+    margin: 0;
+    white-space: pre-line;
+    line-height: 1.6;
+    color: #1f2937;
+}

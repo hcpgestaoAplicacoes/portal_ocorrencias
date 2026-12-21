@@ -363,12 +363,6 @@ class IndexController extends Controller
                 ->withErrors($validator)
                 ->withInput();
         }
-        
-        /*if($input['data_ocorrencia'] > date('Y-m-d')){
-            $validator = 'A data da Ocorrência não pode ser Maior que o dia Atual';
-            return redirect()->back()
-                ->withErrors($validator);
-        }*/
         $identificacao = $this->descriptografarIdentificacao($idF);
         $dadosIdentificacao = json_decode($identificacao, true);
         $unidade = Unidades::where('id', $idU)->get();

@@ -254,9 +254,10 @@ class HomeController extends Controller
             $recomendacoesProt = RecomendacoesProtocoloLondres::where('ocorrencia_id', $id)->get();
             $complementoProt = ComplementoProtocoloLondres::where('ocorrencia_id', $id)->get();
             return view('fluxo_qualidade/qualidade/visualizarOcorrencia', compact('ocorrencia', 'ocorrenciasReg', 'classificacao_dano', 'classificacao_ocorrencia', 'descricao_ocorrencia', 'notificacao', 'ocorren', 'origem', 'processo', 'tipo_incidentes', 'processo_tipo_incidentes', 'problema_tipo_incidentes', 'users', 'gestores', 'dataValidacao', 'protocoloLondres', 'recomendacoesProt', 'complementoProt', 'porques', 'cincoW', 'arquivo','aprovacao','qtd','analise_evento','analiseFC'));
-        } elseif($ocorrencia[0]->deliberacao == 4){
-            return view('fluxo_qualidade/qualidade/visualizarOcorrencia', compact('ocorrencia', 'ocorrenciasReg', 'classificacao_dano', 'classificacao_ocorrencia', 'descricao_ocorrencia', 'notificacao', 'ocorren', 'origem', 'processo', 'tipo_incidentes', 'processo_tipo_incidentes', 'problema_tipo_incidentes', 'users', 'gestores', 'dataValidacao','aprovacao','qtd','analise_evento','analiseFC'));
         }
+        // Ocorrências ainda sem deliberação (ou com um código fora da lista) também
+        // precisam abrir: é por esta tela que a qualidade altera e reencaminha o registro.
+        return view('fluxo_qualidade/qualidade/visualizarOcorrencia', compact('ocorrencia', 'ocorrenciasReg', 'classificacao_dano', 'classificacao_ocorrencia', 'descricao_ocorrencia', 'notificacao', 'ocorren', 'origem', 'processo', 'tipo_incidentes', 'processo_tipo_incidentes', 'problema_tipo_incidentes', 'users', 'gestores', 'dataValidacao','aprovacao','qtd','analise_evento','analiseFC'));
     }
     
     public function statusOcorrenciaStore($id, Request $request)
@@ -268,51 +269,56 @@ class HomeController extends Controller
         } else { 
             $status = $request->input('status');
             $oco_selecionada = OcorrenciasRegistradas::where('id', $id)->get();
-            $ocorrencia = OcorrenciasRegistradas::find($id);
-            $gestor = Gestor::where('id', $input['responsavel'])->get();
-            $responsavel = Gestor::where('id', $input['responsavel'])->get();
+            // Quando o formulário não traz responsável (ex.: marcar como improcedente),
+            // o gestor atual da ocorrência é mantido.
+            $responsavelId = $input['responsavel'] ?? $oco_selecionada[0]->gestor;
+            $gestor = Gestor::where('id', $responsavelId)->get();
+            if($gestor->isEmpty()){
+                return redirect()->back()->withErrors('Selecione o gestor responsável pela ocorrência.');
+            }
+            $responsavel = $gestor;
             $email = $gestor[0]->email;
             $mensagem = $request->input('mensagem');
             $input['deliberacao_ocorrencia'] = $request->input('deliberacao_ocorrencia');
             $input['setor'] = $request->input('setor');
             if ($status == 1) {
-                $ocorrencia->update(array('fluxo_setor' => 1, 'deliberacaco' => 1, 'concluido' => 2, 'status' => 2, 'gestor' => $gestor[0]->id));
+                OcorrenciasRegistradas::where('id', $id)->update(array('fluxo_setor' => 1, 'deliberacao' => 1, 'concluido' => 2, 'status' => 2, 'gestor' => $gestor[0]->id));
                 $input['deliberacao_ocorrencia'] = 1;
                 $input['setor'] = 2;
-                /*Mail::send('email.acompanhamentoMensal', ['ocorrencia' => $oco_selecionada, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $oco_selecionada, $mensagem, $responsavel) {
+                Mail::send('email.acompanhamentoMensal', ['ocorrencia' => $oco_selecionada, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $oco_selecionada, $mensagem, $responsavel) {
                     $m->from('portal@envio.hcpgestao.org.br', 'PORTAL DE OCORRÊNCIAS');
                     $m->subject('Portal de Ocorrências - Ocorrência: '.$oco_selecionada[0]->numero);
                     $m->to($email);
-                });*/
+                });
             } else if ($status == 2) {
-                $ocorrencia->update(array('fluxo_setor' => 1, 'deliberacaco' => 2, 'concluido' => 2, 'status' => 2, 'gestor' => $gestor[0]->id));
+                OcorrenciasRegistradas::where('id', $id)->update(array('fluxo_setor' => 1, 'deliberacao' => 2, 'concluido' => 2, 'status' => 2, 'gestor' => $gestor[0]->id));
                 $input['deliberacao_ocorrencia'] = 2;
                 $input['setor'] = 2;
-                /*Mail::send('email.analiseFatoresContribuintes', ['ocorrencia' => $oco_selecionada, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $oco_selecionada, $mensagem, $responsavel) {
+                Mail::send('email.analiseFatoresContribuintes', ['ocorrencia' => $oco_selecionada, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $oco_selecionada, $mensagem, $responsavel) {
                     $m->from('portal@envio.hcpgestao.org.br', 'PORTAL DE OCORRÊNCIAS');
                     $m->subject('Portal de Ocorrências - Ocorrência: '.$oco_selecionada[0]->numero);
                     $m->to($email);
-                });*/
+                });
             } else if ($status == 3) {
-                $ocorrencia->update(array('fluxo_setor' => 1, 'deliberacaco' => 3, 'concluido' => 2, 'status' => 2, 'gestor' => $gestor[0]->id));
+                OcorrenciasRegistradas::where('id', $id)->update(array('fluxo_setor' => 1, 'deliberacao' => 3, 'concluido' => 2, 'status' => 2, 'gestor' => $gestor[0]->id));
                 $input['deliberacao_ocorrencia'] = 3;
                 $input['setor'] = 2;
-                /*Mail::send('email.eventoAdversoGrave', ['gestor' => $gestor, 'ocorrencia' => $oco_selecionada, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $responsavel, $oco_selecionada, $mensagem, $gestor) {
+                Mail::send('email.eventoAdversoGrave', ['gestor' => $gestor, 'ocorrencia' => $oco_selecionada, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $responsavel, $oco_selecionada, $mensagem, $gestor) {
                     $m->from('portal@envio.hcpgestao.org.br', 'PORTAL DE OCORRÊNCIAS');
                     $m->subject('Portal de Ocorrências - Ocorrência: '.$oco_selecionada[0]->numero);
                     $m->to($email);
-                });*/
+                });
             } else if ($status == 4) {
-                $ocorrencia->update(array('fluxo_setor' => 1, 'deliberacaco' => 2, 'concluido' => 2, 'status' => 2, 'gestor' => $gestor[0]->id));
+                OcorrenciasRegistradas::where('id', $id)->update(array('fluxo_setor' => 1, 'deliberacao' => 2, 'concluido' => 2, 'status' => 2, 'gestor' => $gestor[0]->id));
                 $input['deliberacao_ocorrencia'] = 2;
                 $input['setor'] = 2;
-                /*Mail::send('email.analiseEvento', ['ocorrencia' => $oco_selecionada, 'mensagem' => $mensagem, 'responsavel' => $responsavel, 'email' => $email], function($m) use ($email, $oco_selecionada, $mensagem, $responsavel) {
+                Mail::send('email.analiseEvento', ['ocorrencia' => $oco_selecionada, 'mensagem' => $mensagem, 'responsavel' => $responsavel, 'email' => $email], function($m) use ($email, $oco_selecionada, $mensagem, $responsavel) {
                     $m->from('portal@envio.hcpgestao.org.br', 'PORTAL DE OCORRÊNCIAS');
                     $m->subject('Portal de Ocorrências - Ocorrência: '.$oco_selecionada[0]->numero);
                     $m->to($email);
-                });*/
+                });
             } else if ($status == 5) {
-                $ocorrencia->update(array('concluido' => 1, 'deliberacao' => 4, 'status' => 4, 'gestor' => $gestor[0]->id));
+                OcorrenciasRegistradas::where('id', $id)->update(array('concluido' => 1, 'deliberacao' => 4, 'status' => 4, 'gestor' => $gestor[0]->id));
                 $input['deliberacao_ocorrencia'] = 4;
                 $input['setor'] = 2;
             }

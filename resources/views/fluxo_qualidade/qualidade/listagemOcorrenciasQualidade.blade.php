@@ -9,6 +9,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="{{ asset('js/tableFilters.js') }}"></script>
 <script src="{{ asset('js/tableExport.js') }}"></script>
+    <script src="{{ asset('js/exportar-tratativas.js') }}?v={{ filemtime(public_path('js/exportar-tratativas.js')) }}"></script>
 @endpush
 
 @section('content')
@@ -125,6 +126,11 @@
                         </ul>
                     </div>
                     <button type="button" class="btn ov-btn ov-btn-export" data-bs-toggle="modal" data-bs-target="#modalExportacao"><i class="bi bi-file-earmark-spreadsheet"></i> Exportar CSV</button>
+                    {{-- Planilha com as tratativas do gestor e as justificativas da qualidade. --}}
+                    <form action="{{ route('exportarTratativas') }}" method="POST" class="d-inline" data-exportar-tratativas>
+                        @csrf
+                        <button type="submit" class="btn ov-btn ov-btn-export" title="Planilha com as tratativas e as justificativas das ocorrências listadas"><i class="bi bi-table"></i> Exportar tratativas</button>
+                    </form>
                 </div>
             </div>
         </section>

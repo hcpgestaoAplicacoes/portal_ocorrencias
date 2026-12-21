@@ -39,6 +39,7 @@ use Validator;
 use Mail;
 use DB;
 use Auth;
+use Log;
 use Response;
 
 class SetorQualidadeController extends Controller
@@ -82,8 +83,14 @@ class SetorQualidadeController extends Controller
         $metricasDeliberacao = collect($deliberacoes)->map(function ($descricao, $codigo) use ($contagemPorDeliberacao) {
             return (object) ['codigo' => $codigo, 'descricao' => $descricao, 'total' => (int) ($contagemPorDeliberacao[$codigo] ?? 0)];
         })->values();
+        // A reunião de evento adverso saiu do fluxo: o card não aparece mais na visão
+        // geral, e o total dos registros antigos não entra em "outras deliberações".
+        $totalReuniaoEvento = (int) ($contagemPorDeliberacao[DeliberacaoOcorrencia::REUNIAO_EVENTO] ?? 0);
+        $metricasDeliberacao = $metricasDeliberacao->reject(function ($metrica) {
+            return (int) $metrica->codigo === DeliberacaoOcorrencia::REUNIAO_EVENTO;
+        })->values();
         $semDeliberacao = (int) ($contagemPorDeliberacao[''] ?? 0);
-        $outrasDeliberacoes = $qtd - $metricasDeliberacao->sum('total') - $semDeliberacao;
+        $outrasDeliberacoes = $qtd - $metricasDeliberacao->sum('total') - $semDeliberacao - $totalReuniaoEvento;
         $analises = AnaliseFatoresContribuintes::all();
         $gestores = Gestor::where('status', 'Ativo')->get();
         $reunioes = ReuniaoEventoAdverso::all();
@@ -697,7 +704,8 @@ class SetorQualidadeController extends Controller
     {
         $input = $request->all();
         $validator = 'Ocorrência a ser Validada'; 
-        switch($input['status']){
+        // Sem deliberação escolhida a tela volta com o aviso, em vez de quebrar no switch.
+        switch((int) ($input['status'] ?? 0)){
             case 1:
                 return redirect()->route('acompanhamento_mensal_processo', $id)
                     ->withErrors($validator);
@@ -720,6 +728,75 @@ class SetorQualidadeController extends Controller
                 $validator = 'Deliberação inválida';
                 return redirect()->back()
                     ->withErrors($validator);
+        }
+    }
+
+    /**
+     * Reencaminha para outro gestor uma ocorrência que já está no fluxo.
+     * A deliberação e as etapas já registradas são mantidas: muda apenas o
+     * responsável, que recebe o aviso por e-mail.
+     */
+    public function reencaminhar_gestor(Request $request, $id)
+    {
+        $ocorrencia = OcorrenciasRegistradas::where('id', $id)->first();
+        if(!$ocorrencia){
+            return redirect()->route('listagemOcorrenciasQualidade')
+                ->withErrors('Ocorrência não encontrada.');
+        }
+        if((int) $ocorrencia->concluido === 1){
+            return redirect()->back()
+                ->withErrors('Ocorrência encerrada: não é possível reencaminhá-la.');
+        }
+        $validator = Validator::make($request->all(), [
+            'gestor' => 'required|exists:gestor,id',
+        ], [
+            'gestor.required' => 'Selecione o gestor que receberá a ocorrência.',
+            'gestor.exists'   => 'Gestor inválido.',
+        ]);
+        if($validator->fails()){
+            return redirect()->back()->withErrors($validator);
+        }
+
+        $gestor = Gestor::where('id', $request->input('gestor'))->first();
+        OcorrenciasRegistradas::where('id', $id)->update(array(
+            'gestor'      => $gestor->id,
+            'fluxo_setor' => 1,
+            'concluido'   => 2,
+            'status'      => 2,
+        ));
+        ValidacaoOcorrencias::create([
+            'ocorrencia_id'          => $id,
+            'setor'                  => 2,
+            'deliberacao_ocorrencia' => $ocorrencia->deliberacao,
+        ]);
+
+        $this->avisarGestorReencaminhamento($ocorrencia, $gestor, $request->input('mensagem'));
+
+        return redirect()->route('visualizarOcorrencia', $id)
+            ->withErrors('Ocorrência reencaminhada para '.$gestor->nome.'.');
+    }
+
+    /**
+     * Aviso do reencaminhamento para o novo gestor. Sem e-mail cadastrado nada é
+     * enviado, e a falha no envio é registrada em log sem desfazer a troca.
+     */
+    protected function avisarGestorReencaminhamento($ocorrencia, $gestor, $mensagem)
+    {
+        if(!filter_var($gestor->email, FILTER_VALIDATE_EMAIL)){
+            return;
+        }
+        try {
+            Mail::send('email.reencaminhamentoGestor', [
+                'ocorrencia' => $ocorrencia,
+                'gestor'     => $gestor->nome,
+                'mensagem'   => $mensagem,
+            ], function($m) use ($gestor, $ocorrencia) {
+                $m->from('portal@envio.hcpgestao.org.br', 'PORTAL DE OCORRÊNCIAS');
+                $m->subject('Portal de Ocorrências - Ocorrência: '.$ocorrencia->numero);
+                $m->to($gestor->email);
+            });
+        } catch (\Throwable $e) {
+            Log::error('Falha ao enviar o e-mail de reencaminhamento da ocorrência '.$ocorrencia->numero.': '.$e->getMessage());
         }
     }
 
@@ -914,7 +991,7 @@ class SetorQualidadeController extends Controller
         return view('fluxo_qualidade/qualidade/tela_finalizar_ocorrencia', compact('gestores','ocorrencia', 'ocorrenciasReg', 'classificacao_dano', 'classificacao_ocorrencia', 'descricao_ocorrencia', 'notificacao', 'ocorren', 'origem', 'processo', 'tipo_incidentes', 'tipo_incidentes', 'processo_tipo_incidentes', 'problema_tipo_incidentes', 'unidade'));
     }
 
-    public function tela_finalizar_ocorrencia_rep()
+    public function tela_finalizar_ocorrencia_rep(Request $request)
     {
         $ocorrencias = OcorrenciasRegistradas::all();
         $ocorrenciasReg = OcorrenciasRegistradas::all();
@@ -931,41 +1008,79 @@ class SetorQualidadeController extends Controller
         $unidade = Unidades::where('id', Auth::user()->unidade_id)->get();
         $gestores = Gestor::all();
 
-        $repetidas = DB::table('ocorrencias_registradas')
-            ->select('unidade', 'descricao_evento', DB::raw('COUNT(*) as total'), 'data_relato','data_ocorrencia','processo_id','origem_id','notificacao_id','descricao_id','classificacao_ocorrencia_id','data_acao_corretiva', DB::raw('GROUP_CONCAT(numero) as ids_ocorrencias'), DB::raw('GROUP_CONCAT(id) as id_ocorrencias'))
-            ->groupBy('unidade', 'descricao_evento', 'data_relato','data_ocorrencia','processo_id','origem_id','notificacao_id','descricao_id','classificacao_ocorrencia_id','data_acao_corretiva')
-            ->where('status', '=', 0)->where('concluido', '=', 0)->where('unidade', $unidade[0]->nome)
-            ->having('total', '>', 1)
-            ->get();
-            
-        return view('fluxo_qualidade/qualidade/tela_finalizar_ocorrencia_rep', compact('repetidas','gestores','ocorrencias', 'ocorrenciasReg', 'classificacao_dano', 'classificacao_ocorrencia', 'descricao_ocorrencia', 'notificacao', 'ocorren', 'origem', 'processo', 'tipo_incidentes', 'tipo_incidentes', 'processo_tipo_incidentes', 'problema_tipo_incidentes', 'unidade'));
-    }
+        // Grupo escolhido na tela inicial. Sem ele a tela abriria sempre o primeiro
+        // grupo, finalizando ocorrências diferentes das que o usuário selecionou.
+        $idsGrupo = array_values(array_filter(array_map(
+            'intval',
+            explode(',', (string) $request->input('id_ocorrencias'))
+        )));
 
-    public function finalizar_ocorrencia_rep(Request $request) 
-    {
-        $input = $request->all();
+        $grupo = $idsGrupo
+            ? OcorrenciasRegistradas::whereIn('id', $idsGrupo)
+                ->where('unidade_id', Auth::user()->unidade_id)
+                ->where('status', 0)->where('concluido', 0)
+                ->orderBy('id', 'asc')->get()
+            : collect();
 
-        $input['deliberacao_ocorrencia'] = 2;
-        $input['status'] = 1;
-        $input['concluido'] = 1;
-        $input['fluxo_setor'] = 1;
-        $input['setor'] = 2;        
-        $unidade = Unidades::where('id', Auth::user()->unidade_id)->get();        
-        
-        $arrayNumeros = explode(',', $input['ids']);
-        
-        for($a = 0; $a < count($arrayNumeros); $a++) {
-            if($a != 0) {
-                $numero = $arrayNumeros[$a];
-                $oco = OcorrenciasRegistradas::where('numero', $numero)->get();
-                $input['ocorrencia_id'] = $oco[0]->id;
-                $validacao  = ValidacaoOcorrencias::create($input);
-                $ocorrencia = OcorrenciasRegistradas::where('id', $input['ocorrencia_id'])->update(array('concluido' => 1, 'deliberacao' => 2, 'status' => 1));
-            }
+        if($grupo->count() < 2){
+            return redirect()->route('home')
+                ->withErrors('Selecione um grupo de ocorrências semelhantes que ainda esteja aberto.');
         }
 
-        $validator  = 'Ocorrências Finalizadas com Sucesso.';
-        return redirect()->route('home')->withErrors($validator); 
+        return view('fluxo_qualidade/qualidade/tela_finalizar_ocorrencia_rep', compact('grupo','gestores','ocorrencias', 'ocorrenciasReg', 'classificacao_dano', 'classificacao_ocorrencia', 'descricao_ocorrencia', 'notificacao', 'ocorren', 'origem', 'processo', 'tipo_incidentes', 'tipo_incidentes', 'processo_tipo_incidentes', 'problema_tipo_incidentes', 'unidade'));
+    }
+
+    /**
+     * Agrupa notificações semelhantes: a primeira do grupo continua aberta e segue
+     * para o gestor, e as demais são encerradas como duplicadas, com a justificativa
+     * registrada em cada uma. Assim o gestor recebe um único encaminhamento.
+     */
+    public function finalizar_ocorrencia_rep(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'justificativa' => 'required',
+            'ids'           => 'required',
+        ], [
+            'justificativa.required' => 'Informe a justificativa do agrupamento.',
+            'ids.required'           => 'Nenhuma ocorrência foi selecionada.',
+        ]);
+        if($validator->fails()){
+            return redirect()->back()->withErrors($validator);
+        }
+
+        $ids = array_values(array_filter(array_map('intval', explode(',', (string) $request->input('ids')))));
+        $grupo = OcorrenciasRegistradas::whereIn('id', $ids)
+            ->where('unidade_id', Auth::user()->unidade_id)
+            ->where('status', 0)->where('concluido', 0)
+            ->orderBy('id', 'asc')->get();
+
+        if($grupo->count() < 2){
+            return redirect()->route('home')
+                ->withErrors('Selecione um grupo de ocorrências semelhantes que ainda esteja aberto.');
+        }
+
+        // A primeira permanece em aberto para ser tratada pelo gestor.
+        $duplicadas = $grupo->slice(1);
+        $principal = $grupo->first();
+
+        foreach($duplicadas as $duplicada){
+            OcorrenciasRegistradas::where('id', $duplicada->id)
+                ->update(array('concluido' => 1, 'deliberacao' => 2, 'status' => 1));
+            ValidacaoOcorrencias::create([
+                'ocorrencia_id'          => $duplicada->id,
+                'setor'                  => 2,
+                'deliberacao_ocorrencia' => 2,
+            ]);
+            // Guarda a justificativa para o gestor e a qualidade consultarem depois.
+            AprovacaoOcorrencia::create([
+                'ocorrencia_id' => $duplicada->id,
+                'deliberacao'   => 2,
+                'justificativa' => 'Agrupada na ocorrência '.$principal->numero.'. '.$request->input('justificativa'),
+            ]);
+        }
+
+        return redirect()->route('home')
+            ->withErrors($duplicadas->count().' ocorrência(s) agrupada(s) na '.$principal->numero.'.');
     }
 
     public function finalizar_ocorrencia(Request $request, $id)
@@ -1029,7 +1144,7 @@ class SetorQualidadeController extends Controller
             $validacao = ValidacaoOcorrencias::create($input);
             $ocorrencia = OcorrenciasRegistradas::where('id', $id)->get();
             $mensagem = $input['mensagem']; 
-            /*try { 
+            try { 
                 Mail::send('email.acompanhamentoMensal', ['ocorrencia' => $ocorrencia, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $ocorrencia, $mensagem, $responsavel) {
                     $m->from('portal@envio.hcpgestao.org.br', 'PORTAL DE OCORRÊNCIAS');
                     $m->subject('Portal de Ocorrências - Ocorrência: '.$ocorrencia[0]->numero);
@@ -1042,7 +1157,7 @@ class SetorQualidadeController extends Controller
                     $m->subject('Portal de Ocorrências - Ocorrência: '.$ocorrencia[0]->numero);
                     $m->to($email);
                 });
-            }*/
+            }
             if(isset($input['responsaveis_sinalizar'])){
                 $responsaveisSinal = $input['responsaveis_sinalizar'];
                 foreach($responsaveisSinal as $resp){
@@ -1051,11 +1166,11 @@ class SetorQualidadeController extends Controller
                     if(sizeof($gestor) <= 0 || $gestor[0]->email == $responsavel[0]->email){
                         continue;
                     }
-                    /*Mail::send('email.acompanhamentoMensal', ['ocorrencia' => $ocorrencia, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $responsavel, $ocorrencia, $mensagem) {
+                    Mail::send('email.acompanhamentoMensal', ['ocorrencia' => $ocorrencia, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $responsavel, $ocorrencia, $mensagem) {
                         $m->from('portal@envio.hcpgestao.org.br', 'PORTAL DE OCORRÊNCIAS');
                         $m->subject('Portal de Ocorrências - Ocorrência: '.$ocorrencia[0]->numero);
                         $m->to($email);
-                    });*/
+                    });
                 }
             }
             $validator = 'Ocorrência Validada com Sucesso.';
@@ -1171,11 +1286,11 @@ class SetorQualidadeController extends Controller
             $responsavel = Gestor::where('id', $input['responsavel'])->get();
             $email = $gestor[0]->email;
             $mensagem = $input['mensagem'];
-            /*Mail::send('email.analiseFatoresContribuintes', ['ocorrencia' => $ocorrencia, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $ocorrencia, $mensagem, $responsavel) {
+            Mail::send('email.analiseFatoresContribuintes', ['ocorrencia' => $ocorrencia, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $ocorrencia, $mensagem, $responsavel) {
                 $m->from('portal@envio.hcpgestao.org.br', 'PORTAL DE OCORRÊNCIAS');
                 $m->subject('Portal de Ocorrências - Ocorrência: '.$ocorrencia[0]->numero);
                 $m->to($email);
-            });*/
+            });
             if(isset($input['responsaveis_sinalizar'])){
                 $responsaveisSinal = $input['responsaveis_sinalizar'];
                 foreach($responsaveisSinal as $resp){
@@ -1184,11 +1299,11 @@ class SetorQualidadeController extends Controller
                     if(sizeof($gestor) <= 0 || $gestor[0]->email == $responsavel[0]->email){
                         continue;
                     }
-                    /*Mail::send('email.acompanhamentoMensal', ['ocorrencia' => $ocorrencia, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $responsavel, $ocorrencia, $mensagem) {
+                    Mail::send('email.acompanhamentoMensal', ['ocorrencia' => $ocorrencia, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $responsavel, $ocorrencia, $mensagem) {
                         $m->from('portal@envio.hcpgestao.org.br', 'PORTAL DE OCORRÊNCIAS');
                         $m->subject('Portal de Ocorrências - Ocorrência: '.$ocorrencia[0]->numero);
                         $m->to($email);
-                    });*/
+                    });
                 }
             }
             $validator = 'Ocorrência Validada com Sucesso.';
@@ -1281,11 +1396,11 @@ class SetorQualidadeController extends Controller
                 if(sizeof($gestor) <= 0){
                     continue;
                 }
-                /*Mail::send('email.eventoAdversoGrave', ['gestor' => $gestor, 'ocorrencia' => $ocorrencia, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $responsavel, $ocorrencia, $mensagem, $gestor) {
+                Mail::send('email.eventoAdversoGrave', ['gestor' => $gestor, 'ocorrencia' => $ocorrencia, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $responsavel, $ocorrencia, $mensagem, $gestor) {
                     $m->from('portal@envio.hcpgestao.org.br', 'PORTAL DE OCORRÊNCIAS');
                     $m->subject('Portal de Ocorrências - Ocorrência: '.$ocorrencia[0]->numero);
                     $m->to($email);
-                });*/
+                });
             }
 
             if(isset($input['responsaveis_sinalizar'])){
@@ -1296,11 +1411,11 @@ class SetorQualidadeController extends Controller
                     if(sizeof($gestor) <= 0 || $gestor[0]->email == $responsavel[0]->email){
                         continue;
                     }
-                    /*Mail::send('email.eventoAdversoGrave', ['gestor' => $gestor, 'ocorrencia' => $ocorrencia, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $responsavel, $ocorrencia, $mensagem, $gestor) {
+                    Mail::send('email.eventoAdversoGrave', ['gestor' => $gestor, 'ocorrencia' => $ocorrencia, 'mensagem' => $mensagem, 'email' => $email, 'responsavel' => $responsavel], function($m) use ($email, $responsavel, $ocorrencia, $mensagem, $gestor) {
                         $m->from('portal@envio.hcpgestao.org.br', 'PORTAL DE OCORRÊNCIAS');
                         $m->subject('Portal de Ocorrências - Ocorrência: '.$ocorrencia[0]->numero);
                         $m->to($email);
-                    });*/
+                    });
                 }
             }
             $validator = 'Ocorrência Validada com Sucesso.';
@@ -1419,10 +1534,40 @@ class SetorQualidadeController extends Controller
             $aprovacao = AprovacaoOcorrencia::create($input);
 
             $ocorrencia = OcorrenciasRegistradas::where('id', $id)->update(array('concluido' => 1, 'status' => 1));
-            
+
+            // Avisa o gestor da aprovação, com a justificativa, como já acontece
+            // na reprovação. A falha no envio não impede o encerramento.
+            $this->avisarGestorAprovacao($ocorr[0], $aprovacao->justificativa);
+
             $validator = 'Ocorrência Finalizada com Sucesso';
             return redirect()->route('listagemOcorrenciasQualidadeValidar')
                 ->withErrors($validator);
+        }
+    }
+
+    /**
+     * E-mail de devolutiva da tratativa aprovada para o gestor responsável.
+     * Sem gestor atribuído ou sem e-mail cadastrado nada é enviado, e qualquer
+     * falha do servidor de e-mail é registrada em log sem interromper o fluxo.
+     */
+    protected function avisarGestorAprovacao($ocorrencia, $justificativa)
+    {
+        $gestor = $ocorrencia->gestor ? Gestor::where('id', $ocorrencia->gestor)->first() : null;
+        if(!$gestor || !filter_var($gestor->email, FILTER_VALIDATE_EMAIL)){
+            return;
+        }
+        try {
+            Mail::send('email.aprovacaoOcorrenciaGestor', [
+                'ocorrencia'    => $ocorrencia,
+                'gestor'        => $gestor->nome,
+                'justificativa' => $justificativa,
+            ], function($m) use ($gestor, $ocorrencia) {
+                $m->from('portal@envio.hcpgestao.org.br', 'PORTAL DE OCORRÊNCIAS');
+                $m->subject('Portal de Ocorrências - Tratativa aprovada - Ocorrência: '.$ocorrencia->numero);
+                $m->to($gestor->email);
+            });
+        } catch (\Throwable $e) {
+            Log::error('Falha ao enviar o e-mail de aprovação da ocorrência '.$ocorrencia->numero.': '.$e->getMessage());
         }
     }
 
@@ -1449,6 +1594,103 @@ class SetorQualidadeController extends Controller
             return redirect()->route('listagemOcorrenciasQualidadeValidar')
                 ->withErrors($validator);
         }
+    }
+
+    /**
+     * Planilha com a tratativa de cada ocorrência (análise do evento, protocolo de
+     * Londres, cinco porquês, plano de ação e acompanhamento mensal) e as
+     * justificativas da qualidade (aprovação, reprovação e improcedente).
+     */
+    public function exportarTratativas(Request $request)
+    {
+        $unidadeId = (int) Auth::user()->unidade_id;
+        $ids = array_filter(array_map('intval', (array) $request->input('ocorrenciaId', [])));
+
+        $ocorrencias = OcorrenciasRegistradas::leftJoin('processo', 'ocorrencias_registradas.processo_id', '=', 'processo.id')
+            ->leftJoin('origem', 'ocorrencias_registradas.origem_id', '=', 'origem.id')
+            ->leftJoin('ocorrencia', 'ocorrencias_registradas.ocorrencia_id', '=', 'ocorrencia.id')
+            ->leftJoin('descricao_ocorrencia', 'ocorrencias_registradas.descricao_id', '=', 'descricao_ocorrencia.id')
+            ->leftJoin('gestor', 'ocorrencias_registradas.gestor', '=', 'gestor.id')
+            ->select(
+                'ocorrencias_registradas.*',
+                'processo.descricao as processo_desc',
+                'origem.descricao as origem_desc',
+                'ocorrencia.descricao as ocorrencia_desc',
+                'descricao_ocorrencia.descricao as descricao_ocorren',
+                'gestor.nome as nome_gestor',
+                DB::raw('('.DeliberacaoOcorrencia::expressaoSql().') as deliberacao_codigo')
+            )
+            ->where('ocorrencias_registradas.unidade_id', $unidadeId)
+            ->when($ids, function ($q) use ($ids) {
+                $q->whereIn('ocorrencias_registradas.id', $ids);
+            })
+            ->orderBy('ocorrencias_registradas.id', 'desc')
+            ->get();
+
+        $ocorrenciaIds = $ocorrencias->pluck('id')->all();
+        $analises      = AnaliseEvento::whereIn('ocorrencia_id', $ocorrenciaIds)->orderBy('id')->get()->groupBy('ocorrencia_id');
+        $protocolos    = ProtocoloLondres::whereIn('ocorrencia_id', $ocorrenciaIds)->orderBy('id')->get()->groupBy('ocorrencia_id');
+        $porques       = CincoPorques::whereIn('ocorrencia_id', $ocorrenciaIds)->orderBy('id')->get()->groupBy('ocorrencia_id');
+        $planos        = CincoWDoisH::whereIn('ocorrencia_id', $ocorrenciaIds)->orderBy('id')->get()->groupBy('ocorrencia_id');
+        $mensais       = AcompanhamentoMensal::whereIn('ocorrencia_id', $ocorrenciaIds)->orderBy('id')->get()->groupBy('ocorrencia_id');
+        $aprovacoes    = AprovacaoOcorrencia::whereIn('ocorrencia_id', $ocorrenciaIds)->orderBy('id')->get()->groupBy('ocorrencia_id');
+        $reprovacoes   = ReprovacaoOcorrencia::whereIn('ocorrencia_id', $ocorrenciaIds)->orderBy('id')->get()->groupBy('ocorrencia_id');
+        $improcedentes = Improcedente::whereIn('ocorrencia_id', $ocorrenciaIds)->orderBy('id')->get()->groupBy('ocorrencia_id');
+
+        $statusNomes = [
+            0 => 'Não iniciada', 1 => 'Encerrada', 2 => 'Em Andamento', 3 => 'Atrasada',
+            4 => 'Improcedente', 5 => 'Encerrada Inconclusiva', 6 => 'Reprovada',
+        ];
+        $data = fn ($valor) => $valor ? date('d/m/Y', strtotime($valor)) : '';
+        // Cada item da tratativa vira uma linha dentro da mesma célula do Excel.
+        $juntar = fn ($itens) => implode(" \n", array_filter(array_map('trim', $itens), 'strlen'));
+
+        $handle = fopen('php://temp', 'r+');
+        fputcsv($handle, [
+            'Nº da ocorrência', 'Abertura', 'Data da ocorrência', 'Setor notificante', 'Setor notificado',
+            'Ocorrência', 'Descrição da ocorrência', 'Descrição do evento', 'Gestor responsável',
+            'Deliberação', 'Status', 'Análise do evento', 'Protocolo de Londres', 'Cinco porquês',
+            'Causa raiz', 'Plano de ação (5W2H)', 'Acompanhamento mensal',
+            'Justificativa da aprovação', 'Justificativa da reprovação', 'Justificativa da improcedência',
+        ], ';');
+
+        foreach ($ocorrencias as $ocorrencia) {
+            $id = $ocorrencia->id;
+            $porquesOcorrencia = $porques->get($id, collect());
+
+            fputcsv($handle, [
+                $ocorrencia->numero,
+                $data($ocorrencia->created_at),
+                $data($ocorrencia->data_ocorrencia),
+                $ocorrencia->processo_desc,
+                $ocorrencia->origem_desc,
+                $ocorrencia->ocorrencia_desc,
+                $ocorrencia->descricao_ocorren,
+                $ocorrencia->descricao_evento,
+                $ocorrencia->nome_gestor,
+                DeliberacaoOcorrencia::descricao((int) $ocorrencia->deliberacao_codigo),
+                $statusNomes[$ocorrencia->status] ?? $ocorrencia->status,
+                $juntar($analises->get($id, collect())->map(fn ($a) => $a->mensagem)->all()),
+                $juntar($protocolos->get($id, collect())->map(fn ($p) => trim($p->descricao))->all()),
+                $juntar($porquesOcorrencia->map(fn ($p) => $p->pergunta.' -> '.$p->resposta)->all()),
+                $juntar($porquesOcorrencia->where('causa_raiz', 1)->map(fn ($p) => $p->resposta)->all()),
+                $juntar($planos->get($id, collect())->unique(fn ($p) => $p->what.'|'.$p->when.'|'.$p->who)
+                    ->map(fn ($p) => 'O quê: '.$p->what.' | Quem: '.$p->who.' | Quando: '.$p->when.' | Como: '.$p->how)->all()),
+                $juntar($mensais->get($id, collect())->map(fn ($m) => trim($data($m->data_revisao).' - '.$m->mensagem, ' -'))->all()),
+                $juntar($aprovacoes->get($id, collect())->map(fn ($a) => $a->justificativa)->all()),
+                $juntar($reprovacoes->get($id, collect())->map(fn ($r) => $r->justificativa)->all()),
+                $juntar($improcedentes->get($id, collect())->map(fn ($i) => $i->justificativa ?? '')->all()),
+            ], ';');
+        }
+
+        rewind($handle);
+        // BOM para o Excel reconhecer o UTF-8 e exibir os acentos corretamente.
+        $conteudo = "\xEF\xBB\xBF".stream_get_contents($handle);
+        fclose($handle);
+
+        $arquivo = storage_path('app/tratativas_ocorrencias.csv');
+        file_put_contents($arquivo, $conteudo);
+        return Response::download($arquivo, 'tratativas_ocorrencias.csv')->deleteFileAfterSend(true);
     }
 
     public function QualityGenerateCSV(Request $request)

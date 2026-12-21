@@ -351,7 +351,8 @@
                                     <tr>
                                         <td colspan="4">
                                             <center><b>Descreva no campo abaixo a análise do evento com os problemas encontrados:</b></center>
-                                            <textarea required id="mensagem" name="mensagem" class="form-control" rows="10"> </textarea>
+                                            {{-- Ao refazer a etapa (ocorrência reprovada) o texto anterior volta preenchido. --}}
+                                            <textarea required id="mensagem" name="mensagem" class="form-control" rows="10">{{ old('mensagem', optional(collect($analiseEv ?? [])->sortByDesc('id')->first())->mensagem) }}</textarea>
                                         </td>
                                     </tr>
                                     <tr>

@@ -292,6 +292,12 @@ Route::middleware(['auth'])->group( function() {
         Route::get('/alterar_ocorrencia/{id}', [App\Http\Controllers\SetorQualidadeController::class, 'alterar_ocorrencia'])->name('alterar_ocorrencia');
         Route::post('/alterar_ocorrencia/{id}', [App\Http\Controllers\SetorQualidadeController::class, 'update_registro_ocorrencia'])->name('update_registro_ocorrencia');
         
+        // Planilha de tratativas e justificativas (Setor da Qualidade)
+        Route::post('/exportar_tratativas', [App\Http\Controllers\SetorQualidadeController::class, 'exportarTratativas'])->name('exportarTratativas');
+
+        // Reencaminhamento da ocorrência para outro gestor (Setor da Qualidade)
+        Route::post('/reencaminhar_gestor/{id}', [App\Http\Controllers\SetorQualidadeController::class, 'reencaminhar_gestor'])->name('reencaminhar_gestor');
+
         Route::get('/alterar_ocorrencia_hss/{id}', [App\Http\Controllers\SetorQualidadeController::class, 'alterar_ocorrencia_hss'])->name('alterar_ocorrencia_hss');
         Route::post('/alterar_ocorrencia_hss/{id}', [App\Http\Controllers\SetorQualidadeController::class, 'update_registro_ocorrencia_hss'])->name('update_registro_ocorrencia_hss');
 

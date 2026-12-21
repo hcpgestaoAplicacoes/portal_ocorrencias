@@ -11,7 +11,7 @@
 @section('content')
 @php
     $registro = $ocorrencia[0];
-    $deliberacaoTexto = [1 => 'Acompanhamento mensal', 2 => 'Fatores contribuintes', 3 => 'Reunião de evento adverso', 4 => 'Improcedente'][$registro->deliberacao] ?? 'Aguardando deliberação';
+    $deliberacaoTexto = [1 => 'Acompanhamento mensal', 2 => 'Fatores contribuintes', 4 => 'Improcedente'][$registro->deliberacao] ?? 'Aguardando deliberação';
     $statusTexto = [0 => 'Não iniciada', 1 => 'Encerrada', 2 => 'Em andamento', 3 => 'Atrasada', 4 => 'Improcedente', 5 => 'Encerrada inconclusiva', 6 => 'Reprovada'][$registro->status] ?? 'Não informado';
 @endphp
 <div class="vo-page">
@@ -425,8 +425,6 @@
                                             echo 'Acompanhamento Mensal Pelo Processo';
                                         } elseif($ocorrencia[0]->deliberacao == 2){
                                             echo 'Análise dos Fatores Contribuintes';
-                                        } elseif($ocorrencia[0]->deliberacao == 3){
-                                            echo 'Reunião de Evento Adverso';
                                         } elseif($ocorrencia[0]->deliberacao == 4){
                                             echo 'Improcedente';
                                         }
@@ -590,7 +588,47 @@
                         @else
                             <a href="{{ route('alterar_ocorrencia_hss', $ocorrencia[0]->id) }}" class="hcp-btn hcp-btn-primary vo-edit-button"><i class="bi bi-pencil-square" aria-hidden="true"></i> Alterar ocorrência</a>
                         @endif
+
+                        {{-- Troca do responsável enquanto a ocorrência ainda está no fluxo. --}}
+                        @if($ocorrencia[0]->concluido != 1)
+                        <button type="button" class="hcp-btn hcp-btn-outline vo-edit-button" data-bs-toggle="modal" data-bs-target="#reencaminharGestor"><i class="bi bi-person-gear" aria-hidden="true"></i> Reencaminhar ao gestor</button>
+                        @endif
                 </div>
+
+                @if($ocorrencia[0]->concluido != 1)
+                <div class="modal fade vo-modal" id="reencaminharGestor" tabindex="-1" aria-labelledby="reencaminharGestorTitulo" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <form action="{{ route('reencaminhar_gestor', $ocorrencia[0]->id) }}" method="post">
+                                @csrf
+                                <div class="modal-header">
+                                    <div>
+                                        <span class="vo-panel-eyebrow">OCORRÊNCIA {{ $ocorrencia[0]->numero }}</span>
+                                        <h3 class="modal-title fs-5" id="reencaminharGestorTitulo">Reencaminhar ao gestor</h3>
+                                    </div>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>A deliberação e as análises já registradas são mantidas. Apenas o responsável muda, e ele recebe o aviso por e-mail.</p>
+                                    <label class="form-label" for="reencaminharGestorSelect">Novo gestor responsável</label>
+                                    <select class="form-select" name="gestor" id="reencaminharGestorSelect" required>
+                                        <option value="">Selecione o gestor</option>
+                                        @foreach($gestores as $gestorDisponivel)
+                                            <option value="{{ $gestorDisponivel->id }}" @selected($ocorrencia[0]->gestor == $gestorDisponivel->id)>{{ $gestorDisponivel->nome }}</option>
+                                        @endforeach
+                                    </select>
+                                    <label class="form-label mt-3" for="reencaminharGestorMensagem">Mensagem (opcional)</label>
+                                    <textarea class="form-control" name="mensagem" id="reencaminharGestorMensagem" rows="4" placeholder="Orientações para o novo responsável."></textarea>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                                    <button type="submit" class="btn btn-sm btn-success">Reencaminhar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                @endif
                 @endif
 
                 <div class="vo-documents" id="vo-documentos" aria-labelledby="vo-documentos-titulo">
@@ -1035,9 +1073,35 @@
                             </div>
                         @endif
                     @endif
-                    @if(Auth::user()->funcao_id == 3 && $ocorrencia[0]->status == 1) 
-                    <form action="{{ route('statusOcorrenciaStore', $ocorrencia[0]->id) }}" method="post" id="formID" enctype="multipart/form-data">
-                    <input type="hidden" name="_token" value="{{ csrf_token() }}" />
+                    @if(Auth::user()->funcao_id == 3 || Auth::user()->funcao_id == 1)
+                    @php
+                        // Regra de encaminhamento: a classificação da ocorrência indica a
+                        // deliberação esperada. Evento adverso grave ou dano grave/óbito vão
+                        // para a análise do evento; incidentes com dano leve ou moderado para
+                        // a análise dos fatores; os demais seguem em acompanhamento mensal.
+                        $classOcorrencia = (int) $ocorrencia[0]->classificacao_ocorrencia_id;
+                        $classDano       = (int) $ocorrencia[0]->classificacao_dano_id;
+
+                        if($classOcorrencia === 6 || in_array($classDano, [4, 5], true)){
+                            $deliberacaoIndicada = 6;
+                        } elseif(in_array($classOcorrencia, [4, 5], true) && in_array($classDano, [1, 2, 3], true)){
+                            $deliberacaoIndicada = 2;
+                        } elseif(in_array($classOcorrencia, [1, 2, 3], true)){
+                            $deliberacaoIndicada = 1;
+                        } else {
+                            $deliberacaoIndicada = null;
+                        }
+
+                        $opcoesStatus = [
+                            1 => ['rotulo' => 'Acompanhamento Mensal pelo Processo', 'icone' => 'bi-calendar-check', 'ajuda' => 'Não conformidade, circunstância de risco ou quase erro.'],
+                            6 => ['rotulo' => 'Análise do Evento',                   'icone' => 'bi-clipboard-pulse', 'ajuda' => 'Evento adverso grave, dano grave ou óbito.'],
+                            2 => ['rotulo' => 'Análise dos Fatores Contribuintes',   'icone' => 'bi-diagram-3',       'ajuda' => 'Incidente sem dano ou com dano leve/moderado.'],
+                            4 => ['rotulo' => 'Improcedente',                        'icone' => 'bi-x-octagon',       'ajuda' => 'A notificação não procede e é encerrada.'],
+                            5 => ['rotulo' => 'Finalizar Ocorrência',                'icone' => 'bi-check2-circle',   'ajuda' => 'Encerramento direto, sem tratativa do gestor.'],
+                        ];
+                    @endphp
+                    <form action="{{ route('valida_ocorrencia_qualidade', $ocorrencia[0]->id) }}" method="post" id="formID" enctype="multipart/form-data">
+                    @csrf
 
                         <button type="button" title="Alterar Status" class="btn btn-warning ms-2 mb-2" data-bs-toggle="modal" data-bs-target="#alteraStatus">
                             <i class="bi bi-pencil-square"></i> <span>Alterar status</span>
@@ -1047,19 +1111,30 @@
                             <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
                                 <div class="modal-content">
                                     <div class="modal-header">
-                                        <h3 class="modal-title fs-5" id="alteraStatusTitulo">Alterar Status</h3>
+                                        <div>
+                                            <span class="vo-panel-eyebrow">OCORRÊNCIA {{ $ocorrencia[0]->numero }}</span>
+                                            <h3 class="modal-title fs-5" id="alteraStatusTitulo">Alterar status</h3>
+                                        </div>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                                     </div>
                                     <div class="modal-body">
-                                        <table class="table">
-                                            <tbody>
-                                            <tr>  
-                                                <td colspan="2">
-                                                    <input type="radio" name="status" id="status" value="4" class="form form-control-sm mr-2">Improcedente
-                                                </td>
-                                            </tr>    
-                                            </tbody>
-                                        </table>
+                                        <p>Escolha o encaminhamento desta ocorrência. A tela da deliberação escolhida abre em seguida para o registro das informações.</p>
+                                        @if($deliberacaoIndicada)
+                                            <p class="small text-muted"><i class="bi bi-info-circle"></i> A classificação informada indica <b>{{ $opcoesStatus[$deliberacaoIndicada]['rotulo'] }}</b>, já marcada abaixo. A qualidade pode escolher outra deliberação.</p>
+                                        @endif
+                                        <div class="vo-status-list">
+                                            @foreach($opcoesStatus as $codigoStatus => $opcao)
+                                            <label class="vo-status-option @if($codigoStatus === $deliberacaoIndicada) is-indicada @endif">
+                                                <input type="radio" name="status" value="{{ $codigoStatus }}" required @checked($codigoStatus === $deliberacaoIndicada)>
+                                                <span class="vo-status-texto">
+                                                    <span class="vo-status-rotulo"><i class="bi {{ $opcao['icone'] }}"></i> {{ $opcao['rotulo'] }}
+                                                        @if($codigoStatus === $deliberacaoIndicada)<span class="vo-status-badge">Indicada pela classificação</span>@endif
+                                                    </span>
+                                                    <span class="vo-status-ajuda">{{ $opcao['ajuda'] }}</span>
+                                                </span>
+                                            </label>
+                                            @endforeach
+                                        </div>
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Fechar</button>

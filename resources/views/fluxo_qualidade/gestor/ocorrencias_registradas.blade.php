@@ -30,8 +30,9 @@
         'classificacaoTipoIncidente' => 'Tipo de incidente', 'processo' => 'Processo do incidente',
         'problema' => 'Problema do incidente', 'gestor' => 'Gestor', 'abertura' => 'Abertura',
         'deliberacaoOcorrencia' => 'Deliberação', 'statusOcorrencia' => 'Status',
+        'devolutivaQualidade' => 'Devolutiva da qualidade',
     ];
-    $colunasIniciais = ['numero', 'ocorrencia', 'gestor', 'abertura', 'deliberacaoOcorrencia', 'statusOcorrencia'];
+    $colunasIniciais = ['numero', 'ocorrencia', 'gestor', 'abertura', 'deliberacaoOcorrencia', 'statusOcorrencia', 'devolutivaQualidade'];
     $camposCsv = [
         'numeroFilter' => 'Número', 'dataOcorrenciaFilter' => 'Data da ocorrência',
         'setorNotificanteFilter' => 'Setor notificante', 'setorNotificadoFilter' => 'Setor notificado',
@@ -68,6 +69,8 @@
                 $deliberacaoCodigo = (int) ($ocorrencia->deliberacao_codigo ?? $ocorrencia->deliberacao);
                 $deliberacao = \App\Support\DeliberacaoOcorrencia::descricao($deliberacaoCodigo);
                 $status = $statusNomes[$ocorrencia->status] ?? 'Não informado';
+                // Devolutiva da qualidade (aprovação ou reprovação) desta ocorrência.
+                $devolutiva = ($devolutivas ?? collect())->get($ocorrencia->id);
                 $valores = [
                     'dataOcorrencia' => $formatarData($ocorrencia->data_ocorrencia), 'dataRelato' => $formatarData($ocorrencia->data_relato),
                     'setorNotificante' => $ocorrencia->processo_desc, 'setorNotificado' => $ocorrencia->origem_desc,
@@ -89,6 +92,15 @@
                     @if($chave === 'numero')<a href="{{ route('visualizarOcorrencia', $ocorrencia->id) }}" target="_blank" rel="noopener" aria-label="Visualizar ocorrência {{ $ocorrencia->numero }}"><i class="bi bi-search"></i></a><b>{{ $ocorrencia->numero }}</b>
                     @elseif($chave === 'deliberacaoOcorrencia')<span class="gr-decision-label">{{ $deliberacao }}</span>
                     @elseif($chave === 'statusOcorrencia')<span class="og-status og-status-{{ (int) $ocorrencia->status }}">{{ $status }}</span>
+                    @elseif($chave === 'devolutivaQualidade')
+                        @if($devolutiva)
+                            <button type="button" class="btn ov-btn gr-feedback-btn gr-feedback-{{ $devolutiva['tipo'] }}" data-bs-toggle="modal" data-bs-target="#devolutiva{{ $ocorrencia->id }}">
+                                <i class="bi {{ $devolutiva['tipo'] === 'aprovada' ? 'bi-check2-circle' : 'bi-clipboard-x' }}"></i>
+                                {{ $devolutiva['tipo'] === 'aprovada' ? 'Tratativa aprovada' : 'Tratativa reprovada' }}
+                            </button>
+                        @else
+                            —
+                        @endif
                     @else{{ filled($valores[$chave] ?? null) ? $valores[$chave] : '—' }}@endif
                 </td>
                 @endforeach
@@ -98,6 +110,36 @@
         </tbody></table></div></section>
     </div>
 </div>
+
+{{-- Justificativa da qualidade de cada ocorrência com devolutiva registrada. --}}
+@foreach($ocorrenciasReg as $ocorrencia)
+    @php $devolutiva = ($devolutivas ?? collect())->get($ocorrencia->id); @endphp
+    @if($devolutiva)
+    <div class="modal fade gr-feedback-modal" id="devolutiva{{ $ocorrencia->id }}" tabindex="-1" aria-labelledby="devolutivaTitulo{{ $ocorrencia->id }}" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <span class="ov-eyebrow">OCORRÊNCIA {{ $ocorrencia->numero }}</span>
+                        <h2 class="modal-title" id="devolutivaTitulo{{ $ocorrencia->id }}">
+                            {{ $devolutiva['tipo'] === 'aprovada' ? 'Tratativa aprovada' : 'Tratativa reprovada' }}
+                        </h2>
+                        <p>Devolutiva registrada em {{ $formatarData($devolutiva['data']) }} pelo setor da Qualidade.</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <span class="gr-feedback-label">Justificativa</span>
+                    <p class="gr-feedback-text">{{ $devolutiva['justificativa'] }}</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn ov-btn ov-btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
+@endforeach
 
 <div class="modal fade oc-filter-modal" id="modalFiltrosRegistradas" tabindex="-1" aria-labelledby="modalFiltrosRegistradasTitulo" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><div class="oc-filter-heading"><span class="oc-filter-heading-icon"><i class="bi bi-funnel"></i></span><div><span class="ov-eyebrow">CONSULTA DE OCORRÊNCIAS</span><h2 class="modal-title" id="modalFiltrosRegistradasTitulo">Filtrar registros</h2><p>Combine os critérios para consultar o histórico.</p></div></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div><div class="modal-body"><form id="formFiltrosRegistradas" method="GET" action="{{ route('listagemOcorrenciasRegistradas') }}">@if(request('numero'))<input type="hidden" name="numero" value="{{ request('numero') }}">@endif<fieldset class="oc-filter-section"><legend><i class="bi bi-check2-square"></i> Situação e deliberação</legend><div class="oc-filter-grid"><label class="oc-filter-field">Deliberação<select class="form-select" name="deliberacao"><option value="">Todas as deliberações</option>@foreach($tipos as $codigo => $tipo)<option value="{{ $codigo }}" @selected((string) request('deliberacao') === (string) $codigo)>{{ $tipo['nome'] }}</option>@endforeach</select></label><label class="oc-filter-field">Status<select class="form-select" name="status"><option value="">Todos os status</option>@foreach($statusNomes as $codigo => $nome)<option value="{{ $codigo }}" @selected((string) request('status') === (string) $codigo)>{{ $nome }}</option>@endforeach</select></label></div></fieldset></form></div><div class="modal-footer"><a class="btn ov-btn ov-btn-secondary" href="{{ route('listagemOcorrenciasRegistradas') }}">Limpar filtros</a><button type="button" class="btn ov-btn ov-btn-secondary" data-bs-dismiss="modal">Cancelar</button><button type="submit" form="formFiltrosRegistradas" class="btn ov-btn ov-btn-primary"><i class="bi bi-funnel"></i> Aplicar filtros</button></div></div></div></div>
 

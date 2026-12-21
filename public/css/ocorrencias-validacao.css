@@ -1290,3 +1290,85 @@
     background: #f2f6fa;
     border-color: #d8e4ef;
 }
+
+/* Filtro de situação: aguardando validação x em acompanhamento. */
+.ocorrencias-validacao-page .ov-situation-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(15, 23, 42, .08);
+}
+
+.ocorrencias-validacao-page .ov-situation-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.ocorrencias-validacao-page .ov-situation-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ocorrencias-validacao-page .ov-situation-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border: 1px solid rgba(15, 23, 42, .14);
+    border-radius: 999px;
+    background-color: #fff;
+    color: #334155;
+    font-size: .86rem;
+    font-weight: 600;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.ocorrencias-validacao-page .ov-situation-option:hover {
+    border-color: rgba(15, 23, 42, .28);
+    background-color: #f8fafc;
+}
+
+.ocorrencias-validacao-page .ov-situation-option.is-active {
+    border-color: #1d4ed8;
+    background-color: #1d4ed8;
+    color: #fff;
+}
+
+.ocorrencias-validacao-page .ov-situation-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background-color: rgba(15, 23, 42, .08);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.ocorrencias-validacao-page .ov-situation-option.is-active .ov-situation-count {
+    background-color: rgba(255, 255, 255, .22);
+    color: #fff;
+}
+
+.ocorrencias-validacao-page .ov-summary-card-link {
+    cursor: pointer;
+}
+
+.ocorrencias-validacao-page .ov-summary-card-link:hover,
+.ocorrencias-validacao-page .ov-summary-card-link:focus-visible {
+    box-shadow: 0 6px 18px rgba(15, 23, 42, .12);
+}
+
+.ocorrencias-validacao-page .ov-table tbody tr.ov-row-hidden {
+    display: none;
+}

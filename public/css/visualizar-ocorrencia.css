@@ -850,3 +850,65 @@
         padding-bottom: 12px !important;
     }
 }
+
+/* Opções de deliberação do modal "Alterar status" */
+.vo-status-list {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin-top: .75rem;
+}
+
+.vo-status-option {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: .75rem .9rem;
+    border: 1px solid #d7dde7;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.vo-status-option:hover {
+    border-color: #1d4ed8;
+}
+
+.vo-status-option input[type="radio"] {
+    margin-top: .25rem;
+    flex: 0 0 auto;
+}
+
+.vo-status-option.is-indicada {
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 2px rgba(29, 78, 216, .12);
+}
+
+.vo-status-texto {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+}
+
+.vo-status-rotulo {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.vo-status-badge {
+    display: inline-block;
+    margin-left: .4rem;
+    padding: .1rem .45rem;
+    border-radius: 999px;
+    background: #1d4ed8;
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.vo-status-ajuda {
+    font-size: .82rem;
+    color: #6b7280;
+}

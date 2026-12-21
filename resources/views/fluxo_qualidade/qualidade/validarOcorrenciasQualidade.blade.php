@@ -8,6 +8,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/tableFilters.js') }}"></script>
     <script src="{{ asset('js/tableExport.js') }}"></script>
+    <script src="{{ asset('js/exportar-tratativas.js') }}?v={{ filemtime(public_path('js/exportar-tratativas.js')) }}"></script>
+    <script src="{{ asset('js/validacao-situacao.js') }}?v={{ filemtime(public_path('js/validacao-situacao.js')) }}"></script>
 @endpush
 
 @section('content')
@@ -29,7 +31,7 @@
         @endif
 
         <section class="ov-workload-summary" aria-label="Resumo das validações">
-            <div class="ov-summary-card ov-summary-card-primary">
+            <div class="ov-summary-card ov-summary-card-primary ov-summary-card-link" role="button" tabindex="0" data-situacao-atalho="aguardando" title="Filtrar as ocorrências que aguardam validação">
                 <span class="ov-summary-icon"><i class="bi bi-clipboard2-check"></i></span>
                 <div>
                     <span class="ov-summary-label">Aguardando validação</span>
@@ -38,7 +40,7 @@
                 </div>
             </div>
 
-            <div class="ov-summary-card ov-summary-card-warning">
+            <div class="ov-summary-card ov-summary-card-warning ov-summary-card-link" role="button" tabindex="0" data-situacao-atalho="acompanhamento" title="Filtrar as ocorrências em acompanhamento">
                 <span class="ov-summary-icon"><i class="bi bi-hourglass-split"></i></span>
                 <div>
                     <span class="ov-summary-label">Em acompanhamento</span>
@@ -47,7 +49,7 @@
                 </div>
             </div>
 
-            <div class="ov-summary-card ov-summary-card-neutral">
+            <div class="ov-summary-card ov-summary-card-neutral ov-summary-card-link" role="button" tabindex="0" data-situacao-atalho="todas" title="Exibir todas as ocorrências">
                 <span class="ov-summary-icon"><i class="bi bi-collection"></i></span>
                 <div>
                     <span class="ov-summary-label">Total na lista</span>
@@ -145,7 +147,15 @@
                         <i class="bi bi-file-earmark-spreadsheet"></i>
                         <span>Exportar CSV</span>
                     </button>
-
+                    
+                    {{-- Planilha com as tratativas do gestor e as justificativas da qualidade. --}}
+                    <form action="{{ route('exportarTratativas') }}" method="POST" class="d-inline" data-exportar-tratativas>
+                        @csrf 
+                        <button type="submit" class="btn ov-btn ov-btn-export" style="margin-top: 15px;" title="Planilha com as tratativas e as justificativas das ocorrências listadas">
+                            <i class="bi bi-table"></i>
+                            <span>Exportar tratativas</span>
+                        </button>
+                    </form>
                 </div>
             </div>
 
@@ -161,6 +171,40 @@
                     </div>
                 </div>
                 <span class="ov-list-tag"><i class="bi bi-shield-check"></i> Qualidade</span>
+            </div>
+
+            <div class="dropdown ov-columns-dropdown-menu-end ov-toolbar-actions" data-situacao-filtro>
+                <button
+                    type="button"
+                    class="btn ov-btn ov-btn-filter"
+                    id="btnFiltrosColunas"
+                    data-bs-toggle="dropdown"
+                    data-bs-auto-close="outside"
+                    aria-expanded="false">
+                    <i class="bi bi-funnel"></i>
+                    <span>Filtrar status</span>
+                    <i class="bi bi-chevron-down ov-filter-chevron"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end ov-columns-menu-end" aria-labelledby="btnFiltrosColunas">
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <label class="dropdown-item ov-column-option">
+                            <button type="button" class="ov-situation-option is-active" data-situacao-opcao="todas" aria-pressed="true">
+                                Todas <span class="ov-situation-count">{{ $ocorrencias->count() + $ocorrenciasFinalizar->count() }}</span>
+                            </button>
+                        </label>
+                        <label class="dropdown-item ov-column-option">
+                            <button type="button" class="ov-situation-option" data-situacao-opcao="aguardando" aria-pressed="false">
+                                Aguardando validação <span class="ov-situation-count">{{ $ocorrencias->count() }}</span>
+                            </button>
+                        </label>
+                        <label class="dropdown-item ov-column-option">
+                            <button type="button" class="ov-situation-option" data-situacao-opcao="acompanhamento" aria-pressed="false">
+                                Em acompanhamento <span class="ov-situation-count">{{ $ocorrenciasFinalizar->count() }}</span>
+                            </button>
+                        </label>
+                    </li>
+                </ul>
             </div>
 
             <div class="ov-table-scroll">
@@ -189,7 +233,7 @@
                             @if($ocorrencia->deliberacao == 2)
                                 @foreach($analises as $analise)
                                     @if($analise->ocorrencia_id == $ocorrencia->id)
-                                        <tr data-ocorrencia-id="{{ $ocorrencia->id }}">
+                                        <tr data-ocorrencia-id="{{ $ocorrencia->id }}" data-situacao="aguardando">
                                             <td id="numero<?php echo $a; ?>" class="ov-number-cell">
                                                 <a href="{{ route('visualizarOcorrencia', $ocorrencia->id) }}" target="_blank" rel="noopener" class="ov-view-link" title="Visualizar ocorrência">
                                                     <i class="bi bi-box-arrow-up-right"></i>
@@ -233,7 +277,7 @@
                                     @endif
                                 @endforeach
                             @else
-                                <tr data-ocorrencia-id="{{ $ocorrencia->id }}">
+                                <tr data-ocorrencia-id="{{ $ocorrencia->id }}" data-situacao="aguardando">
                                     <td id="numero<?php echo $a; ?>" class="ov-number-cell">
                                         <a href="{{ route('visualizarOcorrencia', $ocorrencia->id) }}" target="_blank" rel="noopener" class="ov-view-link" title="Visualizar ocorrência">
                                             <i class="bi bi-box-arrow-up-right"></i>
@@ -278,7 +322,7 @@
                         @endforeach
 
                         @foreach($ocorrenciasFinalizar as $ocorrencia)
-                            <tr data-ocorrencia-id="{{ $ocorrencia->id }}">
+                            <tr data-ocorrencia-id="{{ $ocorrencia->id }}" data-situacao="acompanhamento">
                                 <td id="numero<?php echo $a; ?>" class="ov-number-cell">
                                     <a href="{{ route('visualizarOcorrencia', $ocorrencia->id) }}" target="_blank" rel="noopener" class="ov-view-link" title="Visualizar ocorrência">
                                         <i class="bi bi-box-arrow-up-right"></i>
@@ -342,6 +386,15 @@
                                 </td>
                             </tr>
                         @endif
+
+                        {{-- Exibida pelo filtro de situação quando o grupo escolhido não tem registros. --}}
+                        <tr class="ov-situation-empty" data-situacao-vazio hidden>
+                            <td colspan="12" class="ov-empty-state">
+                                <span class="ov-empty-icon"><i class="bi bi-funnel"></i></span>
+                                <strong>Nenhuma ocorrência nesta situação</strong>
+                                <span>Escolha outra situação para ver os demais registros.</span>
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
